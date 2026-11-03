@@ -1,1 +1,4 @@
 .DS_Store
+
+# Resume stays out of the public repo; upload it to the host directly
+*.pdf
