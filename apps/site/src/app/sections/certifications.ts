@@ -24,6 +24,20 @@ import { content } from '../../content/content';
                 >{{ cert.issuer }} · {{ cert.date }}</span
               >
               <span class="visually-hidden">(opens in a new tab)</span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
             </a>
           } @else {
             <div class="item">
@@ -56,6 +70,7 @@ import { content } from '../../content/content';
       list-style: none;
     }
     .item {
+      position: relative;
       box-sizing: border-box;
       height: 100%;
       display: flex;
@@ -69,14 +84,45 @@ import { content } from '../../content/content';
     .link {
       color: inherit;
       text-decoration: none;
-      transition: border-color 120ms ease;
+      transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
     }
-    .link:hover {
-      border-color: var(--border-default-strong);
+    /* Teal tint on hover and keyboard focus: 15.5:1 for the name and 5.1:1 for the caption in light,
+       13.3:1 and 5.7:1 in dark, so it stays WCAG 2.1 AA. */
+    .link:hover,
+    .link:focus-visible {
+      background: var(--surface-primary-subtle);
+      border-color: var(--border-primary-default);
     }
-    .link:hover .name {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .link:focus-visible {
+      outline: 2px solid var(--border-primary-default);
+      outline-offset: 2px;
+    }
+    .link .name {
+      padding-right: var(--spacing-lg);
+    }
+    .arrow {
+      position: absolute;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      color: var(--text-primary-default);
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition:
+        opacity 150ms ease,
+        transform 150ms ease;
+    }
+    .link:hover .arrow,
+    .link:focus-visible .arrow {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .link,
+      .arrow {
+        transition: none;
+      }
     }
     .name {
       font-weight: 500;
