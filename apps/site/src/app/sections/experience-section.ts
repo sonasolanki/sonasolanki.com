@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { content } from '../../content/content';
 import { Button } from '../ui/button';
 import { ExperienceRow } from '../ui/experience-row';
+import { Certifications } from './certifications';
 
 @Component({
   selector: 'ss-experience-section',
-  imports: [Button, ExperienceRow],
+  imports: [Button, ExperienceRow, Certifications],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="experience" class="container section" aria-labelledby="experience-heading">
@@ -23,6 +24,7 @@ import { ExperienceRow } from '../ui/experience-row';
           <p class="muted">{{ experience.earlier }}</p>
           <a ss-button [href]="resume" download="Sona_Solanki_DesignEngineer.pdf">Resume</a>
         </div>
+        <ss-certifications />
       </div>
     </section>
   `,

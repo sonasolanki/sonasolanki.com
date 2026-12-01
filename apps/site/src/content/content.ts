@@ -34,6 +34,12 @@ export interface Project {
   links: ProjectLink[];
 }
 
+export interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+}
+
 export interface SiteContent {
   person: {
     name: string;
@@ -47,6 +53,7 @@ export interface SiteContent {
   };
   links: { resume: string; linkedin: string };
   experience: { heading: string; intro: string; earlier: string; roles: Role[] };
+  certifications: { heading: string; items: Certification[] };
   work: { heading: string; intro: string; projects: Project[] };
   contact: { heading: string; body: string };
 }
