@@ -41,15 +41,75 @@ interface NavItem {
         >
       </a>
       <nav aria-label="Main">
-        <button
-          type="button"
-          class="pill menu t-label"
-          [attr.aria-expanded]="open()"
-          aria-controls="site-nav"
-          (click)="open.set(!open())"
-        >
-          Menu
-        </button>
+        <div class="actions">
+          <a
+            class="icon"
+            [href]="links.resume"
+            download="Sona_Solanki_DesignEngineer.pdf"
+            title="Download resume"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5" />
+              <path d="M12 11v6M9.5 14.5 12 17l2.5-2.5" />
+            </svg>
+            <span class="visually-hidden">Resume</span>
+          </a>
+          <a
+            class="icon"
+            [href]="links.linkedin"
+            target="_blank"
+            rel="noopener"
+            title="LinkedIn (opens in a new tab)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
+              <path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+            </svg>
+            <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
+          </a>
+          <button
+            type="button"
+            class="menu t-label"
+            [attr.aria-expanded]="open()"
+            aria-controls="site-nav"
+            (click)="open.set(!open())"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            Menu
+          </button>
+        </div>
         <ul id="site-nav" class="pill links" [class.open]="open()">
           @for (item of items; track item.id) {
             <li>
@@ -122,6 +182,24 @@ interface NavItem {
       display: none;
       font: inherit;
       cursor: pointer;
+      background: none;
+      border: 0;
+    }
+    /* On desktop the wrapper and the icon buttons don't exist; the full nav is showing. */
+    .actions {
+      display: contents;
+    }
+    .icon {
+      display: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: var(--border-radius-pill);
+      color: var(--text-default-default);
+    }
+    .icon:hover,
+    .menu:hover {
+      background: var(--surface-primary-subtle);
     }
     @media (prefers-reduced-motion: reduce) {
       .name,
@@ -134,12 +212,26 @@ interface NavItem {
       .name {
         padding-block: calc(var(--spacing-xxs) + 6px);
       }
-      .menu {
-        display: block;
+      /* One pill holding the two icon buttons and Menu, all on the same level. */
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: var(--spacing-xxs);
         background: var(--surface-default-default);
         border: 1px solid var(--border-default-default);
-        padding: calc(var(--spacing-xs) + var(--spacing-xxs))
-          calc(var(--spacing-md) + var(--spacing-xxs));
+        border-radius: var(--border-radius-pill);
+      }
+      .icon {
+        display: grid;
+      }
+      .menu {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        min-height: 34px;
+        box-sizing: border-box;
+        padding: 0 var(--spacing-md) 0 var(--spacing-sm);
         font-size: var(--label-font-size);
       }
       .links {
@@ -159,6 +251,7 @@ interface NavItem {
 })
 export class SiteHeader {
   readonly person = content.person;
+  readonly links = content.links;
   readonly items: NavItem[] = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
