@@ -8,14 +8,17 @@ import { Button } from '../ui/button';
   imports: [Button],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contact" class="container contact" aria-labelledby="contact-heading">
+    <section
+      id="contact"
+      class="container contact"
+      aria-labelledby="contact-heading"
+    >
       <h2 id="contact-heading" class="t-h2">{{ contact.heading }}</h2>
       <p class="t-body-lg">{{ contact.body }}</p>
       <div class="actions" data-quick-links>
         @if (contactHref) {
           <a ss-button variant="filled" [href]="contactHref">Contact me</a>
         }
-        <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true">LinkedIn</a>
       </div>
     </section>
     <footer>
@@ -64,7 +67,6 @@ import { Button } from '../ui/button';
 })
 export class ContactFooter {
   readonly contact = content.contact;
-  readonly links = content.links;
   readonly contactHref = contactHref;
   readonly person = content.person;
   readonly year = new Date().getFullYear();
