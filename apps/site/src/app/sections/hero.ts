@@ -70,6 +70,21 @@ import { Button } from '../ui/button';
     h1 {
       position: relative;
       z-index: 31;
+      width: fit-content;
+    }
+    /* The pill that travels with the name into the header. site-header.ts sets its size and opacity
+       as the page scrolls; at the top of the page it's invisible. */
+    h1::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--pill-block, 0px)) calc(-1 * var(--pill-right, 0px))
+        calc(-1 * var(--pill-block, 0px)) calc(-1 * var(--pill-left, 0px));
+      z-index: -1;
+      border-radius: 9999px;
+      background: var(--surface-default-default);
+      border: var(--pill-border, 1px) solid var(--border-default-default);
+      opacity: var(--pill, 0);
+      pointer-events: none;
     }
     em {
       color: var(--text-primary-default);

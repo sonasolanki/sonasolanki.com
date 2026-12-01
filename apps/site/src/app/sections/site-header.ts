@@ -18,9 +18,9 @@ interface NavItem {
 /**
  * Sticky header (see app.scss) with no background: a name pill on the left and the pill nav on the right.
  *
- * At the top of the page the hero's h1 is the name, so the header's name pill is empty. As the page
- * scrolls, the h1 shrinks and slides up and left into the pill's spot while the pill's white fill fades
- * up behind it; when the h1 arrives the pill's own text takes over and stays pinned. Scrolling back up reverses it. With reduced motion the pill simply
+ * At the top of the page the hero's h1 is the name, so the header's name pill is hidden. As the page
+ * scrolls, the h1 shrinks and slides up and left into the pill's spot, carrying its own white pill
+ * behind it; when it lands, the header pill takes over and stays pinned. Scrolling back up reverses it. With reduced motion the pill simply
  * appears once the h1 has scrolled under the header.
  *
  * The current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
@@ -96,37 +96,12 @@ interface NavItem {
       text-decoration: none;
       white-space: nowrap;
       letter-spacing: -0.02em;
-      position: relative;
-      isolation: isolate;
-      /* The pill's fill and border are drawn by ::before so they can fade on their own. */
-      background: none;
-      border-color: transparent;
+      /* Hidden until the hero h1, with its own pill, lands exactly here; then this takes over
+         in the same frame, so there is no fade to see. */
+      visibility: hidden;
     }
-    /* The white pill fades up behind the name as the hero h1 shrinks into it. Its opacity
-       (--name-fill, 0 to 1) follows the same scroll progress as the h1. */
-    .name::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      border-radius: inherit;
-      background: var(--surface-default-default);
-      border: 1px solid var(--border-default-default);
-      opacity: var(--name-fill, 0);
-    }
-    /* The pill's own text takes over from the h1 once it arrives. */
-    .name span {
-      opacity: 0;
-      transition: opacity 150ms ease;
-    }
-    :host(.docked) .name span {
-      opacity: 1;
-    }
-    .bar > .name {
-      pointer-events: none;
-    }
-    :host(.docked) .bar > .name {
-      pointer-events: auto;
+    :host(.docked) .name {
+      visibility: visible;
     }
     em {
       color: var(--text-primary-default);
@@ -193,8 +168,6 @@ export class SiteHeader {
   readonly active = signal('about');
   readonly open = signal(false);
   readonly docked = signal(false);
-  private readonly host =
-    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly nameText =
     viewChild.required<ElementRef<HTMLElement>>('nameText');
 
@@ -224,8 +197,9 @@ export class SiteHeader {
 
   /**
    * Ties the hero h1 to scroll: over the distance it takes the h1 to scroll up to the header, it
-   * scales down to the name pill's size and slides left to the pill's position. Once there it hides
-   * and the pill shows. The eyebrow line above the h1 fades out over the first part of the same
+   * scales down to the name pill's size and slides left to the pill's position, with a pill drawn
+   * behind it (hero.ts, h1::before) that fades in early and is sized so that, scaled down, it
+   * matches the header pill exactly. Once there the h1 hides and the header pill shows. The eyebrow line above the h1 fades out over the first part of the same
    * scroll, so it's gone before the name passes it. Returns a cleanup function.
    */
   private morphHeroName(): () => void {
@@ -234,7 +208,6 @@ export class SiteHeader {
     const eyebrow = h1?.previousElementSibling as HTMLElement | null;
     if (!h1) {
       this.docked.set(true);
-      this.host.style.setProperty('--name-fill', '1');
       return () => undefined;
     }
     const reduceMotion = window.matchMedia?.(
@@ -248,9 +221,22 @@ export class SiteHeader {
       h1.style.transform = '';
       const from = h1.getBoundingClientRect();
       const to = target.getBoundingClientRect(); // the header is sticky, so this is fixed in the viewport
+      const pill = target.parentElement!.getBoundingClientRect();
       const scale =
         parseFloat(getComputedStyle(target).fontSize) /
         parseFloat(getComputedStyle(h1).fontSize);
+      // The h1's pill, in its own unscaled pixels, so that at the end scale it covers the header pill.
+      const px = (v: number) => `${v / scale}px`;
+      h1.style.setProperty('--pill-left', px(to.left - pill.left));
+      h1.style.setProperty(
+        '--pill-right',
+        px(pill.right - (to.left + from.width * scale)),
+      );
+      h1.style.setProperty(
+        '--pill-block',
+        px((pill.height - from.height * scale) / 2),
+      );
+      h1.style.setProperty('--pill-border', px(1));
       // Scroll distance until the shrunken h1 is centred on the pill's text.
       const endTop = to.top + to.height / 2 - (from.height * scale) / 2;
       const startTop = from.top + window.scrollY;
@@ -266,15 +252,21 @@ export class SiteHeader {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / m.range));
       this.docked.set(p >= 1);
-      this.host.style.setProperty('--name-fill', String(p));
       // Opacity only, so it applies with reduced motion too.
       if (eyebrow)
         eyebrow.style.opacity = p === 0 ? '' : String(Math.max(0, 1 - p / 0.6));
       if (reduceMotion?.matches) {
         h1.style.transform = '';
         h1.style.opacity = '';
+        h1.style.removeProperty('--pill');
         return;
       }
+      // The pill fades in between 15% and 50% of the move, so it's there behind the name as it travels
+      // but doesn't show while the h1 is still full size (where the pill would overhang the page edge).
+      h1.style.setProperty(
+        '--pill',
+        String(Math.min(1, Math.max(0, (p - 0.15) / 0.35))),
+      );
       h1.style.transformOrigin = 'left top';
       h1.style.transform =
         p === 0
@@ -299,7 +291,14 @@ export class SiteHeader {
       h1.style.transform = '';
       h1.style.opacity = '';
       if (eyebrow) eyebrow.style.opacity = '';
-      this.host.style.removeProperty('--name-fill');
+      for (const v of [
+        '--pill',
+        '--pill-left',
+        '--pill-right',
+        '--pill-block',
+        '--pill-border',
+      ])
+        h1.style.removeProperty(v);
     };
   }
 }
