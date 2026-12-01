@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  computed,
   Component,
   DestroyRef,
   ElementRef,
@@ -30,18 +31,22 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container bar">
-      <a
-        class="pill name t-h4"
-        href="#top"
-        [attr.aria-hidden]="docked() ? null : 'true'"
-        [attr.tabindex]="docked() ? null : -1"
-      >
-        <span #nameText
-          >{{ person.firstName }} <em>{{ person.lastName }}</em></span
+      <div class="brand">
+        <a
+          class="pill name t-h4"
+          href="#top"
+          [attr.aria-hidden]="docked() ? null : 'true'"
+          [attr.tabindex]="docked() ? null : -1"
         >
-      </a>
-      <nav aria-label="Main">
-        <div class="actions">
+          <span #nameText
+            >{{ person.firstName }} <em>{{ person.lastName }}</em></span
+          >
+        </a>
+        <div
+          class="quick"
+          [class.show]="showQuick()"
+          [attr.aria-hidden]="showQuick() ? null : 'true'"
+        >
           <a
             class="icon"
             [href]="links.resume"
@@ -88,6 +93,10 @@ interface NavItem {
             </svg>
             <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
           </a>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <div class="actions">
           <button
             type="button"
             class="menu t-label"
@@ -107,7 +116,7 @@ interface NavItem {
             >
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
-            Menu
+            <span class="menu-label">Menu</span>
           </button>
         </div>
         <ul id="site-nav" class="links" [class.open]="open()">
@@ -205,11 +214,29 @@ interface NavItem {
       padding: 0;
       list-style: none;
     }
-    .icon {
-      order: 2;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
     }
-    .icon:first-of-type {
-      margin-inline-start: var(--spacing-xs);
+    /* Resume and LinkedIn shortcuts beside the name, shown once the page's own buttons scroll away. */
+    .quick {
+      display: flex;
+      gap: 2px;
+      padding: var(--spacing-xxs);
+      background: var(--surface-default-default);
+      border: 1px solid var(--border-default-default);
+      border-radius: var(--border-radius-pill);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 150ms ease,
+        visibility 0s linear 150ms;
+    }
+    .quick.show {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
     }
     .icon {
       display: grid;
@@ -226,13 +253,24 @@ interface NavItem {
     @media (prefers-reduced-motion: reduce) {
       .name,
       .links,
-      .menu {
+      .menu,
+      .quick {
         transition: none;
       }
     }
     @media (max-width: 767px) {
+      .bar {
+        gap: var(--spacing-xs);
+      }
+      .brand {
+        gap: var(--spacing-xxs);
+      }
       .name {
-        padding-block: calc(var(--spacing-xxs) + 6px);
+        padding: calc(var(--spacing-xxs) + 6px) var(--spacing-sm);
+      }
+      .icon {
+        width: 30px;
+        height: 30px;
       }
       /* One pill holding the two icon buttons and Menu, all on the same level. */
       nav {
@@ -240,9 +278,6 @@ interface NavItem {
         padding: 0;
         background: none;
         border: 0;
-      }
-      .icon:first-of-type {
-        margin-inline-start: 0;
       }
       .actions {
         display: flex;
@@ -259,7 +294,7 @@ interface NavItem {
         gap: var(--spacing-xs);
         min-height: 34px;
         box-sizing: border-box;
-        padding: 0 var(--spacing-md) 0 var(--spacing-sm);
+        padding: 0 var(--spacing-sm);
         font-size: var(--label-font-size);
       }
       .links {
@@ -278,6 +313,22 @@ interface NavItem {
         display: flex;
       }
     }
+    /* Very narrow phones: the hamburger stands alone and the word stays for screen readers. */
+    @media (max-width: 379px) {
+      .menu-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .menu {
+        width: 34px;
+        justify-content: center;
+        padding: 0;
+      }
+    }
   `,
 })
 export class SiteHeader {
@@ -291,6 +342,9 @@ export class SiteHeader {
   readonly active = signal('about');
   readonly open = signal(false);
   readonly docked = signal(false);
+  /** True while the page's own Resume / LinkedIn buttons are all scrolled out of view. */
+  readonly ctaOffscreen = signal(false);
+  readonly showQuick = computed(() => this.docked() && this.ctaOffscreen());
   private readonly nameText =
     viewChild.required<ElementRef<HTMLElement>>('nameText');
 
@@ -310,9 +364,26 @@ export class SiteHeader {
         if (el) observer.observe(el);
       }
 
+      // Shortcut icons in the header show only while none of the page's own Resume / LinkedIn
+      // buttons is in view. The top margin skips the strip hidden under the sticky header.
+      const visible = new Set<Element>();
+      const ctas = Array.from(document.querySelectorAll('[data-quick-links]'));
+      const ctaObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          }
+          this.ctaOffscreen.set(ctas.length > 0 && visible.size === 0);
+        },
+        { rootMargin: '-90px 0px 0px 0px' },
+      );
+      ctas.forEach((el) => ctaObserver.observe(el));
+
       const stopMorph = this.morphHeroName();
       destroyRef.onDestroy(() => {
         observer.disconnect();
+        ctaObserver.disconnect();
         stopMorph();
       });
     });

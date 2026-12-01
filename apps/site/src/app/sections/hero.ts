@@ -26,7 +26,7 @@ import { Button } from '../ui/button';
         @for (paragraph of person.intro.slice(1); track $index) {
           <p class="t-body-lg">{{ paragraph }}</p>
         }
-        <div class="actions">
+        <div class="actions" data-quick-links>
           <a
             ss-button
             [href]="links.resume"

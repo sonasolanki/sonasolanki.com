@@ -11,7 +11,7 @@ import { Button } from '../ui/button';
     <section id="contact" class="container contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading" class="t-h2">{{ contact.heading }}</h2>
       <p class="t-body-lg">{{ contact.body }}</p>
-      <div class="actions">
+      <div class="actions" data-quick-links>
         @if (contactHref) {
           <a ss-button variant="filled" [href]="contactHref">Contact me</a>
         }

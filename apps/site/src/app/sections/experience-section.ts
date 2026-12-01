@@ -20,7 +20,7 @@ import { Certifications } from './certifications';
             <li ss-experience-row [role]="role"></li>
           }
         </ul>
-        <div class="resume">
+        <div class="resume" data-quick-links>
           <a ss-button [href]="resume" download="Sona_Solanki_DesignEngineer.pdf">Resume</a>
         </div>
         <ss-certifications />
