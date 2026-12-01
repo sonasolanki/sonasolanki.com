@@ -24,7 +24,7 @@ describe('App', () => {
     expect(page.querySelectorAll('[ss-work-card]').length).toBe(content.work.projects.length);
   });
 
-  it('links each case study PDF and opens it in a new tab', () => {
+  it('links each case study PDF with a new-tab fallback', () => {
     const pdfs = [...page.querySelectorAll<HTMLAnchorElement>('a[href$=".pdf"][target="_blank"]')];
     expect(pdfs.map((a) => a.getAttribute('href'))).toEqual([
       'case-studies/la-bella-esthetics.pdf',
@@ -33,5 +33,18 @@ describe('App', () => {
       'case-studies/roll-for-glory.pdf',
     ]);
     for (const a of pdfs) expect(a.rel).toBe('noopener');
+  });
+
+  it('opens a case study in its own window on a plain click', () => {
+    const opened = { opener: window } as unknown as Window;
+    const open = vi.spyOn(window, 'open').mockReturnValue(opened);
+    const link = page.querySelector<HTMLAnchorElement>('a[href="case-studies/base-zero.pdf"]')!;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    link.dispatchEvent(click);
+    expect(open).toHaveBeenCalledWith(link.href, '_blank', expect.stringContaining('popup'));
+    expect(click.defaultPrevented).toBe(true);
+    expect(opened.opener).toBeNull();
+    expect(link.textContent).toContain('opens in a new window');
+    open.mockRestore();
   });
 });

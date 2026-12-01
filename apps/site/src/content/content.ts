@@ -15,6 +15,8 @@ export interface ProjectLink {
   href: string;
   style: 'filled' | 'secondary';
   newTab?: boolean;
+  /** Open in a separate browser window (used for the case study PDFs). */
+  newWindow?: boolean;
 }
 
 export interface Project {

@@ -93,7 +93,7 @@
         "tags": ["Angular", "Style Dictionary", "Design tokens"],
         "links": [
           { "label": "View live site", "href": "https://labellaesthetics.net", "style": "filled", "newTab": true },
-          { "label": "View case study", "href": "case-studies/la-bella-esthetics.pdf", "style": "secondary", "newTab": true }
+          { "label": "View case study", "href": "case-studies/la-bella-esthetics.pdf", "style": "secondary", "newWindow": true }
         ]
       },
       {
@@ -109,7 +109,7 @@
           "Components use only Mapped tokens, so a new brand restyles them all"
         ],
         "tags": ["Figma", "Variables", "Design tokens"],
-        "links": [{ "label": "View case study", "href": "case-studies/base-zero.pdf", "style": "filled", "newTab": true }]
+        "links": [{ "label": "View case study", "href": "case-studies/base-zero.pdf", "style": "filled", "newWindow": true }]
       },
       {
         "id": "a-bit-past",
@@ -125,7 +125,7 @@
           "Home Screen widgets in three sizes, running on iPhone"
         ],
         "tags": ["SwiftUI", "Figma variables", "Accessibility"],
-        "links": [{ "label": "View case study", "href": "case-studies/a-bit-past.pdf", "style": "filled", "newTab": true }]
+        "links": [{ "label": "View case study", "href": "case-studies/a-bit-past.pdf", "style": "filled", "newWindow": true }]
       },
       {
         "id": "roll-for-glory",
@@ -138,7 +138,7 @@
         "tags": ["React", "TypeScript", "Vite"],
         "links": [
           { "label": "View live site", "href": "https://roll-for-glory.vercel.app", "style": "filled", "newTab": true },
-          { "label": "View case study", "href": "case-studies/roll-for-glory.pdf", "style": "secondary", "newTab": true },
+          { "label": "View case study", "href": "case-studies/roll-for-glory.pdf", "style": "secondary", "newWindow": true },
           { "label": "Source", "href": "https://github.com/sonasolanki/roll-for-glory", "style": "secondary", "newTab": true }
         ]
       }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, input } from '@angular/core';
 
 /** Pill link styled as a button. Mirrors the Figma "Button" component (Style=Filled | Secondary). */
 @Component({
@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   host: {
     class: 'ss-button',
     '[class.filled]': "variant() === 'filled'",
-    '[attr.target]': "newTab() ? '_blank' : null",
-    '[attr.rel]': "newTab() ? 'noopener' : null",
+    '[attr.target]': "newTab() || newWindow() ? '_blank' : null",
+    '[attr.rel]': "newTab() || newWindow() ? 'noopener' : null",
+    '(click)': 'openWindow($event)',
   },
   template: `
     @if (icon() === 'linkedin') {
@@ -19,7 +20,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       </svg>
     }
     <ng-content />
-    @if (newTab()) {
+    @if (newWindow()) {
+      <span class="visually-hidden"> (opens in a new window)</span>
+    } @else if (newTab()) {
       <span class="visually-hidden"> (opens in a new tab)</span>
     }
   `,
@@ -56,4 +59,29 @@ export class Button {
   readonly variant = input<'filled' | 'secondary'>('secondary');
   readonly icon = input<'linkedin' | null>(null);
   readonly newTab = input(false);
+  /** Opens the link in its own browser window. Falls back to a new tab if the window is blocked. */
+  readonly newWindow = input(false);
+
+  private readonly host = inject<ElementRef<HTMLAnchorElement>>(ElementRef);
+
+  protected openWindow(event: MouseEvent): void {
+    // Leave modified clicks (Cmd/Ctrl/Shift/middle) to the browser, so a new tab still works.
+    if (!this.newWindow() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const { availWidth, availHeight } = window.screen;
+    const width = Math.min(1280, Math.round(availWidth * 0.9));
+    const height = Math.round(availHeight * 0.9);
+    const left = Math.round((availWidth - width) / 2);
+    const top = Math.round((availHeight - height) / 2);
+    const opened = window.open(
+      this.host.nativeElement.href,
+      '_blank',
+      `popup,width=${width},height=${height},left=${left},top=${top}`,
+    );
+    if (opened) {
+      opened.opener = null;
+      event.preventDefault();
+    }
+  }
 }
