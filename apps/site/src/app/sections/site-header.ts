@@ -32,7 +32,7 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container bar">
-      <div class="brand" [class.show]="showQuick()" [class.seen]="seen()">
+      <div class="brand" [class.show]="showQuick()" [class.retract]="retract()">
         <!-- Goo filter: blur, then a hard alpha threshold, so shapes that get close melt together. -->
         <svg
           class="defs"
@@ -299,6 +299,9 @@ interface NavItem {
       --qh: 44px;
       /* How far left of its resting place the drop starts, so it is tucked inside the name pill. */
       --tuck: calc(-1 * (var(--qw) + var(--gap) + 14px));
+      /* How far the drop stretches while it is pulled away (wider and flatter on desktop). */
+      --sx: 1.28;
+      --sy: 0.84;
       display: flex;
       align-items: center;
       gap: var(--gap);
@@ -385,11 +388,11 @@ interface NavItem {
     .brand.show .layer {
       animation: goo-on 1400ms step-end both;
     }
-    .brand.seen:not(.show) .b2,
-    .brand.seen:not(.show) .quick {
+    .brand.retract:not(.show) .b2,
+    .brand.retract:not(.show) .quick {
       animation: drop-in 600ms cubic-bezier(0.55, 0, 0.8, 0.45) both;
     }
-    .brand.seen:not(.show) .layer {
+    .brand.retract:not(.show) .layer {
       animation: goo-on 600ms step-end both;
     }
     /* Scrolled back to the hero: the header name hands over to the hero's own pill in the same frame,
@@ -402,9 +405,9 @@ interface NavItem {
     :host(.docked) .b1 {
       opacity: 1;
     }
-    :host(:not(.docked)) .brand.seen .b2,
-    :host(:not(.docked)) .brand.seen .quick,
-    :host(:not(.docked)) .brand.seen .layer {
+    :host(:not(.docked)) .brand .b2,
+    :host(:not(.docked)) .brand .quick,
+    :host(:not(.docked)) .brand .layer {
       animation: none;
     }
     :host(:not(.docked)) .b2 {
@@ -421,7 +424,8 @@ interface NavItem {
       }
       55% {
         /* Pulled out and stretched: still joined to the name pill by a thinning neck. */
-        transform: translateX(calc(-0.12 * var(--qw))) scale(1.1, 0.92);
+        transform: translateX(calc(-0.1 * var(--qw)))
+          scale(var(--sx), var(--sy));
         animation-timing-function: cubic-bezier(0.25, 0.7, 0.3, 1);
       }
       to {
@@ -487,6 +491,8 @@ interface NavItem {
         --gap: var(--spacing-xs);
         --qw: 72px;
         --qh: 40px;
+        --sx: 1.1;
+        --sy: 0.92;
       }
       .name {
         padding: calc(var(--spacing-xxs) + 6px) var(--spacing-sm);
@@ -568,15 +574,20 @@ export class SiteHeader {
   /** True while the page's own Resume / LinkedIn buttons are all scrolled out of view. */
   readonly ctaOffscreen = signal(false);
   readonly showQuick = computed(() => this.docked() && this.ctaOffscreen());
-  /** Set once the drop has come out for the first time, so it only plays the return trip after that. */
-  readonly seen = signal(false);
+  /** True only while the drop is leaving with the name still docked, the one case that plays the
+   *  return trip. (Docking or un-docking with the drop already away must not play it, or the drop
+   *  flashes at its resting place for a moment.) */
+  readonly retract = signal(false);
+  private wasShowing = false;
   private readonly nameText =
     viewChild.required<ElementRef<HTMLElement>>('nameText');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     effect(() => {
-      if (this.showQuick()) this.seen.set(true);
+      const show = this.showQuick();
+      this.retract.set(!show && this.wasShowing && this.docked());
+      this.wasShowing = show;
     });
     afterNextRender(() => {
       const observer = new IntersectionObserver(
