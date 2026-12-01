@@ -6,8 +6,8 @@ interface NavItem {
 }
 
 /**
- * Name plus the pill nav. The header is sticky (see app.scss) with no background, so once the
- * page scrolls only the nav pill stays visible at the top right. The name fades out, the
+ * Name plus the pill nav. The header is sticky (see app.scss) with no background; once the
+ * page scrolls the name and nav each sit in their own pill at the top left and right. The
  * current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
  */
 @Component({
@@ -57,23 +57,39 @@ interface NavItem {
     .bar > * {
       pointer-events: auto;
     }
+    /* At the top the name sits flush with the page edge as plain text. Once the page scrolls it
+       stays pinned on the left and slides into a pill that matches the nav, so it reads over content. */
     .name {
+      display: block;
+      padding: calc(var(--spacing-xs) + var(--spacing-xxs)) var(--spacing-md);
+      margin-inline-start: calc(-1 * (var(--spacing-md) + 1px));
+      border: 1px solid transparent;
+      border-radius: var(--border-radius-pill);
+      color: var(--text-default-default);
       text-decoration: none;
-      transition:
-        opacity 160ms ease,
-        visibility 160ms;
     }
     :host(.scrolled) .name {
-      opacity: 0;
-      visibility: hidden;
+      margin-inline-start: 0;
+      background: var(--surface-default-default);
+      border-color: var(--border-default-default);
     }
+    .name,
     .links,
     .menu {
-      transition: box-shadow 160ms ease;
+      transition-property: margin, background-color, border-color, box-shadow;
+      transition-duration: 200ms;
     }
+    :host(.scrolled) .name,
     :host(.scrolled) .links,
     :host(.scrolled) .menu {
       box-shadow: 0 4px 16px color-mix(in srgb, var(--text-default-default) 12%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .name,
+      .links,
+      .menu {
+        transition: none;
+      }
     }
     .pill {
       display: flex;
