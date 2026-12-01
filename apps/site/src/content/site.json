@@ -3,10 +3,10 @@
     "name": "Sona Solanki",
     "firstName": "Sona",
     "lastName": "Solanki",
-    "eyebrow": "Design systems engineer · Dallas, TX",
+    "eyebrow": "Design systems & front-end engineer · Dallas, TX",
     "intro": [
-      "I'm a design systems engineer who works where design and code meet. Over 20+ years in front-end I've turned Figma files into accessible, production-ready components for banks, health companies and product teams.",
-      "I build the foundations teams rely on: tokens, Angular and React component libraries, and the documentation and governance that help a system get adopted."
+      "I build design systems that teams actually adopt, and the applications that run on them. For 20 years I've worked where design and code meet, turning Figma into accessible, production-ready Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
+      "I've led and worked with teams on enterprise design systems, put governance in place that cut design-to-development handoff by 30%, and scaled one component library across 15+ applications. Today, I carry the same token-first approach from Figma variables to the web and to native iOS."
     ],
     "photo": "images/sona.webp",
     "photoAlt": "Black and white photo of Sona Solanki smiling, wearing a black T-shirt at an outdoor café",
