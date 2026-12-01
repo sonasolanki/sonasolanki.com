@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { contactHref, content } from '../../content/content';
 import { Button } from '../ui/button';
+import { Notification } from '../ui/notification';
 
 type Field = 'name' | 'email' | 'message';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -13,7 +14,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 /** Contact call to action, a message form and the footer, as one full-bleed band that runs to the bottom of the page. */
 @Component({
   selector: 'ss-contact-footer',
-  imports: [Button],
+  imports: [Button, Notification],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -120,51 +121,15 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
             <div class="status" role="status">
               @switch (status()) {
                 @case ('sent') {
-                  <div class="notice success">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      width="22"
-                      height="22"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="m8 12.5 2.8 2.8L16 9.8" />
-                    </svg>
-                    <div>
-                      <p class="notice-title">Message sent</p>
-                      <p class="notice-text">
-                        Thanks{{ sentName() ? ', ' + sentName() : '' }}. I'll
-                        reply as soon as I can.
-                      </p>
-                    </div>
-                  </div>
+                  <ss-notification variant="success" heading="Message sent">
+                    Thanks{{ sentName() ? ', ' + sentName() : '' }}. I'll reply
+                    as soon as I can.
+                  </ss-notification>
                 }
                 @case ('error') {
-                  <div class="notice failure">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      width="22"
-                      height="22"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7.5v5.5M12 16.3v.01" />
-                    </svg>
-                    <div>
-                      <p class="notice-title">Message not sent</p>
-                      <p class="notice-text">{{ failure() }}</p>
-                    </div>
-                  </div>
+                  <ss-notification variant="error" heading="Message not sent">
+                    {{ failure() }}
+                  </ss-notification>
                 }
               }
             </div>
@@ -284,44 +249,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       flex: 1 1 100%;
       margin: 0;
     }
-    /* Inline notification: a card on the default surface (the section tint is too close to the page
-       for a tinted box) with an accent bar and icon, so success and failure read at a glance. */
-    .notice {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--spacing-sm);
-      max-width: 560px;
-      padding: var(--spacing-md);
-      color: var(--text-default-default);
-      background: var(--surface-default-default);
-      border: 1px solid var(--border-default-default);
-      border-left: 4px solid var(--border-primary-default);
-      border-radius: var(--border-radius-md);
-      animation: notice-in 220ms ease-out;
-    }
-    .notice svg {
-      flex: none;
-      margin-top: 1px;
-      color: var(--text-primary-default);
-    }
-    .notice.failure {
-      border-left-color: var(--error);
-    }
-    .notice.failure svg {
-      color: var(--error);
-    }
-    .notice p {
-      margin: 0;
-    }
-    .notice-title {
-      font-weight: 600;
-    }
-    @keyframes notice-in {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-    }
     .send {
       padding: 10px 18px;
       font: inherit;
@@ -367,9 +294,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
     @media (prefers-reduced-motion: reduce) {
       .send {
         transition: none;
-      }
-      .notice {
-        animation: none;
       }
     }
   `,

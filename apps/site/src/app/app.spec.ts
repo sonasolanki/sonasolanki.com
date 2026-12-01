@@ -100,4 +100,21 @@ describe('App', () => {
     const name = page.querySelector<HTMLInputElement>('#cf-name')!;
     expect(name.getAttribute('aria-invalid')).toBe('true');
   });
+
+  it('shows the form confirmation as a notification without a dismiss button', async () => {
+    const form = page.querySelector<HTMLFormElement>('ss-contact-footer form')!;
+    const set = (name: string, value: string) =>
+      (form.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value = value);
+    set('name', 'Sona Solanki');
+    set('email', 'a@b.co');
+    set('message', 'hi');
+    set('website', 'bot'); // the honeypot path succeeds without sending anything
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const notice = page.querySelector('ss-contact-footer ss-notification');
+    expect(notice?.textContent).toContain('Message sent');
+    expect(notice?.textContent).toContain('Thanks, Sona');
+    expect(notice?.querySelector('button')).toBeNull();
+  });
 });
