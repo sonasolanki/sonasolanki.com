@@ -16,6 +16,9 @@ import { content } from '../../content/content';
             <a
               class="item link"
               [href]="cert.url"
+              [attr.aria-label]="
+                'View certificate for ' + cert.name + ' (opens in a new tab)'
+              "
               target="_blank"
               rel="noopener"
             >
@@ -23,7 +26,6 @@ import { content } from '../../content/content';
               <span class="t-caption muted"
                 >{{ cert.issuer }} · {{ cert.date }}</span
               >
-              <span class="visually-hidden">(opens in a new tab)</span>
               <svg
                 class="arrow"
                 viewBox="0 0 24 24"
@@ -82,18 +84,28 @@ import { content } from '../../content/content';
       border-radius: var(--border-radius-md);
     }
     .link {
+      isolation: isolate;
       color: inherit;
       text-decoration: none;
-      transition:
-        background-color 150ms ease,
-        border-color 150ms ease;
     }
-    /* Teal tint on hover and keyboard focus: 15.5:1 for the name and 5.1:1 for the caption in light,
-       13.3:1 and 5.7:1 in dark, so it stays WCAG 2.1 AA. */
-    .link:hover,
-    .link:focus-visible {
+    /* The tint rises from the bottom edge of the card (a clipped layer behind the text), and only
+       once it has filled the card does the arrow appear. Contrast over the tint: 15.5:1 for the
+       name and 5.1:1 for the caption in light, 13.3:1 and 5.7:1 in dark, so it stays WCAG 2.1 AA. */
+    .link::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      box-sizing: border-box;
+      border: 1px solid var(--border-primary-default);
+      border-radius: inherit;
       background: var(--surface-primary-subtle);
-      border-color: var(--border-primary-default);
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 300ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+    .link:hover::before,
+    .link:focus-visible::before {
+      clip-path: inset(0);
     }
     .link:focus-visible {
       outline: 2px solid var(--border-primary-default);
@@ -117,11 +129,14 @@ import { content } from '../../content/content';
     .link:focus-visible .arrow {
       opacity: 1;
       transform: none;
+      /* Waits for the tint to finish rising. */
+      transition-delay: 260ms;
     }
     @media (prefers-reduced-motion: reduce) {
       .link,
+      .link::before,
       .arrow {
-        transition: none;
+        transition: none !important;
       }
     }
     .name {

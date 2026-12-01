@@ -6,7 +6,9 @@ describe('App', () => {
   let page: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     page = fixture.nativeElement as HTMLElement;
@@ -20,12 +22,20 @@ describe('App', () => {
   });
 
   it('renders a row for every role and a card for every project', () => {
-    expect(page.querySelectorAll('[ss-experience-row]').length).toBe(content.experience.roles.length);
-    expect(page.querySelectorAll('[ss-work-card]').length).toBe(content.work.projects.length);
+    expect(page.querySelectorAll('[ss-experience-row]').length).toBe(
+      content.experience.roles.length,
+    );
+    expect(page.querySelectorAll('[ss-work-card]').length).toBe(
+      content.work.projects.length,
+    );
   });
 
   it('links each case study PDF with a new-tab fallback', () => {
-    const pdfs = [...page.querySelectorAll<HTMLAnchorElement>('a[href$=".pdf"][target="_blank"]')];
+    const pdfs = [
+      ...page.querySelectorAll<HTMLAnchorElement>(
+        'a[href$=".pdf"][target="_blank"]',
+      ),
+    ];
     expect(pdfs.map((a) => a.getAttribute('href'))).toEqual([
       'case-studies/la-bella-esthetics.pdf',
       'case-studies/base-zero.pdf',
@@ -38,10 +48,20 @@ describe('App', () => {
   it('opens a case study in its own window on a plain click', () => {
     const opened = { opener: window } as unknown as Window;
     const open = vi.spyOn(window, 'open').mockReturnValue(opened);
-    const link = page.querySelector<HTMLAnchorElement>('a[href="case-studies/base-zero.pdf"]')!;
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    const link = page.querySelector<HTMLAnchorElement>(
+      'a[href="case-studies/base-zero.pdf"]',
+    )!;
+    const click = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+    });
     link.dispatchEvent(click);
-    expect(open).toHaveBeenCalledWith(link.href, '_blank', expect.stringContaining('popup'));
+    expect(open).toHaveBeenCalledWith(
+      link.href,
+      '_blank',
+      expect.stringContaining('popup'),
+    );
     expect(click.defaultPrevented).toBe(true);
     expect(opened.opener).toBeNull();
     expect(link.textContent).toContain('opens in a new window');
@@ -51,12 +71,17 @@ describe('App', () => {
   it('links certifications that have a credential and leaves the rest as plain cards', () => {
     const items = page.querySelectorAll('ss-certifications li');
     expect(items.length).toBe(7);
-    const links = [...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a')];
+    const links = [
+      ...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a'),
+    ];
     expect(links.length).toBe(5);
     for (const a of links) {
       expect(a.target).toBe('_blank');
       expect(a.rel).toBe('noopener');
-      expect(a.textContent).toContain('opens in a new tab');
+      const name = a.querySelector('.name')?.textContent?.trim();
+      expect(a.getAttribute('aria-label')).toBe(
+        `View certificate for ${name} (opens in a new tab)`,
+      );
     }
   });
 });
