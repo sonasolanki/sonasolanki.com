@@ -214,23 +214,34 @@ export class SiteHeader {
       '(prefers-reduced-motion: reduce)',
     );
     // Measured with the h1 untransformed; recomputed on resize and once web fonts load.
-    let m = { range: 1, dx: 0, scale: 1 };
+    let m = { range: 1, dx: 0, scale: 1, opszFrom: 144, opszTo: 26 };
     let frame = 0;
+
+    const clampOpsz = (v: number) => Math.min(144, Math.max(9, v));
 
     const measure = () => {
       h1.style.transform = '';
+      h1.style.fontVariationSettings = '';
       const from = h1.getBoundingClientRect();
       const to = target.getBoundingClientRect(); // the header is sticky, so this is fixed in the viewport
       const pill = target.parentElement!.getBoundingClientRect();
-      const scale =
-        parseFloat(getComputedStyle(target).fontSize) /
-        parseFloat(getComputedStyle(h1).fontSize);
+      const fromSize = parseFloat(getComputedStyle(h1).fontSize);
+      const toSize = parseFloat(getComputedStyle(target).fontSize);
+      const scale = toSize / fromSize;
+      // Fraunces redraws its letters for the size (the opsz axis), so 100px type is narrower and
+      // finer than the same text at 26px. The h1 blends to the small size's optical size as it
+      // shrinks, so at the end its letters, and its width, match the header name exactly.
+      const opszFrom = clampOpsz(fromSize);
+      const opszTo = clampOpsz(toSize);
+      h1.style.fontVariationSettings = `'opsz' ${opszTo}`;
+      const endWidth = h1.getBoundingClientRect().width;
+      h1.style.fontVariationSettings = '';
       // The h1's pill, in its own unscaled pixels, so that at the end scale it covers the header pill.
       const px = (v: number) => `${v / scale}px`;
       h1.style.setProperty('--pill-left', px(to.left - pill.left));
       h1.style.setProperty(
         '--pill-right',
-        px(pill.right - (to.left + from.width * scale)),
+        px(pill.right - (to.left + endWidth * scale)),
       );
       h1.style.setProperty(
         '--pill-block',
@@ -244,6 +255,8 @@ export class SiteHeader {
         range: Math.max(1, startTop - endTop),
         dx: to.left - from.left,
         scale,
+        opszFrom,
+        opszTo,
       };
       update();
     };
@@ -257,6 +270,7 @@ export class SiteHeader {
         eyebrow.style.opacity = p === 0 ? '' : String(Math.max(0, 1 - p / 0.6));
       if (reduceMotion?.matches) {
         h1.style.transform = '';
+        h1.style.fontVariationSettings = '';
         h1.style.opacity = '';
         h1.style.removeProperty('--pill');
         return;
@@ -267,11 +281,17 @@ export class SiteHeader {
         '--pill',
         String(Math.min(1, Math.max(0, (p - 0.15) / 0.35))),
       );
+      // Ease-out, so the name decelerates into the header instead of stopping dead. The h1 already
+      // scrolls up at scroll speed, so the vertical correction is range * (p - e): zero at both
+      // ends, and it cancels the scroll speed exactly as the name arrives.
+      const e = Math.sin((p * Math.PI) / 2);
       h1.style.transformOrigin = 'left top';
       h1.style.transform =
         p === 0
           ? ''
-          : `translateX(${m.dx * p}px) scale(${1 + (m.scale - 1) * p})`;
+          : `translate(${m.dx * e}px, ${m.range * (p - e)}px) scale(${1 + (m.scale - 1) * e})`;
+      h1.style.fontVariationSettings =
+        p === 0 ? '' : `'opsz' ${m.opszFrom + (m.opszTo - m.opszFrom) * e}`;
       h1.style.opacity = p >= 1 ? '0' : '';
     };
     const onScroll = () => {
@@ -289,6 +309,7 @@ export class SiteHeader {
       window.removeEventListener('resize', measure);
       reduceMotion?.removeEventListener('change', update);
       h1.style.transform = '';
+      h1.style.fontVariationSettings = '';
       h1.style.opacity = '';
       if (eyebrow) eyebrow.style.opacity = '';
       for (const v of [
