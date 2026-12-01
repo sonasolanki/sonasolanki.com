@@ -215,11 +215,18 @@ interface NavItem {
       list-style: none;
     }
     .brand {
+      --gap: var(--spacing-xs);
       display: flex;
       align-items: center;
-      gap: var(--spacing-xs);
+      gap: var(--gap);
     }
-    /* Resume and LinkedIn shortcuts beside the name, shown once the page's own buttons scroll away. */
+    .name {
+      position: relative;
+      z-index: 1;
+    }
+    /* Resume and LinkedIn shortcuts. They sit tucked behind the name pill and slide out from under
+       it to the right when the page's own buttons scroll away (the extra 14px keeps the rounded
+       corners from peeking out past the name pill's curved end). */
     .quick {
       display: flex;
       gap: 2px;
@@ -227,16 +234,20 @@ interface NavItem {
       background: var(--surface-default-default);
       border: 1px solid var(--border-default-default);
       border-radius: var(--border-radius-pill);
-      opacity: 0;
+      transform: translateX(calc(-100% - var(--gap) - 14px));
       visibility: hidden;
       transition:
-        opacity 150ms ease,
-        visibility 0s linear 150ms;
+        transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s linear 300ms;
     }
     .quick.show {
-      opacity: 1;
+      transform: none;
       visibility: visible;
       transition-delay: 0s;
+    }
+    /* No slide while the name itself is hidden: there'd be nothing to tuck behind. */
+    :host(:not(.docked)) .quick {
+      transition: none;
     }
     .icon {
       display: grid;
@@ -263,7 +274,7 @@ interface NavItem {
         gap: var(--spacing-xs);
       }
       .brand {
-        gap: var(--spacing-xxs);
+        --gap: var(--spacing-xxs);
       }
       .name {
         padding: calc(var(--spacing-xxs) + 6px) var(--spacing-sm);
