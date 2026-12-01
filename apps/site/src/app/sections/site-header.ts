@@ -218,11 +218,13 @@ export class SiteHeader {
   /**
    * Ties the hero h1 to scroll: over the distance it takes the h1 to scroll up to the header, it
    * scales down to the name pill's size and slides left to the pill's position. Once there it hides
-   * and the pill shows. Returns a cleanup function.
+   * and the pill shows. The eyebrow line above the h1 fades out over the first part of the same
+   * scroll, so it's gone before the name passes it. Returns a cleanup function.
    */
   private morphHeroName(): () => void {
     const h1 = document.getElementById('hero-name');
     const target = this.nameText().nativeElement;
+    const eyebrow = h1?.previousElementSibling as HTMLElement | null;
     if (!h1) {
       this.docked.set(true);
       return () => undefined;
@@ -256,6 +258,9 @@ export class SiteHeader {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / m.range));
       this.docked.set(p >= 1);
+      // Opacity only, so it applies with reduced motion too.
+      if (eyebrow)
+        eyebrow.style.opacity = p === 0 ? '' : String(Math.max(0, 1 - p / 0.6));
       if (reduceMotion?.matches) {
         h1.style.transform = '';
         h1.style.opacity = '';
@@ -284,6 +289,7 @@ export class SiteHeader {
       reduceMotion?.removeEventListener('change', update);
       h1.style.transform = '';
       h1.style.opacity = '';
+      if (eyebrow) eyebrow.style.opacity = '';
     };
   }
 }
