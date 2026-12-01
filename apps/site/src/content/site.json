@@ -21,43 +21,43 @@
     "intro": "Twenty years across banking, healthcare and product teams, mostly building and governing design systems.",
     "roles": [
       {
-        "dates": "Current",
-        "location": "Self-employed",
-        "title": "Independent Design System & Product Projects",
+        "dates": "Sep 2026 – Present",
+        "location": "Freelance",
+        "title": "Design Technologist & Design Systems Engineer",
         "company": "Self-Employed",
         "bullets": [
-          "Building the La Bella design system: an Nx monorepo with 18 standalone Angular 22 components, each with a Storybook story and a spec, and a Style Dictionary token package.",
-          "Built the La Bella marketing website from the library and tokens: eight lazy-loaded routes, per-page metadata and redirects from the old site's URLs.",
-          "Building Base Zero, a reusable design system starter, in Claude Code, exploring how AI tools can speed up building, theming and documenting a system.",
-          "Built and maintained the Beacon design system for NBME, including its token library, components and Figma assets."
+          "NBME (contract): built the foundation for Beacon, NBME's new design system: a 13-step color scale per brand color and a Metropolis type scale shipped as CSS, SCSS, JSON and Tokens Studio files, plus a Stencil.js library with Storybook and Chromatic.",
+          "Base Zero: a reusable multi-brand design system in a Turborepo and pnpm monorepo. Style Dictionary builds layered tokens, and Stencil.js web components ship with generated Angular and React wrappers from one source.",
+          "La Bella Esthetics: designed in Figma and built in Angular with Nx: 18 standalone components with specs and Storybook stories, Style Dictionary tokens, a custom Nx generator and a marketing site built from the library.",
+          "Roll for Glory, a React 19 dice game with Light, Dark and High-Contrast themes and a full WCAG color audit, and Spellspin, an offline-first Angular and Capacitor dice app for iOS and Android (in progress)."
         ],
         "skills": [
-          "Angular",
-          "Nx",
-          "Style Dictionary",
           "Design tokens",
-          "Claude Code",
-          "Figma"
+          "StencilJS",
+          "Angular",
+          "Figma",
+          "Storybook",
+          "Claude Code"
         ]
       },
       {
         "dates": "Nov 2025 – Sep 2026",
         "location": "Remote · Financial services",
-        "title": "Design System Developer",
+        "title": "Design System Developer (Contract)",
         "company": "First Citizens Bank",
         "bullets": [
-          "Led the Angular upgrade from v19 to v22, adopting Angular Signals to modernize state management.",
-          "Supported the Evolve design system's token architecture, delivered in CSS, SCSS, W3C-style JSON and Tokens Studio formats, with theming for Angular Material.",
-          "Built and delivered 20+ reusable Angular components, converting Figma components into production web components to WCAG 2.1 AA.",
-          "Tested components with axe and VoiceOver, and audited the tokens for contrast so failures were caught before production."
+          "Built and delivered 20+ reusable Angular components from Figma designs, speeding up design-to-development across product teams.",
+          "Developed every component to WCAG 2.1 AA, making accessibility a foundation of the design system rather than an afterthought.",
+          "Defined best practices for scalability and accessibility with product and design teams, reducing inconsistency across the product suite.",
+          "Maintained and evolved the centralized design system as the single source of truth for UI across the organization."
         ],
         "skills": [
-          "Angular Signals",
+          "Angular",
+          "Figma",
           "Design tokens",
-          "Tokens Studio",
-          "SCSS",
-          "Accessibility",
-          "Figma"
+          "Web components",
+          "Design system governance",
+          "TypeScript"
         ]
       },
       {
@@ -66,36 +66,37 @@
         "title": "Sr. Design System Engineer",
         "company": "Convera",
         "bullets": [
-          "Led a team of 8 building and governing a scalable React-based design system: component libraries, tokens, shared Figma resources and documentation.",
-          "Created governance and contribution processes that reduced design-to-development handoff cycles by 30%.",
-          "Aligned component patterns and the design-token roadmap with engineering priorities, working with designers and product stakeholders.",
-          "Ran code reviews, mentored engineers and maintained component documentation in Storybook and Chromatic."
+          "Led a team of 8 in developing and optimizing the company's design system: a scalable, consistent and accessible foundation product teams could adopt across the organization.",
+          "Shaped a roadmap with developers and product stakeholders that aligned real customer needs with design goals and deliverables.",
+          "Put governance and contribution processes in place that reduced design-to-development handoff cycles by 30%.",
+          "Streamlined the UI development process so teams could build with clarity and consistency."
         ],
         "skills": [
-          "React",
           "Design systems",
-          "Governance",
-          "Storybook",
+          "React",
+          "TypeScript",
           "Figma",
-          "Team leadership"
+          "Accessibility (WCAG)",
+          "Team management"
         ]
       },
       {
         "dates": "Jan 2020 – May 2023",
-        "location": "Addison, TX · Healthcare services",
+        "location": "Dallas, TX · Healthcare services",
         "title": "Sr. Front End Engineer",
         "company": "Signify Health",
         "bullets": [
-          "Partnered with the UX team to create, document and scale the Carbonate design system and its Figma libraries across 15+ applications.",
-          "Built production Angular applications on a Java-backed REST API layer, contributing to a 42% reduction in development time.",
-          "Documented the design system in Zeroheight and built end-to-end test coverage with Selenium."
+          "Supported and helped build multiple applications across the organization, keeping design consistency and system adoption in view and contributing to a 42% reduction in development time.",
+          "Advocated for the enterprise design system, working with UX and development teams to continuously improve, update and test components.",
+          "Partnered with the UX team to document, scale and maintain the component library across 15+ applications."
         ],
         "skills": [
           "Angular",
-          "Angular Material",
-          "Figma libraries",
-          "Zeroheight",
-          "Selenium"
+          "StencilJS",
+          "TypeScript",
+          "Figma",
+          "Accessibility (WCAG)",
+          "Team leadership"
         ]
       },
       {
@@ -104,50 +105,73 @@
         "title": "Front End Manager (Freelance)",
         "company": "Alight Solutions",
         "bullets": [
-          "Streamlined the Angular UI development process across application teams, cutting technical debt and design inconsistencies by nearly 50%.",
-          "Established a feedback loop between design and engineering to keep the component library aligned with evolving needs."
+          "Improved the UI development process to reduce technical debt, cutting design inconsistencies by nearly 50% and helping teams work more efficiently.",
+          "Led the creation of scalable design system components for consistent implementation across applications.",
+          "Integrated the components into existing apps with product and engineering, and set up a feedback loop with designers so the system kept pace with customer needs."
         ],
-        "skills": ["Angular", "Component library", "Design–dev collaboration"]
+        "skills": [
+          "Angular",
+          "StencilJS",
+          "TypeScript",
+          "Figma",
+          "Team management",
+          "Accessibility (WCAG)"
+        ]
       },
       {
         "dates": "Jan 2019 – Sep 2019",
         "location": "Dallas, TX · Digital assessment",
         "title": "UI IV Engineer (Freelance)",
-        "company": "TurnItIn",
+        "company": "ExamSoft",
         "bullets": [
-          "Developed Angular applications on AWS using framework-independent web components, integrated with backend APIs.",
-          "Built end-to-end coverage with Cypress and audited legacy applications for performance and accessibility, reducing bugs and inconsistencies by 28%."
+          "Built Angular applications on AWS, integrating design system web components for consistency and reuse.",
+          "Helped establish a pattern library, global styling and a framework-independent component set with an online style guide.",
+          "Reviewed legacy applications for performance issues and accessibility gaps and updated them with a modern UI, reducing bugs and inconsistencies by 28%."
         ],
         "skills": [
           "Angular",
-          "Web components",
+          "StencilJS",
           "AWS",
-          "Cypress",
-          "Accessibility"
+          "TypeScript",
+          "Sketch",
+          "Accessibility (WCAG)"
+        ]
+      },
+      {
+        "dates": "Mar 2015 – Jan 2019",
+        "location": "Plano, TX · Financial services",
+        "title": "Front-End Developer / User Experience Designer",
+        "company": "Capital One",
+        "bullets": [
+          "Designed and developed components for the Auto FS design system, gathering feedback from teams across the company on how the components were used.",
+          "Brought visual and interactive elements to life for customers, product owners, designers, operations and research, creating tools for consumer financial services.",
+          "Built for Capital One Auto Refinance and Auto Navigator, and presented at nationwide C3 development meetings."
+        ],
+        "skills": [
+          "Angular",
+          "Sketch",
+          "Wireframing",
+          "Prototyping",
+          "Service design",
+          "Accessibility (WCAG)"
         ]
       },
       {
         "dates": "Apr 2018 – Oct 2018",
         "location": "Plano, TX · Financial services",
-        "title": "Sr. Front End Engineer",
+        "title": "Senior Front End Engineer (Freelance)",
         "company": "USAA",
         "bullets": [
-          "Built a new customer-facing UI in React, integrated with backend services.",
-          "Partnered with the design team on component best practices, helping bootstrap an enterprise design system."
+          "Created a new customer-facing UI in React, working with the design team on best practices for component development.",
+          "Partnered with designers to optimize the Sketch library, laying the groundwork for the enterprise design system."
         ],
-        "skills": ["React", "Design systems", "Component patterns"]
-      },
-      {
-        "dates": "Mar 2015 – Jan 2019",
-        "location": "Plano, TX · Financial services",
-        "title": "Front-End Developer / UX Designer",
-        "company": "Capital One",
-        "bullets": [
-          "Designed and built Angular components for the Auto FS design system, working across both design and development.",
-          "Supported design team workshops and presented at nationwide C3 development meetings on mentorship and on building the AutoNavigator application.",
-          "Tested components for accessibility with axe and VoiceOver."
-        ],
-        "skills": ["Angular", "Design systems", "UX design", "Accessibility"]
+        "skills": [
+          "React",
+          "TypeScript",
+          "Sketch",
+          "Responsive design",
+          "Accessibility (WCAG)"
+        ]
       }
     ]
   },
