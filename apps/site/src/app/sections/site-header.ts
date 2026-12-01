@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   computed,
+  effect,
   Component,
   DestroyRef,
   ElementRef,
@@ -31,22 +32,55 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container bar">
-      <div class="brand">
-        <a
-          class="pill name t-h4"
-          href="#top"
-          [attr.aria-hidden]="docked() ? null : 'true'"
-          [attr.tabindex]="docked() ? null : -1"
+      <div class="brand" [class.show]="showQuick()" [class.seen]="seen()">
+        <!-- Goo filter: blur, then a hard alpha threshold, so shapes that get close melt together. -->
+        <svg
+          class="defs"
+          width="0"
+          height="0"
+          aria-hidden="true"
+          focusable="false"
         >
-          <span #nameText
-            >{{ person.firstName }} <em>{{ person.lastName }}</em></span
+          <filter
+            id="ss-goo"
+            filterUnits="userSpaceOnUse"
+            x="-40"
+            y="-40"
+            width="700"
+            height="140"
+            color-interpolation-filters="sRGB"
           >
-        </a>
-        <div
-          class="quick"
-          [class.show]="showQuick()"
-          [attr.aria-hidden]="showQuick() ? null : 'true'"
-        >
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+            />
+          </filter>
+        </svg>
+        <div class="namewrap">
+          <!-- The pill backgrounds, drawn as two goo layers (border colour 1px bigger, then fill) so the
+             drop that pulls away from the name pill keeps its outline. -->
+          <div class="goo" aria-hidden="true">
+            <div class="layer edge">
+              <i class="b b1"></i><i class="b b2"></i>
+            </div>
+            <div class="layer fill">
+              <i class="b b1"></i><i class="b b2"></i>
+            </div>
+          </div>
+          <a
+            class="pill name t-h4"
+            href="#top"
+            [attr.aria-hidden]="docked() ? null : 'true'"
+            [attr.tabindex]="docked() ? null : -1"
+          >
+            <span #nameText
+              >{{ person.firstName }} <em>{{ person.lastName }}</em></span
+            >
+          </a>
+        </div>
+        <div class="quick" [attr.aria-hidden]="showQuick() ? null : 'true'">
           <a
             class="icon"
             [href]="links.resume"
@@ -64,7 +98,9 @@ interface NavItem {
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path
+                d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+              />
               <path d="M14 3v5h5" />
               <path d="M12 11v6M9.5 14.5 12 17l2.5-2.5" />
             </svg>
@@ -89,7 +125,9 @@ interface NavItem {
               aria-hidden="true"
             >
               <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
-              <path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+              <path
+                d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"
+              />
             </svg>
             <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
           </a>
@@ -216,38 +254,138 @@ interface NavItem {
     }
     .brand {
       --gap: var(--spacing-xs);
+      /* Size of the drop: two 34px icon buttons, 2px between, 4px padding and 1px border. */
+      --qw: 80px;
+      --qh: 44px;
+      --tuck: calc(-100% - var(--gap) - 14px);
       display: flex;
       align-items: center;
       gap: var(--gap);
     }
+    .defs {
+      position: absolute;
+    }
+    .namewrap {
+      position: relative;
+    }
+    .goo,
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .goo {
+      z-index: 0;
+      /* Only once the header name is showing; until then the hero's own pill is the name. */
+      opacity: 0;
+    }
+    :host(.docked) .goo {
+      opacity: 1;
+    }
+    .edge {
+      --inf: 1px;
+      --c: var(--border-default-default);
+    }
+    .fill {
+      --inf: 0px;
+      --c: var(--surface-default-default);
+    }
+    .b {
+      position: absolute;
+      background: var(--c);
+      border-radius: 999px;
+    }
+    .b1 {
+      inset: calc(-1 * var(--inf));
+    }
+    .b2 {
+      top: 50%;
+      left: calc(100% + var(--gap) - var(--inf));
+      width: calc(var(--qw) + 2 * var(--inf));
+      height: calc(var(--qh) + 2 * var(--inf));
+      margin-top: calc(-0.5 * var(--qh) - var(--inf));
+      transform-origin: left center;
+      transform: translateX(var(--tuck));
+    }
     .name {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
-    /* Resume and LinkedIn shortcuts. They sit tucked behind the name pill and slide out from under
-       it to the right when the page's own buttons scroll away (the extra 14px keeps the rounded
-       corners from peeking out past the name pill's curved end). */
+    /* Resume and LinkedIn. The drop (.b2) and its icons start tucked inside the name pill. Coming
+       out, the drop is pulled out like water, with a neck that stretches and snaps, overshoots, and
+       wobbles to rest; going back it is drawn in again. Icons travel with it but stay sharp. */
     .quick {
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
       display: flex;
       gap: 2px;
+      width: var(--qw);
+      height: var(--qh);
       padding: var(--spacing-xxs);
-      background: var(--surface-default-default);
-      border: 1px solid var(--border-default-default);
-      border-radius: var(--border-radius-pill);
-      transform: translateX(calc(-100% - var(--gap) - 14px));
+      border: 1px solid transparent;
       visibility: hidden;
-      transition:
-        transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-        visibility 0s linear 300ms;
+      transform: translateX(var(--tuck));
+      /* Stays visible through the return trip, then hides. */
+      transition: visibility 0s linear 600ms;
     }
-    .quick.show {
+    .brand.show .b2,
+    .brand.show .quick {
       transform: none;
+    }
+    .brand.show .quick {
       visibility: visible;
       transition-delay: 0s;
     }
-    /* No slide while the name itself is hidden: there'd be nothing to tuck behind. */
+    /* The drop is a smaller blob hidden inside the name pill. It pulls out (the goo filter draws the
+       teardrop and the neck), the neck thins and snaps, and it settles as its own pill. The filter
+       only runs during the motion, so at rest both pills are crisp. */
+    .brand.show .b2,
+    .brand.show .quick {
+      animation: drop-out 900ms cubic-bezier(0.55, 0.1, 0.25, 1) both;
+    }
+    .brand.show .layer {
+      animation: goo-on 900ms step-end both;
+    }
+    .brand.seen:not(.show) .b2,
+    .brand.seen:not(.show) .quick {
+      animation: drop-in 600ms cubic-bezier(0.55, 0, 0.8, 0.45) both;
+    }
+    .brand.seen:not(.show) .layer {
+      animation: goo-on 600ms step-end both;
+    }
+    /* Not docked: the name isn't showing, so there is nothing to come out of. Snap shut. */
+    :host(:not(.docked)) .b2,
+    :host(:not(.docked)) .quick,
+    :host(:not(.docked)) .layer {
+      animation: none;
+    }
     :host(:not(.docked)) .quick {
-      transition: none;
+      visibility: hidden;
+    }
+    @keyframes drop-out {
+      from {
+        transform: translateX(var(--tuck)) scale(0.7);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes drop-in {
+      from {
+        transform: none;
+      }
+      to {
+        transform: translateX(var(--tuck)) scale(0.7);
+      }
+    }
+    @keyframes goo-on {
+      from {
+        filter: url(#ss-goo);
+      }
+      to {
+        filter: none;
+      }
     }
     .icon {
       display: grid;
@@ -264,9 +402,13 @@ interface NavItem {
     @media (prefers-reduced-motion: reduce) {
       .name,
       .links,
-      .menu,
-      .quick {
+      .menu {
         transition: none;
+      }
+      .b2,
+      .quick,
+      .layer {
+        animation: none !important;
       }
     }
     @media (max-width: 767px) {
@@ -274,7 +416,9 @@ interface NavItem {
         gap: var(--spacing-xs);
       }
       .brand {
-        --gap: var(--spacing-xxs);
+        --gap: var(--spacing-xs);
+        --qw: 72px;
+        --qh: 40px;
       }
       .name {
         padding: calc(var(--spacing-xxs) + 6px) var(--spacing-sm);
@@ -356,11 +500,16 @@ export class SiteHeader {
   /** True while the page's own Resume / LinkedIn buttons are all scrolled out of view. */
   readonly ctaOffscreen = signal(false);
   readonly showQuick = computed(() => this.docked() && this.ctaOffscreen());
+  /** Set once the drop has come out for the first time, so it only plays the return trip after that. */
+  readonly seen = signal(false);
   private readonly nameText =
     viewChild.required<ElementRef<HTMLElement>>('nameText');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    effect(() => {
+      if (this.showQuick()) this.seen.set(true);
+    });
     afterNextRender(() => {
       const observer = new IntersectionObserver(
         (entries) => {
