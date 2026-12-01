@@ -350,7 +350,9 @@ export class ContactFooter {
         headers: { Accept: 'application/json' },
         body: data,
       });
-      if (!response.ok) throw new Error(String(response.status));
+      // A static server answers unknown paths with an HTML page, so insist on the endpoint's JSON.
+      const result = (await response.json()) as { ok?: boolean };
+      if (!response.ok || !result.ok) throw new Error(String(response.status));
       form.reset();
       this.status.set('sent');
     } catch {
