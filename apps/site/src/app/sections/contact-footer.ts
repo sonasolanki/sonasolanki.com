@@ -117,16 +117,57 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
             >
               {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
             </button>
-            <p class="status t-body" role="status">
+            <div class="status" role="status">
               @switch (status()) {
                 @case ('sent') {
-                  Thanks. Your message is on its way, and I'll reply soon.
+                  <div class="notice success">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="m8 12.5 2.8 2.8L16 9.8" />
+                    </svg>
+                    <div>
+                      <p class="notice-title">Message sent</p>
+                      <p class="notice-text">
+                        Thanks{{ sentName() ? ', ' + sentName() : '' }}. I'll
+                        reply as soon as I can.
+                      </p>
+                    </div>
+                  </div>
                 }
                 @case ('error') {
-                  <span class="error">{{ failure() }}</span>
+                  <div class="notice failure">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7.5v5.5M12 16.3v.01" />
+                    </svg>
+                    <div>
+                      <p class="notice-title">Message not sent</p>
+                      <p class="notice-text">{{ failure() }}</p>
+                    </div>
+                  </div>
                 }
               }
-            </p>
+            </div>
           </div>
         </form>
       }
@@ -240,7 +281,46 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       gap: var(--spacing-md);
     }
     .status {
+      flex: 1 1 100%;
       margin: 0;
+    }
+    /* Inline notification: a card on the default surface (the section tint is too close to the page
+       for a tinted box) with an accent bar and icon, so success and failure read at a glance. */
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      max-width: 560px;
+      padding: var(--spacing-md);
+      color: var(--text-default-default);
+      background: var(--surface-default-default);
+      border: 1px solid var(--border-default-default);
+      border-left: 4px solid var(--border-primary-default);
+      border-radius: var(--border-radius-md);
+      animation: notice-in 220ms ease-out;
+    }
+    .notice svg {
+      flex: none;
+      margin-top: 1px;
+      color: var(--text-primary-default);
+    }
+    .notice.failure {
+      border-left-color: var(--error);
+    }
+    .notice.failure svg {
+      color: var(--error);
+    }
+    .notice p {
+      margin: 0;
+    }
+    .notice-title {
+      font-weight: 600;
+    }
+    @keyframes notice-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
     }
     .send {
       padding: 10px 18px;
@@ -288,6 +368,9 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       .send {
         transition: none;
       }
+      .notice {
+        animation: none;
+      }
     }
   `,
 })
@@ -306,6 +389,7 @@ export class ContactFooter {
 
   readonly status = signal<Status>('idle');
   readonly failure = signal('');
+  readonly sentName = signal('');
   readonly errors = signal<Partial<Record<Field, string>>>({});
 
   protected async send(event: Event, form: HTMLFormElement): Promise<void> {
@@ -330,6 +414,8 @@ export class ContactFooter {
       form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+
+    this.sentName.set(value('name').split(/\s+/)[0]);
 
     // A filled honeypot means a bot: say thanks and send nothing.
     if (value('website')) {
