@@ -215,11 +215,6 @@ interface NavItem {
     </header>
   `,
   styles: `
-    @property --e {
-      syntax: '<number>';
-      inherits: true;
-      initial-value: 0;
-    }
     .bar {
       display: flex;
       align-items: center;
@@ -302,18 +297,8 @@ interface NavItem {
       /* Size of the drop: two 34px icon buttons, 2px between, 4px padding and 1px border. */
       --qw: 80px;
       --qh: 44px;
-      /* --e is the drop's progress, 0 = tucked inside the name pill, 1 = out. One number drives the
-         drop's position, its size and the clip on the icons, so they always agree. */
-      --e: 0;
-      --reach: calc(var(--qw) + var(--gap) + 14px);
-      --drop-tf: translateX(calc(-1 * var(--reach) * (1 - var(--e))))
-        scale(calc(0.6 + 0.4 * var(--e)));
-      /* Left edge of what's visible of the icons: the name pill's right edge, in the icons' own
-         coordinates. Everything left of it is behind the name pill. */
-      --clip-l: calc(
-        (-1 * var(--gap) + var(--reach) * (1 - var(--e))) /
-          (0.6 + 0.4 * var(--e))
-      );
+      /* How far left of its resting place the drop starts, so it is tucked inside the name pill. */
+      --tuck: calc(-1 * (var(--qw) + var(--gap) + 14px));
       display: flex;
       align-items: center;
       gap: var(--gap);
@@ -356,14 +341,11 @@ interface NavItem {
       height: calc(var(--qh) + 2 * var(--inf));
       margin-top: calc(-0.5 * var(--qh) - var(--inf));
       transform-origin: left center;
-      transform: var(--drop-tf);
+      transform: translateX(var(--tuck)) scale(0.6);
     }
     .name {
       position: relative;
       z-index: 2;
-      /* The goo layers draw the pill (so its edge can stretch into the drop's neck); this is the text. */
-      background: transparent;
-      border-color: transparent;
     }
     /* Resume and LinkedIn. The drop (.b2) and its icons start tucked inside the name pill. Coming
        out, the drop is pulled out like water, with a neck that stretches and snaps, overshoots, and
@@ -380,29 +362,32 @@ interface NavItem {
       border: 1px solid transparent;
       visibility: hidden;
       transform-origin: left center;
-      transform: var(--drop-tf);
-      clip-path: inset(0 0 0 var(--clip-l));
+      transform: translateX(var(--tuck)) scale(0.6);
       /* Stays visible through the return trip, then hides. */
       transition: visibility 0s linear 600ms;
     }
-    .brand.show {
-      --e: 1;
+    .brand.show .b2,
+    .brand.show .quick {
+      transform: none;
     }
     .brand.show .quick {
       visibility: visible;
       transition-delay: 0s;
     }
-    /* The drop starts as a smaller blob inside the name pill, which stays in front of it. It pulls
-       out (the goo filter draws the teardrop and the neck), the neck thins and snaps, and it settles
-       as its own pill. The filter only runs during the motion, so at rest both pills are crisp. */
-    .brand.show {
-      animation: e-out 1100ms cubic-bezier(0.5, 0.05, 0.2, 1) both;
+    /* The drop starts as a smaller blob inside the name pill, which sits in front of it. It pulls
+       out from behind (the goo filter draws the teardrop and the neck), the neck thins and snaps, and
+       it settles as its own pill. The icons ride on the very same keyframes. The filter only runs
+       during the motion, so at rest both pills are crisp. */
+    .brand.show .b2,
+    .brand.show .quick {
+      animation: drop-out 1100ms cubic-bezier(0.5, 0.05, 0.2, 1) both;
     }
     .brand.show .layer {
       animation: goo-on 1100ms step-end both;
     }
-    .brand.seen:not(.show) {
-      animation: e-in 600ms cubic-bezier(0.55, 0, 0.8, 0.45) both;
+    .brand.seen:not(.show) .b2,
+    .brand.seen:not(.show) .quick {
+      animation: drop-in 600ms cubic-bezier(0.55, 0, 0.8, 0.45) both;
     }
     .brand.seen:not(.show) .layer {
       animation: goo-on 600ms step-end both;
@@ -417,7 +402,8 @@ interface NavItem {
     :host(.docked) .b1 {
       opacity: 1;
     }
-    :host(:not(.docked)) .brand.seen,
+    :host(:not(.docked)) .brand.seen .b2,
+    :host(:not(.docked)) .brand.seen .quick,
     :host(:not(.docked)) .brand.seen .layer {
       animation: none;
     }
@@ -428,20 +414,20 @@ interface NavItem {
       visibility: hidden;
       transition: none;
     }
-    @keyframes e-out {
+    @keyframes drop-out {
       from {
-        --e: 0;
+        transform: translateX(var(--tuck)) scale(0.6);
       }
       to {
-        --e: 1;
+        transform: none;
       }
     }
-    @keyframes e-in {
+    @keyframes drop-in {
       from {
-        --e: 1;
+        transform: none;
       }
       to {
-        --e: 0;
+        transform: translateX(var(--tuck)) scale(0.6);
       }
     }
     /* The neck: a strong blur while the drop is still pulling away, then weaker and weaker, so the
@@ -481,7 +467,8 @@ interface NavItem {
       .menu {
         transition: none;
       }
-      .brand,
+      .b2,
+      .quick,
       .layer {
         animation: none !important;
       }
