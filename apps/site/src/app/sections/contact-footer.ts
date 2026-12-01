@@ -23,9 +23,10 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
     >
       <h2 id="contact-heading" class="t-h2">{{ contact.heading }}</h2>
       <p class="t-body-lg">{{ contact.body }}</p>
-      <div class="actions" data-quick-links>
+      <div class="actions">
         @if (contactHref) {
-          <a ss-button variant="filled" [href]="contactHref">Contact me</a>
+          <a ss-button variant="filled" [href]="contactHref">Text me</a>
+          <span class="or muted">or</span>
         }
         <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true"
           >Connect with me</a
@@ -164,7 +165,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
     .actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: var(--spacing-sm);
+    }
+    .or {
+      padding-inline: var(--spacing-xxs);
     }
     .divider {
       display: flex;
