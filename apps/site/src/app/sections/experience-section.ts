@@ -20,8 +20,7 @@ import { Certifications } from './certifications';
             <li ss-experience-row [role]="role"></li>
           }
         </ul>
-        <div class="earlier">
-          <p class="muted">{{ experience.earlier }}</p>
+        <div class="resume">
           <a ss-button [href]="resume" download="Sona_Solanki_DesignEngineer.pdf">Resume</a>
         </div>
         <ss-certifications />
@@ -34,7 +33,7 @@ import { Certifications } from './certifications';
       padding: 0;
       list-style: none;
     }
-    .earlier {
+    .resume {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -43,7 +42,7 @@ import { Certifications } from './certifications';
       border-top: 1px solid var(--border-default-default);
     }
     @media (max-width: 767px) {
-      .earlier {
+      .resume {
         flex-direction: column;
         align-items: flex-start;
         padding-top: var(--spacing-lg);

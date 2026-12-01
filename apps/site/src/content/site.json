@@ -19,7 +19,6 @@
   "experience": {
     "heading": "Experience",
     "intro": "Twenty years across banking, healthcare and product teams, mostly building and governing design systems.",
-    "earlier": "Earlier: NantHealth and Equator. The full history is in my resume.",
     "roles": [
       {
         "dates": "Current",
@@ -199,7 +198,7 @@
   },
   "work": {
     "heading": "Work",
-    "intro": "A selection of design systems I have built, each one answering a specific question about tokens, components and adoption.",
+    "intro": "A selection of design systems and applications I've designed and built, from token pipelines and component libraries to an iPhone app and a browser game.",
     "projects": [
       {
         "id": "la-bella",
