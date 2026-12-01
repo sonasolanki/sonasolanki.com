@@ -293,7 +293,7 @@ interface NavItem {
       list-style: none;
     }
     .brand {
-      --gap: var(--spacing-xs);
+      --gap: var(--spacing-md);
       /* Size of the drop: two 34px icon buttons, 2px between, 4px padding and 1px border. */
       --qw: 80px;
       --qh: 44px;
@@ -380,10 +380,10 @@ interface NavItem {
        during the motion, so at rest both pills are crisp. */
     .brand.show .b2,
     .brand.show .quick {
-      animation: drop-out 1100ms cubic-bezier(0.5, 0.05, 0.2, 1) both;
+      animation: drop-out 1400ms linear both;
     }
     .brand.show .layer {
-      animation: goo-on 1100ms step-end both;
+      animation: goo-on 1400ms step-end both;
     }
     .brand.seen:not(.show) .b2,
     .brand.seen:not(.show) .quick {
@@ -417,6 +417,12 @@ interface NavItem {
     @keyframes drop-out {
       from {
         transform: translateX(var(--tuck)) scale(0.6);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+      }
+      55% {
+        /* Pulled out and stretched: still joined to the name pill by a thinning neck. */
+        transform: translateX(calc(-0.12 * var(--qw))) scale(1.1, 0.92);
+        animation-timing-function: cubic-bezier(0.25, 0.7, 0.3, 1);
       }
       to {
         transform: none;
@@ -434,14 +440,14 @@ interface NavItem {
        bridge thins, snaps, and the drop travels on alone. */
     @keyframes goo-on {
       0%,
-      44% {
+      54% {
         filter: url(#ss-goo-3);
       }
-      45%,
-      59% {
+      55%,
+      69% {
         filter: url(#ss-goo-2);
       }
-      60%,
+      70%,
       99% {
         filter: url(#ss-goo-1);
       }
