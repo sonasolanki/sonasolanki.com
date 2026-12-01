@@ -28,7 +28,6 @@ interface NavItem {
 @Component({
   selector: 'ss-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.docked]': 'docked()' },
   template: `
     <header class="container bar">
       <a
@@ -206,8 +205,16 @@ export class SiteHeader {
     const h1 = document.getElementById('hero-name');
     const target = this.nameText().nativeElement;
     const eyebrow = h1?.previousElementSibling as HTMLElement | null;
+    const hostEl = target.closest('ss-site-header') as HTMLElement;
+    // The h1 hides and the header pill shows in the same frame. The class is toggled directly rather
+    // than through a signal, because change detection can land a frame after the h1's opacity change,
+    // and that one frame with neither visible reads as a flash. The signal only drives aria and tabindex.
+    const setDocked = (docked: boolean) => {
+      hostEl.classList.toggle('docked', docked);
+      this.docked.set(docked);
+    };
     if (!h1) {
-      this.docked.set(true);
+      setDocked(true);
       return () => undefined;
     }
     const reduceMotion = window.matchMedia?.(
@@ -264,7 +271,7 @@ export class SiteHeader {
     const update = () => {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / m.range));
-      this.docked.set(p >= 1);
+      setDocked(p >= 1);
       // Opacity only, so it applies with reduced motion too.
       if (eyebrow)
         eyebrow.style.opacity = p === 0 ? '' : String(Math.max(0, 1 - p / 0.6));
