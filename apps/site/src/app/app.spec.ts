@@ -50,7 +50,7 @@ describe('App', () => {
 
   it('links certifications that have a credential and leaves the rest as plain cards', () => {
     const items = page.querySelectorAll('ss-certifications li');
-    expect(items.length).toBe(8);
+    expect(items.length).toBe(7);
     const links = [...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a')];
     expect(links.length).toBe(5);
     for (const a of links) {
