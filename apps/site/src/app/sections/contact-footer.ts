@@ -354,6 +354,7 @@ export class ContactFooter {
     }
 
     this.status.set('sending');
+    let reason = '';
     try {
       const response = await fetch(this.contact.formEndpoint, {
         method: 'POST',
@@ -361,15 +362,26 @@ export class ContactFooter {
         body: data,
       });
       // A static server answers unknown paths with an HTML page, so insist on the endpoint's JSON.
-      const result = (await response.json()) as { ok?: boolean };
-      if (!response.ok || !result.ok) throw new Error(String(response.status));
-      form.reset();
-      this.status.set('sent');
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (response.ok && result?.ok) {
+        form.reset();
+        this.status.set('sent');
+        return;
+      }
+      // Rejections the visitor can act on (too soon, bad input) say so; anything else is generic.
+      if (response.status === 400 || response.status === 429) {
+        reason = result?.error ?? '';
+      }
     } catch {
-      this.failure.set(
-        'Something went wrong and your message was not sent. Please try the LinkedIn link above.',
-      );
-      this.status.set('error');
+      // Network failure: fall through to the generic message.
     }
+    this.failure.set(
+      reason ||
+        `Something went wrong and your message was not sent. Please email ${this.contact.email} instead.`,
+    );
+    this.status.set('error');
   }
 }
