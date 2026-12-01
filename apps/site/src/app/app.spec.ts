@@ -28,6 +28,7 @@ describe('App', () => {
     const pdfs = [...page.querySelectorAll<HTMLAnchorElement>('a[href$=".pdf"][target="_blank"]')];
     expect(pdfs.map((a) => a.getAttribute('href'))).toEqual([
       'case-studies/la-bella-esthetics.pdf',
+      'case-studies/base-zero.pdf',
       'case-studies/a-bit-past.pdf',
       'case-studies/roll-for-glory.pdf',
     ]);

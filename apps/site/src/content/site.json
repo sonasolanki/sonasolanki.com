@@ -109,7 +109,7 @@
           "Components use only Mapped tokens, so a new brand restyles them all"
         ],
         "tags": ["Figma", "Variables", "Design tokens"],
-        "links": []
+        "links": [{ "label": "View case study", "href": "case-studies/base-zero.pdf", "style": "filled", "newTab": true }]
       },
       {
         "id": "a-bit-past",
