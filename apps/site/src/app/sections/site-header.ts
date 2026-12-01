@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { content } from '../../content/content';
 
 interface NavItem {
   id: string;
@@ -6,17 +16,30 @@ interface NavItem {
 }
 
 /**
- * Name plus the pill nav. The header is sticky (see app.scss) with no background; once the
- * page scrolls the name and nav each sit in their own pill at the top left and right. The
- * current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
+ * Sticky header (see app.scss) with no background: a name pill on the left and the pill nav on the right.
+ *
+ * At the top of the page the hero's h1 is the name, so the header's name pill is hidden. As the page
+ * scrolls, the h1 shrinks and slides up and left into the name pill's spot; when it arrives the pill
+ * takes over and stays pinned. Scrolling back up reverses it. With reduced motion the pill simply
+ * appears once the h1 has scrolled under the header.
+ *
+ * The current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
  */
 @Component({
   selector: 'ss-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.scrolled]': 'scrolled()' },
+  host: { '[class.scrolled]': 'scrolled()', '[class.docked]': 'docked()' },
   template: `
     <header class="container bar">
-      <a class="t-label name" href="#top">Sona Solanki</a>
+      <a
+        class="pill name t-h4"
+        href="#top"
+        [attr.aria-hidden]="docked() ? null : 'true'"
+      >
+        <span #nameText
+          >{{ person.firstName }} <em>{{ person.lastName }}</em></span
+        >
+      </a>
       <nav aria-label="Main">
         <button
           type="button"
@@ -57,40 +80,6 @@ interface NavItem {
     .bar > * {
       pointer-events: auto;
     }
-    /* At the top the name sits flush with the page edge as plain text. Once the page scrolls it
-       stays pinned on the left and slides into a pill that matches the nav, so it reads over content. */
-    .name {
-      display: block;
-      padding: calc(var(--spacing-xs) + var(--spacing-xxs)) var(--spacing-md);
-      margin-inline-start: calc(-1 * (var(--spacing-md) + 1px));
-      border: 1px solid transparent;
-      border-radius: var(--border-radius-pill);
-      color: var(--text-default-default);
-      text-decoration: none;
-    }
-    :host(.scrolled) .name {
-      margin-inline-start: 0;
-      background: var(--surface-default-default);
-      border-color: var(--border-default-default);
-    }
-    .name,
-    .links,
-    .menu {
-      transition-property: margin, background-color, border-color, box-shadow;
-      transition-duration: 200ms;
-    }
-    :host(.scrolled) .name,
-    :host(.scrolled) .links,
-    :host(.scrolled) .menu {
-      box-shadow: 0 4px 16px color-mix(in srgb, var(--text-default-default) 12%, transparent);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .name,
-      .links,
-      .menu {
-        transition: none;
-      }
-    }
     .pill {
       display: flex;
       margin: 0;
@@ -99,6 +88,39 @@ interface NavItem {
       background: var(--surface-default-default);
       border: 1px solid var(--border-default-default);
       border-radius: var(--border-radius-pill);
+    }
+    .name {
+      padding: calc(var(--spacing-xxs) + 2px) var(--spacing-md);
+      color: var(--text-default-default);
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+      /* Hidden until the hero h1 has shrunk into this spot. */
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 150ms ease,
+        visibility 150ms;
+    }
+    :host(.docked) .name {
+      opacity: 1;
+      visibility: visible;
+    }
+    em {
+      color: var(--text-primary-default);
+      font-style: italic;
+    }
+    .name,
+    .links,
+    .menu {
+      transition-property: opacity, visibility, box-shadow;
+      transition-duration: 150ms, 150ms, 200ms;
+    }
+    :host(.scrolled) .name,
+    :host(.scrolled) .links,
+    :host(.scrolled) .menu {
+      box-shadow: 0 4px 16px
+        color-mix(in srgb, var(--text-default-default) 12%, transparent);
     }
     .links a,
     .menu {
@@ -117,12 +139,23 @@ interface NavItem {
       font: inherit;
       cursor: pointer;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .name,
+      .links,
+      .menu {
+        transition: none;
+      }
+    }
     @media (max-width: 767px) {
+      .name {
+        padding-block: calc(var(--spacing-xxs) + 6px);
+      }
       .menu {
         display: block;
         background: var(--surface-default-default);
         border: 1px solid var(--border-default-default);
-        padding: calc(var(--spacing-xs) + var(--spacing-xxs)) calc(var(--spacing-md) + var(--spacing-xxs));
+        padding: calc(var(--spacing-xs) + var(--spacing-xxs))
+          calc(var(--spacing-md) + var(--spacing-xxs));
         font-size: var(--label-font-size);
       }
       .links {
@@ -141,6 +174,7 @@ interface NavItem {
   `,
 })
 export class SiteHeader {
+  readonly person = content.person;
   readonly items: NavItem[] = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
@@ -149,6 +183,9 @@ export class SiteHeader {
   readonly active = signal('about');
   readonly open = signal(false);
   readonly scrolled = signal(false);
+  readonly docked = signal(false);
+  private readonly nameText =
+    viewChild.required<ElementRef<HTMLElement>>('nameText');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -165,13 +202,88 @@ export class SiteHeader {
         const el = document.getElementById(item.id);
         if (el) observer.observe(el);
       }
+
+      const stopMorph = this.morphHeroName();
       const onScroll = () => this.scrolled.set(window.scrollY > 8);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
       destroyRef.onDestroy(() => {
         observer.disconnect();
         window.removeEventListener('scroll', onScroll);
+        stopMorph();
       });
     });
+  }
+
+  /**
+   * Ties the hero h1 to scroll: over the distance it takes the h1 to scroll up to the header, it
+   * scales down to the name pill's size and slides left to the pill's position. Once there it hides
+   * and the pill shows. Returns a cleanup function.
+   */
+  private morphHeroName(): () => void {
+    const h1 = document.getElementById('hero-name');
+    const target = this.nameText().nativeElement;
+    if (!h1) {
+      this.docked.set(true);
+      return () => undefined;
+    }
+    const reduceMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    );
+    // Measured with the h1 untransformed; recomputed on resize and once web fonts load.
+    let m = { range: 1, dx: 0, scale: 1 };
+    let frame = 0;
+
+    const measure = () => {
+      h1.style.transform = '';
+      const from = h1.getBoundingClientRect();
+      const to = target.getBoundingClientRect(); // the header is sticky, so this is fixed in the viewport
+      const scale =
+        parseFloat(getComputedStyle(target).fontSize) /
+        parseFloat(getComputedStyle(h1).fontSize);
+      // Scroll distance until the shrunken h1 is centred on the pill's text.
+      const endTop = to.top + to.height / 2 - (from.height * scale) / 2;
+      const startTop = from.top + window.scrollY;
+      m = {
+        range: Math.max(1, startTop - endTop),
+        dx: to.left - from.left,
+        scale,
+      };
+      update();
+    };
+
+    const update = () => {
+      frame = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / m.range));
+      this.docked.set(p >= 1);
+      if (reduceMotion?.matches) {
+        h1.style.transform = '';
+        h1.style.opacity = '';
+        return;
+      }
+      h1.style.transformOrigin = 'left top';
+      h1.style.transform =
+        p === 0
+          ? ''
+          : `translateX(${m.dx * p}px) scale(${1 + (m.scale - 1) * p})`;
+      h1.style.opacity = p >= 1 ? '0' : '';
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    reduceMotion?.addEventListener('change', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      reduceMotion?.removeEventListener('change', update);
+      h1.style.transform = '';
+      h1.style.opacity = '';
+    };
   }
 }
