@@ -52,7 +52,7 @@ describe('App', () => {
     const items = page.querySelectorAll('ss-certifications li');
     expect(items.length).toBe(8);
     const links = [...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a')];
-    expect(links.length).toBe(4);
+    expect(links.length).toBe(5);
     for (const a of links) {
       expect(a.target).toBe('_blank');
       expect(a.rel).toBe('noopener');
