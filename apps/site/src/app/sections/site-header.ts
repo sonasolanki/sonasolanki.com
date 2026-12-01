@@ -16,12 +16,11 @@ interface NavItem {
 }
 
 /**
- * Sticky header (see app.scss): a name pill on the left and the pill nav on the right, over a
- * full-width background that fades in as the page scrolls.
+ * Sticky header (see app.scss) with no background: a name pill on the left and the pill nav on the right.
  *
- * At the top of the page the hero's h1 is the name, so the header's name pill is hidden. As the page
- * scrolls, the h1 shrinks and slides up and left into the name pill's spot; when it arrives the pill
- * takes over and stays pinned. Scrolling back up reverses it. With reduced motion the pill simply
+ * At the top of the page the hero's h1 is the name, so the header's name pill is empty. As the page
+ * scrolls, the h1 shrinks and slides up and left into the pill's spot while the pill's white fill fades
+ * up behind it; when the h1 arrives the pill's own text takes over and stays pinned. Scrolling back up reverses it. With reduced motion the pill simply
  * appears once the h1 has scrolled under the header.
  *
  * The current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
@@ -31,12 +30,12 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.docked]': 'docked()' },
   template: `
-    <div class="backdrop" aria-hidden="true"></div>
     <header class="container bar">
       <a
         class="pill name t-h4"
         href="#top"
         [attr.aria-hidden]="docked() ? null : 'true'"
+        [attr.tabindex]="docked() ? null : -1"
       >
         <span #nameText
           >{{ person.firstName }} <em>{{ person.lastName }}</em></span
@@ -70,18 +69,6 @@ interface NavItem {
     </header>
   `,
   styles: `
-    /* Full-width fill behind the header. Its opacity (--header-fill, 0 to 1) is set from the
-       same scroll progress as the name, so it fades in as the name shrinks into place. */
-    .backdrop {
-      position: absolute;
-      inset: 0;
-      background: var(--surface-default-default);
-      border-bottom: 1px solid var(--border-default-default);
-      box-shadow: 0 4px 16px
-        color-mix(in srgb, var(--text-default-default) 8%, transparent);
-      opacity: var(--header-fill, 0);
-      pointer-events: none;
-    }
     .bar {
       display: flex;
       align-items: center;
@@ -109,16 +96,37 @@ interface NavItem {
       text-decoration: none;
       white-space: nowrap;
       letter-spacing: -0.02em;
-      /* Hidden until the hero h1 has shrunk into this spot. */
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        opacity 150ms ease,
-        visibility 150ms;
+      position: relative;
+      isolation: isolate;
+      /* The pill's fill and border are drawn by ::before so they can fade on their own. */
+      background: none;
+      border-color: transparent;
     }
-    :host(.docked) .name {
+    /* The white pill fades up behind the name as the hero h1 shrinks into it. Its opacity
+       (--name-fill, 0 to 1) follows the same scroll progress as the h1. */
+    .name::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--surface-default-default);
+      border: 1px solid var(--border-default-default);
+      opacity: var(--name-fill, 0);
+    }
+    /* The pill's own text takes over from the h1 once it arrives. */
+    .name span {
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+    :host(.docked) .name span {
       opacity: 1;
-      visibility: visible;
+    }
+    .bar > .name {
+      pointer-events: none;
+    }
+    :host(.docked) .bar > .name {
+      pointer-events: auto;
     }
     em {
       color: var(--text-primary-default);
@@ -226,7 +234,7 @@ export class SiteHeader {
     const eyebrow = h1?.previousElementSibling as HTMLElement | null;
     if (!h1) {
       this.docked.set(true);
-      this.host.style.setProperty('--header-fill', '1');
+      this.host.style.setProperty('--name-fill', '1');
       return () => undefined;
     }
     const reduceMotion = window.matchMedia?.(
@@ -258,7 +266,7 @@ export class SiteHeader {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / m.range));
       this.docked.set(p >= 1);
-      this.host.style.setProperty('--header-fill', String(p));
+      this.host.style.setProperty('--name-fill', String(p));
       // Opacity only, so it applies with reduced motion too.
       if (eyebrow)
         eyebrow.style.opacity = p === 0 ? '' : String(Math.max(0, 1 - p / 0.6));
@@ -291,7 +299,7 @@ export class SiteHeader {
       h1.style.transform = '';
       h1.style.opacity = '';
       if (eyebrow) eyebrow.style.opacity = '';
-      this.host.style.removeProperty('--header-fill');
+      this.host.style.removeProperty('--name-fill');
     };
   }
 }

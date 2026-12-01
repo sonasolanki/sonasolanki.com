@@ -18,19 +18,34 @@ import { Button } from '../ui/button';
           {{ person.firstName }} <em>{{ person.lastName }}</em>
         </h1>
         <p class="t-body-lg">
-          <span class="photo inline"><img [src]="person.photo" alt="" width="112" height="112" /></span>
+          <span class="photo inline"
+            ><img [src]="person.photo" alt="" width="112" height="112"
+          /></span>
           {{ person.intro[0] }}
         </p>
         @for (paragraph of person.intro.slice(1); track $index) {
           <p class="t-body-lg">{{ paragraph }}</p>
         }
         <div class="actions">
-          <a ss-button [href]="links.resume" download="Sona_Solanki_DesignEngineer.pdf">Resume</a>
-          <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true">LinkedIn</a>
+          <a
+            ss-button
+            [href]="links.resume"
+            download="Sona_Solanki_DesignEngineer.pdf"
+            >Resume</a
+          >
+          <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true"
+            >LinkedIn</a
+          >
         </div>
       </div>
       <figure class="photo side">
-        <img [src]="person.photo" [alt]="person.photoAlt" width="420" height="420" fetchpriority="high" />
+        <img
+          [src]="person.photo"
+          [alt]="person.photoAlt"
+          width="420"
+          height="420"
+          fetchpriority="high"
+        />
       </figure>
     </section>
   `,
@@ -50,6 +65,11 @@ import { Button } from '../ui/button';
     }
     .eyebrow {
       color: var(--text-tertiary-default);
+    }
+    /* Above the sticky header (z-index 30) so it stays visible as it shrinks into the name pill. */
+    h1 {
+      position: relative;
+      z-index: 31;
     }
     em {
       color: var(--text-primary-default);
