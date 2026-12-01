@@ -10,8 +10,15 @@ main {
   flex: 1;
 }
 
-.page > :not(.glow) {
+.page > :where(:not(.glow)) {
   position: relative;
+}
+
+/* The header stays at the top while the page scrolls, so the menu is always in reach. */
+.page > ss-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }
 
 /* Soft background glows from the Figma frames: secondary (mustard in teak) top right,

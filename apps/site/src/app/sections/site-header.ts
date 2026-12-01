@@ -5,10 +5,15 @@ interface NavItem {
   label: string;
 }
 
-/** Name plus the pill nav. The current section is highlighted as you scroll; on mobile the nav folds into a Menu button. */
+/**
+ * Name plus the pill nav. The header is sticky (see app.scss) with no background, so once the
+ * page scrolls only the nav pill stays visible at the top right. The name fades out, the
+ * current section is highlighted as you scroll, and on mobile the nav folds into a Menu button.
+ */
 @Component({
   selector: 'ss-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.scrolled]': 'scrolled()' },
   template: `
     <header class="container bar">
       <a class="t-label name" href="#top">Sona Solanki</a>
@@ -46,9 +51,29 @@ interface NavItem {
       justify-content: space-between;
       padding-block: var(--spacing-lg);
       position: relative;
+      /* The bar spans the page; only its contents take clicks so the content underneath stays usable. */
+      pointer-events: none;
+    }
+    .bar > * {
+      pointer-events: auto;
     }
     .name {
       text-decoration: none;
+      transition:
+        opacity 160ms ease,
+        visibility 160ms;
+    }
+    :host(.scrolled) .name {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .links,
+    .menu {
+      transition: box-shadow 160ms ease;
+    }
+    :host(.scrolled) .links,
+    :host(.scrolled) .menu {
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--text-default-default) 12%, transparent);
     }
     .pill {
       display: flex;
@@ -107,6 +132,7 @@ export class SiteHeader {
   ];
   readonly active = signal('about');
   readonly open = signal(false);
+  readonly scrolled = signal(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -123,7 +149,13 @@ export class SiteHeader {
         const el = document.getElementById(item.id);
         if (el) observer.observe(el);
       }
-      destroyRef.onDestroy(() => observer.disconnect());
+      const onScroll = () => this.scrolled.set(window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      destroyRef.onDestroy(() => {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      });
     });
   }
 }
