@@ -1,0 +1,11 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  nx: true
+  '@parcel/watcher': true
+  lmdb: true
+  msgpackr-extract: true

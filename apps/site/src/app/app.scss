@@ -1,0 +1,78 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.page > :not(.glow) {
+  position: relative;
+}
+
+/* Soft background glows from the Figma frames: secondary (mustard in teak) top right,
+   tertiary (burnt orange in teak) lower left. */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.glow-1 {
+  width: 864px;
+  height: 864px;
+  top: -360px;
+  left: calc(50% + 144px);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--surface-secondary-default) 22%, transparent),
+    transparent 92%
+  );
+}
+
+.glow-2 {
+  width: 760px;
+  height: 760px;
+  top: 2104px;
+  left: calc(50% - 872px);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--surface-tertiary-default) 20%, transparent),
+    transparent 92%
+  );
+}
+
+@media (max-width: 767px) {
+  .glow-1 {
+    width: 506px;
+    height: 506px;
+    top: -220px;
+    left: auto;
+    right: -200px;
+  }
+  .glow-2 {
+    width: 420px;
+    height: 420px;
+    top: 2000px;
+    left: -180px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: var(--spacing-xs);
+  left: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--surface-default-default);
+  border-radius: var(--border-radius-pill);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}

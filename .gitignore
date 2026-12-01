@@ -2,3 +2,20 @@
 
 # Resume stays out of the public repo; upload it to the host directly
 *.pdf
+
+# Nx / build
+dist
+tmp
+out-tsc
+node_modules
+.nx/cache
+.nx/workspace-data
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
+.angular
+
+__screenshots__/
+
+# Private site details (contact link); created by apps/site/scripts/private-content.mjs
+apps/site/src/content/private.json

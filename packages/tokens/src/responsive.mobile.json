@@ -1,0 +1,172 @@
+{
+  "display": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "45px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.heading}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.heading}"
+    },
+    "font-style-italic": {
+      "$type": "string",
+      "$value": "{font-style.heading-italic}"
+    }
+  },
+  "h2": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.heading}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.heading}"
+    }
+  },
+  "h3": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "34px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.heading}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.heading}"
+    }
+  },
+  "h4": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "22px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.heading}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.heading}"
+    }
+  },
+  "body-lg": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "26px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.body}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.regular}"
+    }
+  },
+  "body": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "15px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.body}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.regular}"
+    }
+  },
+  "label": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "13px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "18px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.body}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.medium}"
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": "1.5px"
+    }
+  },
+  "caption": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "17px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.body}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.regular}"
+    }
+  },
+  "button": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": "15px"
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "font-family": {
+      "$type": "string",
+      "$value": "{font-family.body}"
+    },
+    "font-style": {
+      "$type": "string",
+      "$value": "{font-style.medium}"
+    }
+  }
+}

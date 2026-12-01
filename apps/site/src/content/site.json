@@ -1,0 +1,151 @@
+{
+  "person": {
+    "name": "Sona Solanki",
+    "firstName": "Sona",
+    "lastName": "Solanki",
+    "eyebrow": "Design systems engineer · Dallas, TX",
+    "intro": [
+      "I'm a design systems engineer who works where design and code meet. Over 20+ years in front-end I've turned Figma files into accessible, production-ready components for banks, health companies and product teams.",
+      "I build the foundations teams rely on: tokens, Angular and React component libraries, and the documentation and governance that help a system get adopted."
+    ],
+    "photo": "images/sona.webp",
+    "photoAlt": "Black and white photo of Sona Solanki smiling, wearing a black T-shirt at an outdoor café",
+    "domain": "sonasolanki.com"
+  },
+  "links": {
+    "resume": "Sona_Solanki_DesignEngineer.pdf",
+    "linkedin": "https://www.linkedin.com/in/sonasolanki"
+  },
+  "experience": {
+    "heading": "Experience",
+    "intro": "Twenty years across banking, healthcare and product teams, mostly building and governing design systems.",
+    "earlier": "Earlier: Capital One, USAA, TurnItIn, NantHealth and Equator. The full history is in my resume.",
+    "roles": [
+      {
+        "dates": "Current",
+        "location": "Self-employed",
+        "title": "Independent Design System & Product Projects",
+        "company": "Self-Employed",
+        "bullets": [
+          "Building the La Bella design system: an Nx monorepo with 18 standalone Angular 22 components and a Style Dictionary token package.",
+          "Building Base Zero, a reusable design system starter, in Claude Code, exploring how AI tools can speed up building, theming and documenting a system."
+        ],
+        "skills": ["Angular", "Nx", "Style Dictionary", "Design tokens", "Claude Code", "Figma"]
+      },
+      {
+        "dates": "Nov 2025 – Sep 2026",
+        "location": "Remote · Financial services",
+        "title": "Design System Developer",
+        "company": "First Citizens Bank",
+        "bullets": [
+          "Led the Angular upgrade from v19 to v22, adopting Angular Signals to modernize state management.",
+          "Supported the Evolve design system's token architecture, delivered in CSS, SCSS, W3C-style JSON and Tokens Studio formats."
+        ],
+        "skills": ["Angular Signals", "Design tokens", "Tokens Studio", "SCSS", "Figma"]
+      },
+      {
+        "dates": "May 2023 – Sep 2025",
+        "location": "Remote · Financial services",
+        "title": "Sr. Design System Engineer",
+        "company": "Convera",
+        "bullets": [
+          "Led a team of 8 building and governing a scalable React-based design system.",
+          "Created governance and contribution processes that reduced design-to-development handoff cycles by 30%."
+        ],
+        "skills": ["React", "Design systems", "Governance", "Figma", "Team leadership"]
+      },
+      {
+        "dates": "Jan 2020 – May 2023",
+        "location": "Addison, TX · Healthcare services",
+        "title": "Sr. Front End Engineer",
+        "company": "Signify Health",
+        "bullets": [
+          "Partnered with the UX team to create, document and scale the Carbonate design system and its Figma libraries across 15+ applications.",
+          "Contributed to a 42% reduction in development time."
+        ],
+        "skills": ["Angular", "Figma libraries", "Documentation", "Accessibility"]
+      },
+      {
+        "dates": "Sep 2021 – Sep 2022",
+        "location": "Remote · Human resources services",
+        "title": "Front End Manager (Freelance)",
+        "company": "Alight Solutions",
+        "bullets": [
+          "Streamlined the Angular UI development process across application teams, cutting technical debt and design inconsistencies by nearly 50%.",
+          "Established a feedback loop between design and engineering to keep the component library aligned with evolving needs."
+        ],
+        "skills": ["Angular", "Component library", "Design–dev collaboration"]
+      }
+    ]
+  },
+  "work": {
+    "heading": "Work",
+    "intro": "A selection of design systems I have built, each one answering a specific question about tokens, components and adoption.",
+    "projects": [
+      {
+        "id": "la-bella",
+        "image": "images/work/la-bella.webp",
+        "imageAlt": "Home page of the La Bella Esthetics website: the script logo over a photo of a facial treatment, with booking buttons",
+        "eyebrow": "Angular design system",
+        "title": "La Bella Esthetics",
+        "description": "An Angular 22 component library with a Style Dictionary token pipeline, plus the marketing website built on top of it.",
+        "bullets": ["18 Angular 22 components", "Style Dictionary token pipeline", "Marketing website built on the system"],
+        "tags": ["Angular", "Style Dictionary", "Design tokens"],
+        "links": [
+          { "label": "View live site", "href": "https://labellaesthetics.net", "style": "filled", "newTab": true },
+          { "label": "View case study", "href": "case-studies/la-bella-esthetics.pdf", "style": "secondary", "newTab": true }
+        ]
+      },
+      {
+        "id": "base-zero",
+        "image": "images/work/base-zero.webp",
+        "imageAlt": "Base Zero overview, titled Change the brand in one place, and every component follows: color ramps in Primitives, role names in Alias, buttons and badges built on Mapped tokens, and desktop and mobile type sizes in Responsive",
+        "eyebrow": "Design system starter",
+        "title": "Base Zero",
+        "description": "A reusable starting point for new design systems in Figma. Set a brand's colors and fonts once, and every component follows.",
+        "bullets": [
+          "Four variable collections: Primitives, Alias, Mapped and Responsive",
+          "Brand modes swap colors, logos and photos in one place",
+          "Components use only Mapped tokens, so a new brand restyles them all"
+        ],
+        "tags": ["Figma", "Variables", "Design tokens"],
+        "links": []
+      },
+      {
+        "id": "a-bit-past",
+        "image": "images/work/a-bit-past.webp",
+        "imageAlt": "The A Bit Past word clock in dark mode, with IT IS A BIT AFTER TEN PAST THREE lit in white",
+        "imageFit": "contain",
+        "eyebrow": "SwiftUI app",
+        "title": "A Bit Past",
+        "description": "A word clock for iPhone that says the time as a sentence and names how approximate it is, built accessible from day one.",
+        "bullets": [
+          "Figma variables and SwiftUI share one token architecture",
+          "Tests check all 1,440 minutes of the day",
+          "Home Screen widgets in three sizes, running on iPhone"
+        ],
+        "tags": ["SwiftUI", "Figma variables", "Accessibility"],
+        "links": [{ "label": "View case study", "href": "case-studies/a-bit-past.pdf", "style": "filled", "newTab": true }]
+      },
+      {
+        "id": "roll-for-glory",
+        "image": "images/work/roll-for-glory.webp",
+        "imageAlt": "Roll for Glory mid-game: a Round 1 of 6 banner, five dice with one locked, and the score panel for two players",
+        "eyebrow": "React game",
+        "title": "Roll for Glory",
+        "description": "A pass-and-play dice game for 1 to 4 players, built to learn React coming from Angular.",
+        "bullets": ["React, TypeScript and Vite, with no backend", "Sass styling and a How to Play modal", "Design system built out in Figma"],
+        "tags": ["React", "TypeScript", "Vite"],
+        "links": [
+          { "label": "View live site", "href": "https://roll-for-glory.vercel.app", "style": "filled", "newTab": true },
+          { "label": "View case study", "href": "case-studies/roll-for-glory.pdf", "style": "secondary", "newTab": true },
+          { "label": "Source", "href": "https://github.com/sonasolanki/roll-for-glory", "style": "secondary", "newTab": true }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's build something together",
+    "body": "If you're working on something and could use a hand, I'd love to hear about it."
+  }
+}

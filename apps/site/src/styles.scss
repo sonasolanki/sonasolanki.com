@@ -1,0 +1,160 @@
+/* Design tokens (dist/packages/tokens/tokens.css) are loaded before this file.
+   Type sizes, colors and spacing all come from the tokens; this file only maps them to classes. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--spacing-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--surface-default-page);
+  color: var(--text-default-default);
+  font-family: var(--body-font-family), system-ui, sans-serif;
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-xxxl);
+
+  @media (max-width: 767px) {
+    padding-inline: var(--spacing-lg);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Type styles, named after the Responsive tokens. Font style tokens are Figma style names,
+   so weights are set here: heading = Light (300), label = Medium (500). */
+.t-display,
+.t-h2,
+.t-h3,
+.t-h4 {
+  font-weight: 300;
+}
+
+.t-display {
+  font-family: var(--display-font-family), Georgia, serif;
+  font-size: var(--display-font-size);
+  line-height: var(--display-line-height);
+  letter-spacing: -0.02em;
+}
+
+.t-h2 {
+  font-family: var(--h2-font-family), Georgia, serif;
+  font-size: var(--h2-font-size);
+  line-height: var(--h2-line-height);
+}
+
+.t-h3 {
+  font-family: var(--h3-font-family), Georgia, serif;
+  font-size: var(--h3-font-size);
+  line-height: var(--h3-line-height);
+}
+
+.t-h4 {
+  font-family: var(--h4-font-family), Georgia, serif;
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+}
+
+.t-body-lg {
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+}
+
+.t-body {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+.t-caption {
+  font-size: var(--caption-font-size);
+  line-height: var(--caption-line-height);
+}
+
+.t-label {
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--text-default-muted);
+}
+
+/* Section heading block shared by Experience and Work. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  padding-block: var(--spacing-xxxl);
+
+  @media (max-width: 767px) {
+    gap: var(--spacing-lg);
+    padding-block: var(--spacing-xl);
+  }
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  p {
+    max-width: 640px;
+  }
+}

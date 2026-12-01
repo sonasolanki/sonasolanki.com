@@ -1,0 +1,116 @@
+{
+  "surface": {
+    "default": {
+      "page": {
+        "$type": "color",
+        "$value": "{neutral.100}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{foundations.white}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.800}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{primary.900}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{primary.100}"
+      }
+    },
+    "secondary": {
+      "default": {
+        "$type": "color",
+        "$value": "{secondary.400}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{secondary.200}"
+      }
+    },
+    "tertiary": {
+      "default": {
+        "$type": "color",
+        "$value": "{tertiary.400}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{tertiary.200}"
+      }
+    }
+  },
+  "text": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.900}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{neutral.600}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.800}"
+      }
+    },
+    "on-color": {
+      "primary": {
+        "$type": "color",
+        "$value": "{neutral.100}"
+      }
+    },
+    "secondary": {
+      "default": {
+        "$type": "color",
+        "$value": "{secondary.800}"
+      }
+    },
+    "tertiary": {
+      "default": {
+        "$type": "color",
+        "$value": "{tertiary.700}"
+      }
+    }
+  },
+  "icon": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.900}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.800}"
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.200}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{neutral.900}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.800}"
+      }
+    }
+  }
+}

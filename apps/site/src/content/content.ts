@@ -1,0 +1,59 @@
+import data from './site.json';
+import privateData from './private.json';
+
+export interface Role {
+  dates: string;
+  location: string;
+  title: string;
+  company: string;
+  bullets: string[];
+  skills: string[];
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  style: 'filled' | 'secondary';
+  newTab?: boolean;
+}
+
+export interface Project {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  tags: string[];
+  /** Screenshot path under public/. Shows a placeholder until set. */
+  image?: string;
+  imageAlt?: string;
+  /** 'cover' fills the image area (default); 'contain' insets the whole image. */
+  imageFit?: 'cover' | 'contain';
+  links: ProjectLink[];
+}
+
+export interface SiteContent {
+  person: {
+    name: string;
+    firstName: string;
+    lastName: string;
+    eyebrow: string;
+    intro: string[];
+    photo: string;
+    photoAlt: string;
+    domain: string;
+  };
+  links: { resume: string; linkedin: string };
+  experience: { heading: string; intro: string; earlier: string; roles: Role[] };
+  work: { heading: string; intro: string; projects: Project[] };
+  contact: { heading: string; body: string };
+}
+
+/** All site copy lives in site.json so experience and projects can be edited without touching templates. */
+export const content = data as SiteContent;
+
+/**
+ * The "Contact me" link lives in private.json, which is gitignored so the phone number stays
+ * out of the public repo. It is null when the file was created without one; the button is then hidden.
+ */
+export const contactHref: string | null = (privateData as { contact: string | null }).contact;

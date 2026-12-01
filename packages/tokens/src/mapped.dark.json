@@ -1,0 +1,116 @@
+{
+  "surface": {
+    "default": {
+      "page": {
+        "$type": "color",
+        "$value": "{neutral.1000}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.900}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.500}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{primary.400}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{primary.1000}"
+      }
+    },
+    "secondary": {
+      "default": {
+        "$type": "color",
+        "$value": "{secondary.600}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{secondary.900}"
+      }
+    },
+    "tertiary": {
+      "default": {
+        "$type": "color",
+        "$value": "{tertiary.600}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{tertiary.900}"
+      }
+    }
+  },
+  "text": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{foundations.off-white}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{neutral.400}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.500}"
+      }
+    },
+    "on-color": {
+      "primary": {
+        "$type": "color",
+        "$value": "{neutral.1000}"
+      }
+    },
+    "secondary": {
+      "default": {
+        "$type": "color",
+        "$value": "{secondary.300}"
+      }
+    },
+    "tertiary": {
+      "default": {
+        "$type": "color",
+        "$value": "{tertiary.400}"
+      }
+    }
+  },
+  "icon": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{foundations.off-white}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.500}"
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "default": {
+        "$type": "color",
+        "$value": "{neutral.800}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{foundations.off-white}"
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{primary.500}"
+      }
+    }
+  }
+}

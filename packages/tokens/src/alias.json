@@ -1,0 +1,192 @@
+{
+  "primary": {
+    "100": {
+      "$type": "color",
+      "$value": "{plum.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{plum.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{plum.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{plum.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{plum.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{plum.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{plum.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{plum.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{plum.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{plum.1000}"
+    }
+  },
+  "secondary": {
+    "100": {
+      "$type": "color",
+      "$value": "{plum.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{plum.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{plum.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{plum.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{plum.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{plum.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{plum.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{plum.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{plum.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{plum.1000}"
+    }
+  },
+  "tertiary": {
+    "100": {
+      "$type": "color",
+      "$value": "{plum.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{plum.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{plum.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{plum.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{plum.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{plum.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{plum.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{plum.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{plum.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{plum.1000}"
+    }
+  },
+  "spacing": {
+    "xxs": {
+      "$type": "dimension",
+      "$value": "{scale.4}"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{scale.8}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{scale.12}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{scale.16}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{scale.24}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{scale.32}"
+    },
+    "xxl": {
+      "$type": "dimension",
+      "$value": "{scale.48}"
+    },
+    "xxxl": {
+      "$type": "dimension",
+      "$value": "{scale.64}"
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{scale.112}"
+    }
+  },
+  "border-radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{scale.0}"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{scale.4}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{scale.8}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{scale.12}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{scale.16}"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{scale.999}"
+    }
+  }
+}
