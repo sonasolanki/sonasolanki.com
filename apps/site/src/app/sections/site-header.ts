@@ -42,7 +42,7 @@ interface NavItem {
           focusable="false"
         >
           <filter
-            id="ss-goo"
+            id="ss-goo-3"
             filterUnits="userSpaceOnUse"
             x="-40"
             y="-40"
@@ -50,7 +50,47 @@ interface NavItem {
             height="140"
             color-interpolation-filters="sRGB"
           >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+            />
+          </filter>
+          <filter
+            id="ss-goo-2"
+            filterUnits="userSpaceOnUse"
+            x="-40"
+            y="-40"
+            width="700"
+            height="140"
+            color-interpolation-filters="sRGB"
+          >
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="5.5"
+              result="blur"
+            />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+            />
+          </filter>
+          <filter
+            id="ss-goo-1"
+            filterUnits="userSpaceOnUse"
+            x="-40"
+            y="-40"
+            width="700"
+            height="140"
+            color-interpolation-filters="sRGB"
+          >
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="3.5"
+              result="blur"
+            />
             <feColorMatrix
               in="blur"
               mode="matrix"
@@ -283,11 +323,11 @@ interface NavItem {
       opacity: 1;
     }
     .edge {
-      --inf: 1px;
+      --inf: 0px;
       --c: var(--border-default-default);
     }
     .fill {
-      --inf: 0px;
+      --inf: -1px;
       --c: var(--surface-default-default);
     }
     .b {
@@ -310,6 +350,9 @@ interface NavItem {
     .name {
       position: relative;
       z-index: 2;
+      /* The goo layers draw the pill (so its edge can stretch into the drop's neck); this is the text. */
+      background: transparent;
+      border-color: transparent;
     }
     /* Resume and LinkedIn. The drop (.b2) and its icons start tucked inside the name pill. Coming
        out, the drop is pulled out like water, with a neck that stretches and snaps, overshoots, and
@@ -342,10 +385,10 @@ interface NavItem {
        only runs during the motion, so at rest both pills are crisp. */
     .brand.show .b2,
     .brand.show .quick {
-      animation: drop-out 900ms cubic-bezier(0.55, 0.1, 0.25, 1) both;
+      animation: drop-out 1100ms cubic-bezier(0.5, 0.05, 0.2, 1) both;
     }
     .brand.show .layer {
-      animation: goo-on 900ms step-end both;
+      animation: goo-on 1100ms step-end both;
     }
     .brand.seen:not(.show) .b2,
     .brand.seen:not(.show) .quick {
@@ -365,7 +408,7 @@ interface NavItem {
     }
     @keyframes drop-out {
       from {
-        transform: translateX(var(--tuck)) scale(0.7);
+        transform: translateX(var(--tuck)) scale(0.6);
       }
       to {
         transform: none;
@@ -376,14 +419,25 @@ interface NavItem {
         transform: none;
       }
       to {
-        transform: translateX(var(--tuck)) scale(0.7);
+        transform: translateX(var(--tuck)) scale(0.6);
       }
     }
+    /* The neck: a strong blur while the drop is still pulling away, then weaker and weaker, so the
+       bridge thins, snaps, and the drop travels on alone. */
     @keyframes goo-on {
-      from {
-        filter: url(#ss-goo);
+      0%,
+      44% {
+        filter: url(#ss-goo-3);
       }
-      to {
+      45%,
+      59% {
+        filter: url(#ss-goo-2);
+      }
+      60%,
+      99% {
+        filter: url(#ss-goo-1);
+      }
+      100% {
         filter: none;
       }
     }
