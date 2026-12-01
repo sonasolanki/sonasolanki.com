@@ -27,9 +27,9 @@
         "company": "Self-Employed",
         "bullets": [
           "NBME (contract): built the foundation for Beacon, NBME's new design system: a 13-step color scale per brand color and a Metropolis type scale shipped as CSS, SCSS, JSON and Tokens Studio files, plus a Stencil.js library with Storybook and Chromatic.",
-          "Base Zero: a reusable multi-brand design system in a Turborepo and pnpm monorepo. Style Dictionary builds layered tokens, and Stencil.js web components ship with generated Angular and React wrappers from one source.",
+          "Base Zero: a reusable multi-brand design system starter. Style Dictionary builds layered tokens (Primitives, Alias, Mapped and Responsive) in a Turborepo and pnpm monorepo, so a new brand starts from one set of values.",
           "La Bella Esthetics: designed in Figma and built in Angular with Nx: 18 standalone components with specs and Storybook stories, Style Dictionary tokens, a custom Nx generator and a marketing site built from the library.",
-          "Roll for Glory, a React 19 dice game with Light, Dark and High-Contrast themes and a full WCAG color audit, and Spellspin, an offline-first Angular and Capacitor dice app for iOS and Android (in progress)."
+          "Roll for Glory: a React 19 and TypeScript dice game for 1 to 4 players, deployed on Vercel, with Light, Dark and High-Contrast themes from shared semantic tokens and a full WCAG audit of every color pairing."
         ],
         "skills": [
           "Design tokens",
@@ -88,7 +88,8 @@
         "bullets": [
           "Supported and helped build multiple applications across the organization, keeping design consistency and system adoption in view and contributing to a 42% reduction in development time.",
           "Advocated for the enterprise design system, working with UX and development teams to continuously improve, update and test components.",
-          "Partnered with the UX team to document, scale and maintain the component library across 15+ applications."
+          "Partnered with the UX team to document, scale and maintain the component library across 15+ applications.",
+          "Documented the design system in Zeroheight and built end-to-end test coverage with Selenium."
         ],
         "skills": [
           "Angular",
