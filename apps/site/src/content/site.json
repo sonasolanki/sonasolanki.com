@@ -336,6 +336,8 @@
   },
   "contact": {
     "heading": "Working on a design system?",
-    "body": "Whether you're starting one, trying to get a team to adopt it, or carrying tokens from Figma into code, I'd like to hear about it."
+    "body": "Whether you're starting one, trying to get a team to adopt it, or carrying tokens from Figma into code, I'd like to hear about it.",
+    "email": "iam@sonasolanki.com",
+    "formEndpoint": ""
   }
 }

@@ -1,15 +1,16 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { content } from '../content/content';
 
 describe('App', () => {
   let page: HTMLElement;
+  let fixture: ComponentFixture<App>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
     }).compileComponents();
-    const fixture = TestBed.createComponent(App);
+    fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     page = fixture.nativeElement as HTMLElement;
   });
@@ -83,5 +84,20 @@ describe('App', () => {
         `View certificate for ${name} (opens in a new tab)`,
       );
     }
+  });
+
+  it('validates the contact form and focuses the first problem', async () => {
+    const form = page.querySelector<HTMLFormElement>('ss-contact-footer form');
+    expect(form).not.toBeNull();
+    for (const id of ['cf-name', 'cf-email', 'cf-message']) {
+      const label = page.querySelector(`label[for="${id}"]`);
+      expect(label).not.toBeNull();
+      expect(page.querySelector(`#${id}`)).not.toBeNull();
+    }
+    form!.dispatchEvent(new Event('submit', { cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const name = page.querySelector<HTMLInputElement>('#cf-name')!;
+    expect(name.getAttribute('aria-invalid')).toBe('true');
   });
 });

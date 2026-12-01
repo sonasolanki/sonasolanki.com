@@ -57,7 +57,7 @@ export interface SiteContent {
   experience: { heading: string; intro: string; roles: Role[] };
   certifications: { heading: string; items: Certification[] };
   work: { heading: string; intro: string; projects: Project[] };
-  contact: { heading: string; body: string };
+  contact: { heading: string; body: string; email: string; formEndpoint: string };
 }
 
 /** All site copy lives in site.json so experience and projects can be edited without touching templates. */
