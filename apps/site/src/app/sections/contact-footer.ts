@@ -1,8 +1,14 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  effect,
+  ElementRef,
+  inject,
+  Injector,
   isDevMode,
   signal,
+  viewChild,
 } from '@angular/core';
 import { contactHref, content } from '../../content/content';
 import { Button } from '../ui/button';
@@ -118,7 +124,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
             >
               {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
             </button>
-            <div class="status" role="status">
+            <div class="status" role="status" #statusRegion>
               @switch (status()) {
                 @case ('sent') {
                   <ss-notification variant="success" heading="Message sent">
@@ -248,6 +254,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
     .status {
       flex: 1 1 100%;
       margin: 0;
+      /* Keeps the notification clear of the edge and the sticky header when it is scrolled into view. */
+      scroll-margin-block: var(--spacing-xxl);
     }
     .send {
       padding: 10px 18px;
@@ -314,6 +322,31 @@ export class ContactFooter {
   readonly status = signal<Status>('idle');
   readonly failure = signal('');
   readonly sentName = signal('');
+
+  private readonly injector = inject(Injector);
+  private readonly statusRegion =
+    viewChild<ElementRef<HTMLElement>>('statusRegion');
+
+  constructor() {
+    // The notification sits under the button, which can be below the fold on a phone, so bring it
+    // into view once it has rendered (no animation for people who asked for less motion).
+    effect(() => {
+      const status = this.status();
+      if (status !== 'sent' && status !== 'error') return;
+      afterNextRender(
+        () => {
+          const reduce = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches;
+          this.statusRegion()?.nativeElement.scrollIntoView({
+            block: 'nearest',
+            behavior: reduce ? 'auto' : 'smooth',
+          });
+        },
+        { injector: this.injector },
+      );
+    });
+  }
   readonly errors = signal<Partial<Record<Field, string>>>({});
 
   protected async send(event: Event, form: HTMLFormElement): Promise<void> {
