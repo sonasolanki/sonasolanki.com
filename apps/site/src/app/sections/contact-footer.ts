@@ -80,9 +80,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
           </div>
 
           <div class="field">
-            <label class="t-label" for="cf-message"
-              >What are you working on?</label
-            >
+            <label class="t-label" for="cf-message">How can I help?</label>
             <textarea
               id="cf-message"
               name="message"
@@ -96,8 +94,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
               "
             ></textarea>
             <p class="hint t-caption muted" id="cf-message-hint">
-              A sentence or two on the team, the timeline, and what is in the
-              way.
+              A few lines on the project, your team, and where you could use a
+              hand.
             </p>
             @if (errors().message; as e) {
               <p class="error t-caption" id="cf-message-error">{{ e }}</p>
@@ -361,7 +359,7 @@ export class ContactFooter {
       errors.email = 'Enter an email address like name@example.com.';
     }
     if (!value('message'))
-      errors.message = 'Tell me a little about what you are working on.';
+      errors.message = 'Tell me a little about how I can help.';
     this.errors.set(errors);
 
     const first = (['name', 'email', 'message'] as Field[]).find(
