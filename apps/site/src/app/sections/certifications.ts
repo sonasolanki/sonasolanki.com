@@ -11,11 +11,28 @@ import { content } from '../../content/content';
     </h3>
     <ul class="list" aria-labelledby="certifications-heading">
       @for (cert of certifications.items; track cert.name) {
-        <li class="item">
-          <span class="name">{{ cert.name }}</span>
-          <span class="t-caption muted"
-            >{{ cert.issuer }} · {{ cert.date }}</span
-          >
+        <li>
+          @if (cert.url) {
+            <a
+              class="item link"
+              [href]="cert.url"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="name">{{ cert.name }}</span>
+              <span class="t-caption muted"
+                >{{ cert.issuer }} · {{ cert.date }}</span
+              >
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          } @else {
+            <div class="item">
+              <span class="name">{{ cert.name }}</span>
+              <span class="t-caption muted"
+                >{{ cert.issuer }} · {{ cert.date }}</span
+              >
+            </div>
+          }
         </li>
       }
     </ul>
@@ -39,6 +56,8 @@ import { content } from '../../content/content';
       list-style: none;
     }
     .item {
+      box-sizing: border-box;
+      height: 100%;
       display: flex;
       flex-direction: column;
       gap: var(--spacing-xxs);
@@ -46,6 +65,18 @@ import { content } from '../../content/content';
       background: var(--surface-default-default);
       border: 1px solid var(--border-default-default);
       border-radius: var(--border-radius-md);
+    }
+    .link {
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 120ms ease;
+    }
+    .link:hover {
+      border-color: var(--border-default-strong);
+    }
+    .link:hover .name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .name {
       font-weight: 500;

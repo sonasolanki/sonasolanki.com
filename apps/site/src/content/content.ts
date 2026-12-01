@@ -38,6 +38,8 @@ export interface Certification {
   name: string;
   issuer: string;
   date: string;
+  /** Link to the credential; when set, the card opens it in a new tab. */
+  url?: string;
 }
 
 export interface SiteContent {

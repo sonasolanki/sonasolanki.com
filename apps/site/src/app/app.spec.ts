@@ -47,4 +47,16 @@ describe('App', () => {
     expect(link.textContent).toContain('opens in a new window');
     open.mockRestore();
   });
+
+  it('links certifications that have a credential and leaves the rest as plain cards', () => {
+    const items = page.querySelectorAll('ss-certifications li');
+    expect(items.length).toBe(8);
+    const links = [...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a')];
+    expect(links.length).toBe(4);
+    for (const a of links) {
+      expect(a.target).toBe('_blank');
+      expect(a.rel).toBe('noopener');
+      expect(a.textContent).toContain('opens in a new tab');
+    }
+  });
 });
