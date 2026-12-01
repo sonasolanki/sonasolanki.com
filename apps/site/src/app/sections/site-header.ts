@@ -110,7 +110,7 @@ interface NavItem {
             Menu
           </button>
         </div>
-        <ul id="site-nav" class="pill links" [class.open]="open()">
+        <ul id="site-nav" class="links" [class.open]="open()">
           @for (item of items; track item.id) {
             <li>
               <a
@@ -185,12 +185,34 @@ interface NavItem {
       background: none;
       border: 0;
     }
-    /* On desktop the wrapper and the icon buttons don't exist; the full nav is showing. */
+    /* Desktop: one pill holds the links, then the Resume and LinkedIn icon buttons. */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: var(--spacing-xxs);
+      background: var(--surface-default-default);
+      border: 1px solid var(--border-default-default);
+      border-radius: var(--border-radius-pill);
+    }
     .actions {
       display: contents;
     }
+    .links {
+      display: flex;
+      order: 1;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
     .icon {
-      display: none;
+      order: 2;
+    }
+    .icon:first-of-type {
+      margin-inline-start: var(--spacing-xs);
+    }
+    .icon {
+      display: grid;
       width: 34px;
       height: 34px;
       place-items: center;
@@ -213,6 +235,15 @@ interface NavItem {
         padding-block: calc(var(--spacing-xxs) + 6px);
       }
       /* One pill holding the two icon buttons and Menu, all on the same level. */
+      nav {
+        display: block;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+      .icon:first-of-type {
+        margin-inline-start: 0;
+      }
       .actions {
         display: flex;
         align-items: center;
@@ -221,9 +252,6 @@ interface NavItem {
         background: var(--surface-default-default);
         border: 1px solid var(--border-default-default);
         border-radius: var(--border-radius-pill);
-      }
-      .icon {
-        display: grid;
       }
       .menu {
         display: inline-flex;
@@ -241,6 +269,9 @@ interface NavItem {
         right: var(--spacing-lg);
         top: calc(100% - var(--spacing-sm));
         flex-direction: column;
+        padding: var(--spacing-xxs);
+        background: var(--surface-default-default);
+        border: 1px solid var(--border-default-default);
         border-radius: var(--border-radius-lg);
       }
       .links.open {
