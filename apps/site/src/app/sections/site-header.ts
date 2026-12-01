@@ -383,9 +383,7 @@ interface NavItem {
       transform: var(--drop-tf);
       clip-path: inset(0 0 0 var(--clip-l));
       /* Stays visible through the return trip, then hides. */
-      transition:
-        visibility 0s linear 600ms,
-        opacity 180ms ease;
+      transition: visibility 0s linear 600ms;
     }
     .brand.show {
       --e: 1;
@@ -409,23 +407,26 @@ interface NavItem {
     .brand.seen:not(.show) .layer {
       animation: goo-on 600ms step-end both;
     }
-    /* Scrolled back up to the hero: the header name hands over to the hero's own pill, so the name
-       blob goes at once, but the drop retracts and fades instead of vanishing. */
+    /* Scrolled back to the hero: the header name hands over to the hero's own pill in the same frame,
+       so the drop (which has nothing left to hide behind) has to go in that frame too. Fading it
+       instead leaves a stray pill hanging next to the hero for a moment: a flash. In normal
+       scrolling the drop has already retracted behind the name long before this point. */
     .b1 {
       opacity: 0;
     }
     :host(.docked) .b1 {
       opacity: 1;
     }
-    :host(:not(.docked)) .b2,
-    :host(:not(.docked)) .quick {
+    :host(:not(.docked)) .brand.seen,
+    :host(:not(.docked)) .brand.seen .layer {
+      animation: none;
+    }
+    :host(:not(.docked)) .b2 {
       opacity: 0;
-      transition: opacity 220ms ease;
     }
     :host(:not(.docked)) .quick {
-      transition:
-        visibility 0s linear 600ms,
-        opacity 220ms ease;
+      visibility: hidden;
+      transition: none;
     }
     @keyframes e-out {
       from {
