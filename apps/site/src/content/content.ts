@@ -34,6 +34,16 @@ export interface Project {
   links: ProjectLink[];
 }
 
+/** A smaller card for work that is still being built, with no screenshot or links yet. */
+export interface InFlightProject {
+  id: string;
+  status: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -56,8 +66,18 @@ export interface SiteContent {
   links: { resume: string; linkedin: string };
   experience: { heading: string; intro: string; roles: Role[] };
   certifications: { heading: string; items: Certification[] };
-  work: { heading: string; intro: string; projects: Project[] };
-  contact: { heading: string; body: string; email: string; formEndpoint: string };
+  work: {
+    heading: string;
+    intro: string;
+    projects: Project[];
+    inFlight?: { heading: string; intro: string; items: InFlightProject[] };
+  };
+  contact: {
+    heading: string;
+    body: string;
+    email: string;
+    formEndpoint: string;
+  };
 }
 
 /** All site copy lives in site.json so experience and projects can be edited without touching templates. */
@@ -67,4 +87,6 @@ export const content = data as SiteContent;
  * The "Contact me" link lives in private.json, which is gitignored so the phone number stays
  * out of the public repo. It is null when the file was created without one; the button is then hidden.
  */
-export const contactHref: string | null = (privateData as { contact: string | null }).contact;
+export const contactHref: string | null = (
+  privateData as { contact: string | null }
+).contact;

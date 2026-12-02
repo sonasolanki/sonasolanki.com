@@ -332,7 +332,45 @@
           }
         ]
       }
-    ]
+    ],
+    "inFlight": {
+      "heading": "In flight",
+      "intro": "Projects I'm building now. Case studies are coming soon.",
+      "items": [
+        {
+          "id": "lantern",
+          "status": "In flight",
+          "eyebrow": "Lit web app",
+          "title": "lantern.",
+          "description": "A self-hosted project and task tracker for my Mac, built to learn Lit. Every task you check off lights up with a small amber glow.",
+          "tags": ["Lit", "SQLite", "Figma"]
+        },
+        {
+          "id": "pitchfork-figma",
+          "status": "In flight",
+          "eyebrow": "Figma design system",
+          "title": "Pitchfork UI in Figma",
+          "description": "Rebuilding the Pitchfork UI web-component library in Figma from its Storybook, with variables in light and dark modes and components named to match the code.",
+          "tags": ["Figma variables", "Web components", "Design tokens"]
+        },
+        {
+          "id": "timefly",
+          "status": "In flight",
+          "eyebrow": "Product discovery",
+          "title": "TimeFly",
+          "description": "An app that recommends movies and episodes that fit your flight, so the story ends before you land. In discovery now, with a PRD, a traveler survey and a palette poll.",
+          "tags": ["Product discovery", "User research", "Wireframes"]
+        },
+        {
+          "id": "feed-to-table",
+          "status": "In flight",
+          "eyebrow": "iPhone and iPad app",
+          "title": "Feed to Table",
+          "description": "Turns recipes saved from Instagram and Facebook videos into a library you can cook from, even offline: share a video, check the recipe pulled from its caption, then cook step by step.",
+          "tags": ["Figma", "Wireframes", "Mobile UX"]
+        }
+      ]
+    }
   },
   "contact": {
     "heading": "Working on a design system?",
