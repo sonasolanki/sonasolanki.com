@@ -60,18 +60,52 @@ if (is_file($stamp) && time() - (int) filemtime($stamp) < MIN_SECONDS_BETWEEN_ME
     respond(429, false, 'Please wait a moment before sending another message.');
 }
 
-$subject = mb_encode_mimeheader('Message from sonasolanki.com: ' . $name, 'UTF-8');
-$body = "Name: $name\nEmail: $email\n\n$message\n";
-$headers = [
-    'From' => SENDER,
-    'Reply-To' => $email,
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'X-Mailer' => 'sonasolanki.com contact form',
-];
+// SMTP settings live in smtp-config.php, one folder above the public website folder so the web can't
+// reach it (it holds the sender mailbox password). Without that file this falls back to PHP's mail(),
+// which works but is much more likely to land in spam.
+$configFile = dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/smtp-config.php';
+$smtp = is_file($configFile) ? include $configFile : null;
 
-if (!mail(RECIPIENT, $subject, $body, $headers)) {
-    respond(500, false, 'The message could not be sent.');
+if (is_array($smtp)) {
+    require __DIR__ . '/phpmailer/Exception.php';
+    require __DIR__ . '/phpmailer/PHPMailer.php';
+    require __DIR__ . '/phpmailer/SMTP.php';
+
+    try {
+        $mailer = new PHPMailer\PHPMailer\PHPMailer(true);
+        $mailer->isSMTP();
+        $mailer->Host = (string) $smtp['host'];
+        $mailer->Port = (int) $smtp['port'];
+        $mailer->SMTPAuth = true;
+        $mailer->Username = (string) $smtp['user'];
+        $mailer->Password = (string) $smtp['pass'];
+        $mailer->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
+        $mailer->Timeout = 10;
+        $mailer->CharSet = 'UTF-8';
+        $mailer->setFrom((string) $smtp['from'], 'sonasolanki.com');
+        $mailer->addAddress(RECIPIENT);
+        $mailer->addReplyTo($email, $name);
+        $mailer->Subject = 'Message from sonasolanki.com: ' . $name;
+        $mailer->Body = "Name: $name\nEmail: $email\n\n$message\n";
+        $mailer->send();
+    } catch (Throwable $e) {
+        error_log('contact.php SMTP failed: ' . $e->getMessage());
+        respond(500, false, 'The message could not be sent.');
+    }
+} else {
+    $subject = mb_encode_mimeheader('Message from sonasolanki.com: ' . $name, 'UTF-8');
+    $body = "Name: $name\nEmail: $email\n\n$message\n";
+    $headers = [
+        'From' => SENDER,
+        'Reply-To' => $email,
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'X-Mailer' => 'sonasolanki.com contact form',
+    ];
+
+    if (!mail(RECIPIENT, $subject, $body, $headers)) {
+        respond(500, false, 'The message could not be sent.');
+    }
 }
 
 @touch($stamp);
