@@ -75,7 +75,7 @@ describe('App', () => {
     const links = [
       ...page.querySelectorAll<HTMLAnchorElement>('ss-certifications a'),
     ];
-    expect(links.length).toBe(5);
+    expect(links.length).toBe(6);
     for (const a of links) {
       expect(a.target).toBe('_blank');
       expect(a.rel).toBe('noopener');
