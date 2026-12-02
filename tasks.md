@@ -25,7 +25,7 @@ Source of truth while working is the shared Task Board artifact (https://claude.
 | ss-webmail-filter | sona | todo | Add a Hostinger webmail filter that keeps mail from `site@sonasolanki.com` in the Inbox | Safety net while the new mailbox builds a sending history. Contact form mail now lands in the main inbox. |
 | ss-dates-overlap | sona | todo | Check the Capital One and USAA date overlap in the experience section | Dates currently overlap. |
 | ss-first-citizens | sona | todo | Decide wording for First Citizens: "supported" or "owned" | |
-| ss-credential-links | sona | todo | Provide the credential link for Masters of Design Systems | The only certification card still without a link. AI In Design is now Become an AI Designer, linked 2026-12-02. |
+| ss-credential-links | sona | todo | Provide the credential link for Masters of Design Systems | The only certification card still without a link. AI In Design is now Become an AI Designer, linked 2026-12-02. WCAG Basics and Fundamentals added and linked 2026-12-02. LinkedIn only links Masters to the uicollective.co home page, so a certificate ID is still needed. |
 | ss-base-zero-modes | claude | todo | Reconcile Base Zero Figma mode names with the case study | |
 | ss-figma-header | claude | todo | Update Figma header frames to show the new header icons, drop and Menu | |
 | ss-lock-phpmailer | claude | later | Deny web access to `/phpmailer` with `.htaccess` for production | Harmless on the test site, worth doing for production. |

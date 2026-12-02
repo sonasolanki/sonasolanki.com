@@ -180,6 +180,12 @@
     "heading": "Certifications",
     "items": [
       {
+        "name": "WCAG Basics and Fundamentals",
+        "issuer": "UI Collective",
+        "date": "Dec 2026",
+        "url": "https://uicollective.co/verify-certificate/CERT-WBAF-UNP3BWZB?n=Sona+Solanki&c=WCAG+Basics+and+Fundamentals"
+      },
+      {
         "name": "Advanced Design System",
         "issuer": "UI Collective",
         "date": "May 2026",
