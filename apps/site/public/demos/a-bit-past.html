@@ -7,24 +7,32 @@
   <title>A Bit Past demo · Sona Solanki</title>
   <style>
     html, body { margin: 0; height: 100%; background: #141414; color: #f2f2f2; font-family: system-ui, sans-serif; }
-    main { box-sizing: border-box; min-height: 100%; display: grid; place-content: center; gap: 12px; padding: 24px; }
+    main { box-sizing: border-box; min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; }
     h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    video { display: block; width: min(100%, calc((100vh - 96px) * 16 / 9)); height: auto; border-radius: 12px; background: #000; }
+    video { display: block; max-width: 100%; max-height: calc(100dvh - 120px); width: auto; height: auto; border-radius: 12px; background: #000; }
     p { margin: 0; font-size: 15px; line-height: 1.5; color: #bdbdbd; max-width: 70ch; }
+    @media (max-width: 600px) {
+      main { gap: 8px; padding: 12px; }
+      video { max-height: calc(100dvh - 72px); border-radius: 8px; }
+      p { font-size: 13px; line-height: 1.4; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>A Bit Past demo video</h1>
-    <video src="a-bit-past.mp4" poster="a-bit-past-poster.jpg" muted playsinline controls
-      aria-describedby="demo-description"></video>
-    <p id="demo-description">A 20-second demo with no sound. The A Bit Past word clock shows the time as a sentence, then its Settings screen and Home Screen widget, then all six themes: Black and white, Multi-colour, Plum, Ember, Cobalt and Forest.</p>
+    <video muted playsinline controls preload="metadata" poster="a-bit-past-poster.jpg" aria-describedby="demo-description">
+      <source src="a-bit-past-portrait.mp4" type="video/mp4" media="(max-width: 600px)">
+      <source src="a-bit-past.mp4" type="video/mp4">
+    </video>
+    <p id="demo-description">A 20-second demo with no sound: the word clock, its widgets, then all six themes.</p>
   </main>
   <script>
+    const video = document.querySelector('video');
+    // Phones get the portrait cut, so match its poster.
+    if (matchMedia('(max-width: 600px)').matches) video.poster = 'a-bit-past-portrait-poster.jpg';
     // Autoplay only when the visitor hasn't asked for reduced motion; otherwise the poster and play button show.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelector('video').play().catch(() => {});
-    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
   </script>
 </body>
 </html>
