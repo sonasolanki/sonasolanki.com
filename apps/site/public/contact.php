@@ -82,10 +82,12 @@ if (is_array($smtp)) {
         $mailer->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
         $mailer->Timeout = 10;
         $mailer->CharSet = 'UTF-8';
-        $mailer->setFrom((string) $smtp['from'], 'sonasolanki.com');
+        // A human-looking sender name: a display name that is itself a domain is a classic spam signal.
+        $mailer->setFrom((string) $smtp['from'], 'Website contact form');
+        $mailer->XMailer = ' '; // drop the PHPMailer advert header
         $mailer->addAddress(RECIPIENT);
         $mailer->addReplyTo($email, $name);
-        $mailer->Subject = 'Message from sonasolanki.com: ' . $name;
+        $mailer->Subject = 'New message from ' . $name;
         $mailer->Body = "Name: $name\nEmail: $email\n\n$message\n";
         $mailer->send();
     } catch (Throwable $e) {
@@ -93,7 +95,7 @@ if (is_array($smtp)) {
         respond(500, false, 'The message could not be sent.');
     }
 } else {
-    $subject = mb_encode_mimeheader('Message from sonasolanki.com: ' . $name, 'UTF-8');
+    $subject = mb_encode_mimeheader('New message from ' . $name, 'UTF-8');
     $body = "Name: $name\nEmail: $email\n\n$message\n";
     $headers = [
         'From' => SENDER,
