@@ -16,9 +16,15 @@
 <body>
   <main>
     <h1>A Bit Past demo video</h1>
-    <video src="a-bit-past.mp4" poster="a-bit-past-poster.jpg" autoplay muted playsinline controls
+    <video src="a-bit-past.mp4" poster="a-bit-past-poster.jpg" muted playsinline controls
       aria-describedby="demo-description"></video>
     <p id="demo-description">A 20-second demo with no sound. The A Bit Past word clock shows the time as a sentence, then its Settings screen and Home Screen widget, then all six themes: Black and white, Multi-colour, Plum, Ember, Cobalt and Forest.</p>
   </main>
+  <script>
+    // Autoplay only when the visitor hasn't asked for reduced motion; otherwise the poster and play button show.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('video').play().catch(() => {});
+    }
+  </script>
 </body>
 </html>
