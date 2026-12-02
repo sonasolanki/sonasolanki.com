@@ -167,7 +167,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       display: flex;
       flex-direction: column;
       gap: var(--spacing-lg);
-      padding-block: 96px;
+      --pad: 96px;
+      padding-block: var(--pad);
       p {
         max-width: 560px;
       }
@@ -249,6 +250,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       align-items: center;
       gap: var(--spacing-md);
     }
+    /* The notification sits in the section's empty bottom padding instead of pushing the footer down,
+       always leaving a spacing-lg gap beneath it. */
+    .status ss-notification {
+      margin-bottom: calc(-1 * (var(--pad) - var(--spacing-lg)));
+    }
     .status {
       flex: 1 1 100%;
       margin: 0;
@@ -291,7 +297,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
     }
     @media (max-width: 767px) {
       .contact {
-        padding-block: var(--spacing-xxl);
+        --pad: var(--spacing-xxl);
       }
       .footer {
         flex-direction: column;
