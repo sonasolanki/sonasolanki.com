@@ -125,6 +125,7 @@ interface NavItem {
             class="icon"
             [href]="links.resume"
             download="Sona_Solanki_DesignEngineer.pdf"
+            aria-label="Download resume"
             title="Download resume"
           >
             <svg
@@ -144,13 +145,13 @@ interface NavItem {
               <path d="M14 3v5h5" />
               <path d="M12 11v6M9.5 14.5 12 17l2.5-2.5" />
             </svg>
-            <span class="visually-hidden">Resume</span>
           </a>
           <a
             class="icon"
             [href]="links.linkedin"
             target="_blank"
             rel="noopener"
+            aria-label="LinkedIn (opens in a new tab)"
             title="LinkedIn (opens in a new tab)"
           >
             <svg
@@ -169,7 +170,6 @@ interface NavItem {
                 d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"
               />
             </svg>
-            <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
           </a>
         </div>
       </div>
@@ -530,12 +530,19 @@ interface NavItem {
       }
     }
     .icon {
+      position: relative;
       display: grid;
       width: 34px;
       height: 34px;
       place-items: center;
       border-radius: var(--border-radius-pill);
       color: var(--text-default-default);
+    }
+    /* Invisible hit area so the 34px icons take a 44px tap. */
+    .icon::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
     }
     .icon:hover,
     .menu:hover {
@@ -571,6 +578,10 @@ interface NavItem {
       .icon {
         width: 30px;
         height: 30px;
+      }
+      /* 44px tall; side by side the icons only have 2px between them, so they widen without overlapping. */
+      .icon::after {
+        inset: -7px -1px;
       }
       /* One pill holding the two icon buttons and Menu, all on the same level. */
       nav {

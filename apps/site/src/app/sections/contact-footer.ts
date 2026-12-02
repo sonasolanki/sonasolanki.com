@@ -32,8 +32,10 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       <p class="t-body-lg">{{ contact.body }}</p>
       <div class="actions">
         @if (contactHref) {
-          <a ss-button variant="filled" [href]="contactHref">Text me</a>
-          <span class="or muted">or</span>
+          <span class="sms">
+            <a ss-button variant="filled" [href]="contactHref">Text me</a>
+            <span class="or muted">or</span>
+          </span>
         }
         <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true"
           >Connect with me</a
@@ -195,6 +197,15 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       flex: 1;
       border-top: 1px solid var(--border-default-default);
     }
+    .sms {
+      display: contents;
+    }
+    /* Text me is an sms: link, which only does something useful on a phone. Desktop gets LinkedIn and the form. */
+    @media (hover: hover) and (pointer: fine) {
+      .sms {
+        display: none;
+      }
+    }
     .form {
       display: flex;
       flex-direction: column;
@@ -212,6 +223,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       width: 100%;
       padding: 12px 16px;
       font: inherit;
+      /* iPhone Safari zooms the page when a field's text is under 16px, and the body text is 15px on phones. */
+      font-size: max(16px, 1em);
       color: var(--text-default-default);
       background: var(--surface-default-default);
       border: 1px solid var(--border-default-strong);

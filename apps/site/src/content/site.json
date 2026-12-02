@@ -3,9 +3,9 @@
     "name": "Sona Solanki",
     "firstName": "Sona",
     "lastName": "Solanki",
-    "eyebrow": "Design systems & front-end engineer · Dallas, TX",
+    "eyebrow": "Design systems & frontend engineer · Dallas, TX",
     "intro": [
-      "I build design systems that teams actually adopt, and the applications that run on them. For 20 years I've worked where design and code meet, turning Figma into accessible, production-ready Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
+      "I build design systems that teams actually adopt, and the applications that run on them. For 15+ years I've worked where design and code meet, turning Figma into accessible, production-ready Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
       "I've led and worked with teams on enterprise design systems, put governance in place that cut design-to-development handoff by 30%, and scaled one component library across 15+ applications. Today, I carry the same token-first approach from Figma variables to the web and to native iOS."
     ],
     "photo": "images/sona.webp",
@@ -18,7 +18,7 @@
   },
   "experience": {
     "heading": "Experience",
-    "intro": "Twenty years across banking, healthcare and product teams, mostly building and governing design systems.",
+    "intro": "15+ years across banking, healthcare and product teams, mostly building and governing design systems.",
     "roles": [
       {
         "dates": "Sep 2026 – Present",
@@ -83,7 +83,7 @@
       {
         "dates": "Jan 2020 – May 2023",
         "location": "Dallas, TX · Healthcare services",
-        "title": "Sr. Front End Engineer",
+        "title": "Sr. Frontend Engineer",
         "company": "Signify Health",
         "bullets": [
           "Supported and helped build multiple applications across the organization, keeping design consistency and system adoption in view and contributing to a 42% reduction in development time.",
@@ -103,7 +103,7 @@
       {
         "dates": "Sep 2021 – Sep 2022",
         "location": "Remote · Human resources services",
-        "title": "Front End Manager (Freelance)",
+        "title": "Frontend Manager (Freelance)",
         "company": "Alight Solutions",
         "bullets": [
           "Improved the UI development process to reduce technical debt, cutting design inconsistencies by nearly 50% and helping teams work more efficiently.",
@@ -141,7 +141,7 @@
       {
         "dates": "Mar 2015 – Jan 2019",
         "location": "Plano, TX · Financial services",
-        "title": "Front-End Developer / User Experience Designer",
+        "title": "Frontend Developer / User Experience Designer",
         "company": "Capital One",
         "bullets": [
           "Designed and developed components for the Auto FS design system, gathering feedback from teams across the company on how the components were used.",
@@ -160,7 +160,7 @@
       {
         "dates": "Apr 2018 – Oct 2018",
         "location": "Plano, TX · Financial services",
-        "title": "Senior Front End Engineer (Freelance)",
+        "title": "Senior Frontend Engineer (Freelance)",
         "company": "USAA",
         "bullets": [
           "Created a new customer-facing UI in React, working with the design team on best practices for component development.",
@@ -174,7 +174,27 @@
           "Accessibility (WCAG)"
         ]
       }
-    ]
+    ],
+    "earlier": {
+      "heading": "Earlier experience",
+      "roles": [
+        {
+          "dates": "Sep 2013 – Mar 2015",
+          "title": "UI/UX Developer & Interface Architect",
+          "company": "NantHealth"
+        },
+        {
+          "dates": "Apr 2011 – Sep 2013",
+          "title": "Senior ColdFusion Developer",
+          "company": "Equator"
+        },
+        {
+          "dates": "Jan 2008 – Jun 2010",
+          "title": "ColdFusion Engineer & Configuration Manager",
+          "company": "Clearview Staffing Software"
+        }
+      ]
+    }
   },
   "certifications": {
     "heading": "Certifications",

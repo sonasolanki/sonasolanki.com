@@ -33,7 +33,17 @@ import { Tag } from './tag';
       @if (project().links.length) {
         <div class="actions">
           @for (link of project().links; track link.href) {
-            <a ss-button [href]="link.href" [variant]="link.style" [newTab]="!!link.newTab" [newWindow]="!!link.newWindow">{{ link.label }}</a>
+            <a
+              ss-button
+              [href]="link.href"
+              [variant]="link.style"
+              [newTab]="!!link.newTab"
+              [newWindow]="!!link.newWindow"
+              >{{ link.label
+              }}<span class="visually-hidden">
+                for {{ project().title }}</span
+              ></a
+            >
           }
         </div>
       }

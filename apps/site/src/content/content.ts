@@ -52,6 +52,13 @@ export interface Certification {
   url?: string;
 }
 
+/** A short row in the Earlier experience list: no bullets or skills. */
+export interface EarlierRole {
+  dates: string;
+  title: string;
+  company: string;
+}
+
 export interface SiteContent {
   person: {
     name: string;
@@ -64,7 +71,12 @@ export interface SiteContent {
     domain: string;
   };
   links: { resume: string; linkedin: string };
-  experience: { heading: string; intro: string; roles: Role[] };
+  experience: {
+    heading: string;
+    intro: string;
+    roles: Role[];
+    earlier?: { heading: string; roles: EarlierRole[] };
+  };
   certifications: { heading: string; items: Certification[] };
   work: {
     heading: string;

@@ -31,6 +31,12 @@ describe('App', () => {
     );
   });
 
+  it('lists earlier roles as compact rows under the main roles', () => {
+    const rows = page.querySelectorAll('ss-experience-section .earlier li');
+    expect(rows.length).toBe(content.experience.earlier!.roles.length);
+    expect(rows[rows.length - 1].textContent).toContain('2008');
+  });
+
   it('links each case study PDF with a new-tab fallback', () => {
     const pdfs = [
       ...page.querySelectorAll<HTMLAnchorElement>(
@@ -44,6 +50,16 @@ describe('App', () => {
       'case-studies/roll-for-glory.pdf',
     ]);
     for (const a of pdfs) expect(a.rel).toBe('noopener');
+  });
+
+  it('gives every work card link a name that includes its project', () => {
+    const names = [...page.querySelectorAll('[ss-work-card] a')].map((a) =>
+      a.textContent!.replace(/\s+/g, ' ').trim(),
+    );
+    expect(names).toContain(
+      'View case study for Base Zero (opens in a new window)',
+    );
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('opens a case study in its own window on a plain click', () => {
