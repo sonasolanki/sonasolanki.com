@@ -322,6 +322,12 @@
             "href": "case-studies/a-bit-past.pdf",
             "style": "filled",
             "newWindow": true
+          },
+          {
+            "label": "Watch the demo",
+            "href": "demos/a-bit-past.html",
+            "style": "secondary",
+            "newWindow": true
           }
         ]
       },
