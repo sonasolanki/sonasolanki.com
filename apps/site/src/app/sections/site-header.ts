@@ -215,6 +215,72 @@ interface NavItem {
     </header>
   `,
   styles: `
+    :host {
+      --pill-fill: var(--surface-default-default);
+      --pill-edge: var(--border-default-default);
+      --pill-lift: none;
+    }
+    /* In dark mode the page, fill and border are one small step apart, so the pills lift with a lighter
+       fill, a stronger edge and a soft shadow. */
+    @media (prefers-color-scheme: dark) {
+      :host-context(:root:not([data-theme='light'])) {
+        --pill-fill: #2a231c;
+        --pill-edge: #4d4034;
+        --pill-lift: 0 6px 18px rgba(0, 0, 0, 0.5);
+      }
+    }
+    :host-context(:root[data-theme='dark']) {
+      --pill-fill: #2a231c;
+      --pill-edge: #4d4034;
+      --pill-lift: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    /* Once the name has docked, the header is a band in the page colour so content scrolls under it
+       instead of showing between and behind the pills. Before that the hero has nothing under it. */
+    :host {
+      display: block;
+      border-bottom: 1px solid transparent;
+      transition:
+        background-color 200ms,
+        border-color 200ms;
+    }
+    :host(.docked) {
+      background: color-mix(
+        in srgb,
+        var(--surface-default-page) 65%,
+        transparent
+      );
+      border-bottom-color: color-mix(
+        in srgb,
+        var(--text-default-default) 12%,
+        transparent
+      );
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+    }
+    /* Without blur, or for people who ask for less transparency, the band is nearly solid so the
+       nav stays legible over the content. */
+    @supports not (
+      (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+    ) {
+      :host(.docked) {
+        background: color-mix(
+          in srgb,
+          var(--surface-default-page) 94%,
+          transparent
+        );
+      }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      :host(.docked) {
+        background: color-mix(
+          in srgb,
+          var(--surface-default-page) 96%,
+          transparent
+        );
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
     .bar {
       display: flex;
       align-items: center;
@@ -232,8 +298,8 @@ interface NavItem {
       margin: 0;
       padding: var(--spacing-xxs);
       list-style: none;
-      background: var(--surface-default-default);
-      border: 1px solid var(--border-default-default);
+      background: var(--pill-fill);
+      border: 1px solid var(--pill-edge);
       border-radius: var(--border-radius-pill);
     }
     .name {
@@ -274,12 +340,13 @@ interface NavItem {
     }
     /* Desktop: one pill holds the links, then the Resume and LinkedIn icon buttons. */
     nav {
+      box-shadow: var(--pill-lift);
       display: flex;
       align-items: center;
       gap: 2px;
       padding: var(--spacing-xxs);
-      background: var(--surface-default-default);
-      border: 1px solid var(--border-default-default);
+      background: var(--pill-fill);
+      border: 1px solid var(--pill-edge);
       border-radius: var(--border-radius-pill);
     }
     .actions {
@@ -320,14 +387,17 @@ interface NavItem {
     }
     .goo {
       z-index: 0;
+      /* The shadow sits on the pill shapes only, not on .namewrap: a filter there would make the name
+         its own stacking context and put it in front of the icons that tuck behind it. */
+      filter: drop-shadow(var(--pill-lift));
     }
     .edge {
       --inf: 0px;
-      --c: var(--border-default-default);
+      --c: var(--pill-edge);
     }
     .fill {
       --inf: -1px;
-      --c: var(--surface-default-default);
+      --c: var(--pill-fill);
     }
     .b {
       position: absolute;
@@ -472,6 +542,7 @@ interface NavItem {
       background: var(--surface-primary-subtle);
     }
     @media (prefers-reduced-motion: reduce) {
+      :host,
       .name,
       .links,
       .menu {
@@ -503,18 +574,20 @@ interface NavItem {
       }
       /* One pill holding the two icon buttons and Menu, all on the same level. */
       nav {
+        box-shadow: none;
         display: block;
         padding: 0;
         background: none;
         border: 0;
       }
       .actions {
+        box-shadow: var(--pill-lift);
         display: flex;
         align-items: center;
         gap: 2px;
         padding: var(--spacing-xxs);
-        background: var(--surface-default-default);
-        border: 1px solid var(--border-default-default);
+        background: var(--pill-fill);
+        border: 1px solid var(--pill-edge);
         border-radius: var(--border-radius-pill);
       }
       .menu {
@@ -534,8 +607,8 @@ interface NavItem {
         top: calc(100% - var(--spacing-sm));
         flex-direction: column;
         padding: var(--spacing-xxs);
-        background: var(--surface-default-default);
-        border: 1px solid var(--border-default-default);
+        background: var(--pill-fill);
+        border: 1px solid var(--pill-edge);
         border-radius: var(--border-radius-lg);
       }
       .links.open {
