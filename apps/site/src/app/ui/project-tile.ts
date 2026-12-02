@@ -16,7 +16,7 @@ import { Tag } from './tag';
       <h4 class="t-h4">{{ project().title }}</h4>
     </div>
     <p class="muted">{{ project().description }}</p>
-    <ul class="tags" aria-label="Built with">
+    <ul class="tags" role="list" aria-label="Built with">
       @for (tag of project().tags; track tag) {
         <li ss-tag>{{ tag }}</li>
       }

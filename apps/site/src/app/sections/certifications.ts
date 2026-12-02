@@ -9,7 +9,7 @@ import { content } from '../../content/content';
     <h3 id="certifications-heading" class="t-h4">
       {{ certifications.heading }}
     </h3>
-    <ul class="list" aria-labelledby="certifications-heading">
+    <ul class="list" role="list" aria-labelledby="certifications-heading">
       @for (cert of certifications.items; track cert.name) {
         <li>
           @if (cert.url) {
@@ -17,7 +17,13 @@ import { content } from '../../content/content';
               class="item link"
               [href]="cert.url"
               [attr.aria-label]="
-                'View certificate for ' + cert.name + ' (opens in a new tab)'
+                'View certificate for ' +
+                cert.name +
+                ' from ' +
+                cert.issuer +
+                ', ' +
+                cert.date +
+                ' (opens in a new tab)'
               "
               target="_blank"
               rel="noopener"

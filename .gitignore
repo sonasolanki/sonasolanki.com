@@ -19,3 +19,6 @@ __screenshots__/
 
 # Private site details (contact link); created by apps/site/scripts/private-content.mjs
 apps/site/src/content/private.json
+
+# VoiceOver walk-through output (tools/voiceover-walk.mjs)
+vo-transcript.txt

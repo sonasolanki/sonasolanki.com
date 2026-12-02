@@ -20,12 +20,12 @@ import { Tag } from './tag';
       <p class="t-label eyebrow">{{ project().eyebrow }}</p>
       <h3 class="t-h3">{{ project().title }}</h3>
       <p class="muted">{{ project().description }}</p>
-      <ul class="bullets">
+      <ul class="bullets" role="list">
         @for (bullet of project().bullets; track bullet) {
           <li>{{ bullet }}</li>
         }
       </ul>
-      <ul class="tags" aria-label="Built with">
+      <ul class="tags" role="list" aria-label="Built with">
         @for (tag of project().tags; track tag) {
           <li ss-tag>{{ tag }}</li>
         }

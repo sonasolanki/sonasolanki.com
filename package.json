@@ -12,6 +12,8 @@
     "@angular/compiler-cli": "~22.2.0",
     "@angular/language-service": "~22.2.0",
     "@eslint/js": "^9.8.0",
+    "@guidepup/guidepup": "^0.40.0",
+    "@guidepup/setup": "^0.29.3",
     "@nx/angular": "24.0.0",
     "@nx/eslint": "24.0.0",
     "@nx/eslint-plugin": "24.0.0",

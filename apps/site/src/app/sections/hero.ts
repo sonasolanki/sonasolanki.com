@@ -31,7 +31,7 @@ import { Button } from '../ui/button';
             ss-button
             [href]="links.resume"
             download="Sona_Solanki_DesignEngineer.pdf"
-            >Resume</a
+            >Resume<span class="visually-hidden"> (PDF download)</span></a
           >
           <a ss-button icon="linkedin" [href]="links.linkedin" [newTab]="true"
             >LinkedIn</a

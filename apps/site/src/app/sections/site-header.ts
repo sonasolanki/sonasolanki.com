@@ -126,7 +126,7 @@ interface NavItem {
             class="icon"
             [href]="links.resume"
             download="Sona_Solanki_DesignEngineer.pdf"
-            aria-label="Download resume"
+            aria-label="Download resume (PDF)"
             title="Download resume"
           >
             <svg

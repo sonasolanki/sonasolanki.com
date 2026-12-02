@@ -96,10 +96,31 @@ describe('App', () => {
       expect(a.target).toBe('_blank');
       expect(a.rel).toBe('noopener');
       const name = a.querySelector('.name')?.textContent?.trim();
+      const detail = a.querySelector('.t-caption')!.textContent!.trim();
+      const [issuer, date] = detail.split(' · ');
       expect(a.getAttribute('aria-label')).toBe(
-        `View certificate for ${name} (opens in a new tab)`,
+        `View certificate for ${name} from ${issuer}, ${date} (opens in a new tab)`,
       );
     }
+  });
+
+  it('keeps list semantics in Safari on every list that hides its bullets', () => {
+    for (const ul of page.querySelectorAll('main ul')) {
+      expect(ul.getAttribute('role')).toBe('list');
+    }
+  });
+
+  it('puts each job title before its dates in reading order', () => {
+    const row = page.querySelector('[ss-experience-row]')!;
+    const first = row.firstElementChild!;
+    expect(first.tagName).toBe('H3');
+  });
+
+  it('says the Resume link downloads a PDF', () => {
+    const resume = page.querySelector<HTMLAnchorElement>('ss-hero a[download]')!;
+    expect(resume.textContent!.replace(/\s+/g, ' ').trim()).toBe(
+      'Resume (PDF download)',
+    );
   });
 
   it('validates the contact form and focuses the first problem', async () => {

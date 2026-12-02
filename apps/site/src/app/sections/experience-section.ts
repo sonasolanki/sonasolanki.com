@@ -18,7 +18,7 @@ import { Certifications } from './certifications';
         <p class="t-body-lg muted">{{ experience.intro }}</p>
       </div>
       <div>
-        <ul class="roles">
+        <ul class="roles" role="list">
           @for (role of experience.roles; track role.company) {
             <li ss-experience-row [role]="role"></li>
           }
@@ -26,7 +26,7 @@ import { Certifications } from './certifications';
         @if (experience.earlier; as earlier) {
           <div class="earlier">
             <h3 id="earlier-heading" class="t-h4">{{ earlier.heading }}</h3>
-            <ul aria-labelledby="earlier-heading">
+            <ul role="list" aria-labelledby="earlier-heading">
               @for (role of earlier.roles; track role.company) {
                 <li>
                   <p class="t-label dates">{{ role.dates }}</p>

@@ -9,3 +9,5 @@ allowBuilds:
   '@parcel/watcher': true
   lmdb: true
   msgpackr-extract: true
+  # Pulled in by @guidepup/setup for screen recording, which we do not use.
+  ffmpeg-static: false

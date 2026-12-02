@@ -8,42 +8,46 @@ import { Tag } from './tag';
   imports: [Tag],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- Title first in reading order, so jumping by heading lands on the job before its dates.
+         The grid still shows the dates in the left column. -->
+    <h3 class="t-h4">{{ role().title }}</h3>
+    <p class="t-label company">{{ role().company }}</p>
     <div class="meta">
       <p class="t-label">{{ role().dates }}</p>
       <p class="t-caption muted">{{ role().location }}</p>
     </div>
-    <div class="main">
-      <h3 class="t-h4">{{ role().title }}</h3>
-      <p class="t-label company">{{ role().company }}</p>
-      <ul class="bullets">
-        @for (bullet of role().bullets; track bullet) {
-          <li>{{ bullet }}</li>
-        }
-      </ul>
-      <ul class="skills" aria-label="Skills">
-        @for (skill of role().skills; track skill) {
-          <li ss-tag>{{ skill }}</li>
-        }
-      </ul>
-    </div>
+    <ul class="bullets" role="list">
+      @for (bullet of role().bullets; track bullet) {
+        <li>{{ bullet }}</li>
+      }
+    </ul>
+    <ul class="skills" role="list" aria-label="Skills">
+      @for (skill of role().skills; track skill) {
+        <li ss-tag>{{ skill }}</li>
+      }
+    </ul>
   `,
   styles: `
     :host {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
-      gap: var(--spacing-xxxl);
+      align-content: start;
+      column-gap: var(--spacing-xxxl);
+      row-gap: var(--spacing-sm);
       padding-block: var(--spacing-xl);
       border-top: 1px solid var(--border-default-default);
     }
+    :host > * {
+      grid-column: 2;
+      margin: 0;
+    }
     .meta {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      align-self: start;
       display: flex;
       flex-direction: column;
       gap: var(--spacing-xxs);
-    }
-    .main {
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-sm);
     }
     .company {
       color: var(--text-primary-default);
@@ -65,8 +69,15 @@ import { Tag } from './tag';
     @media (max-width: 767px) {
       :host {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--spacing-md);
         padding-block: var(--spacing-lg);
+      }
+      :host > * {
+        grid-column: 1;
+      }
+      /* Dates sit above the title on phones, with the larger gap the row had before. */
+      .meta {
+        grid-row: 1;
+        margin-bottom: calc(var(--spacing-md) - var(--spacing-sm));
       }
     }
   `,
