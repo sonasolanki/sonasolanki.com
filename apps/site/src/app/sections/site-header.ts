@@ -7,6 +7,7 @@ import {
   ElementRef,
   afterNextRender,
   inject,
+  Injector,
   signal,
   viewChild,
 } from '@angular/core';
@@ -173,7 +174,8 @@ interface NavItem {
           </a>
         </div>
       </div>
-      <nav aria-label="Main">
+      <nav aria-label="Main" #nav>
+        <span class="indicator" aria-hidden="true" #indicator></span>
         <div class="actions">
           <button
             type="button"
@@ -331,6 +333,34 @@ interface NavItem {
     .links a.active {
       background: var(--surface-primary-subtle);
     }
+    /* Desktop: once the sliding highlight is placed, it shows the active section instead of the
+       link's own fill, so moving between sections glides rather than jumps. */
+    nav.has-indicator .links a.active:not(:hover) {
+      background: none;
+    }
+    .indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: var(--ind-w, 0);
+      height: var(--ind-h, 0);
+      border-radius: var(--border-radius-pill);
+      background: var(--surface-primary-subtle);
+      opacity: 0;
+      transform: translate(var(--ind-x, 0), var(--ind-y, 0));
+      pointer-events: none;
+    }
+    nav.has-indicator .indicator {
+      opacity: 1;
+    }
+    /* Added a frame after the first placement, so the highlight starts in place instead of
+       sliding in from the corner. */
+    nav.has-indicator.glide .indicator {
+      transition:
+        transform 450ms cubic-bezier(0.3, 0.7, 0.2, 1),
+        width 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
     .menu {
       display: none;
       font: inherit;
@@ -340,6 +370,7 @@ interface NavItem {
     }
     /* Desktop: one pill holds the links, then the Resume and LinkedIn icon buttons. */
     nav {
+      position: relative;
       box-shadow: var(--pill-lift);
       display: flex;
       align-items: center;
@@ -353,6 +384,8 @@ interface NavItem {
       display: contents;
     }
     .links {
+      position: relative;
+      z-index: 1;
       display: flex;
       order: 1;
       margin: 0;
@@ -560,6 +593,9 @@ interface NavItem {
       .layer {
         animation: none !important;
       }
+      nav.has-indicator.glide .indicator {
+        transition: none;
+      }
     }
     @media (max-width: 767px) {
       .bar {
@@ -584,7 +620,15 @@ interface NavItem {
         inset: -7px -1px;
       }
       /* One pill holding the two icon buttons and Menu, all on the same level. */
+      /* The dropdown keeps a plain fill on the active link; the sliding highlight is desktop only. */
+      .indicator {
+        display: none;
+      }
+      nav.has-indicator .links a.active:not(:hover) {
+        background: var(--surface-primary-subtle);
+      }
       nav {
+        position: static;
         box-shadow: none;
         display: block;
         padding: 0;
@@ -665,9 +709,18 @@ export class SiteHeader {
   private wasShowing = false;
   private readonly nameText =
     viewChild.required<ElementRef<HTMLElement>>('nameText');
+  private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
+  private readonly indicator =
+    viewChild.required<ElementRef<HTMLElement>>('indicator');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const injector = inject(Injector);
+    // Slide the desktop highlight to the active link whenever the section changes.
+    effect(() => {
+      this.active();
+      afterNextRender(() => this.placeIndicator(), { injector });
+    });
     effect(() => {
       const show = this.showQuick();
       this.retract.set(!show && this.wasShowing && this.docked());
@@ -703,13 +756,57 @@ export class SiteHeader {
       );
       ctas.forEach((el) => ctaObserver.observe(el));
 
+      // Layout changes (window size, web fonts arriving) move the links, so the highlight jumps to
+      // match instead of sliding.
+      const realign = () => this.placeIndicator(true);
+      window.addEventListener('resize', realign);
+      document.fonts?.ready.then(realign);
+
       const stopMorph = this.morphHeroName();
       destroyRef.onDestroy(() => {
         observer.disconnect();
         ctaObserver.disconnect();
+        window.removeEventListener('resize', realign);
         stopMorph();
       });
     });
+  }
+
+  /**
+   * Moves the shared highlight behind the active nav link (desktop only). The first placement and
+   * any `jump` land in place; after that, section changes glide (see `.glide` in the styles).
+   */
+  private placeIndicator(jump = false): void {
+    const nav = this.nav().nativeElement;
+    const indicator = this.indicator().nativeElement;
+    const link = nav.querySelector<HTMLElement>('.links a.active');
+    if (
+      !link ||
+      !link.offsetWidth ||
+      getComputedStyle(indicator).display === 'none'
+    ) {
+      nav.classList.remove('has-indicator', 'glide');
+      return;
+    }
+    if (jump) nav.classList.remove('glide');
+    const box = nav.getBoundingClientRect();
+    const rect = link.getBoundingClientRect();
+    indicator.style.setProperty(
+      '--ind-x',
+      `${rect.left - box.left - nav.clientLeft}px`,
+    );
+    indicator.style.setProperty(
+      '--ind-y',
+      `${rect.top - box.top - nav.clientTop}px`,
+    );
+    indicator.style.setProperty('--ind-w', `${rect.width}px`);
+    indicator.style.setProperty('--ind-h', `${rect.height}px`);
+    nav.classList.add('has-indicator');
+    if (!nav.classList.contains('glide')) {
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => nav.classList.add('glide')),
+      );
+    }
   }
 
   /**
