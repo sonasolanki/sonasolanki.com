@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 import type { Role } from '../../content/content';
 import { Tag } from './tag';
 
@@ -12,13 +17,22 @@ import { Tag } from './tag';
          The grid still shows the dates in the left column. -->
     <h3 class="t-h4">{{ role().title }}</h3>
     <p class="t-label company">{{ role().company }}</p>
+    @if (role().summary) {
+      <p class="t-body summary">{{ role().summary }}</p>
+    }
     <div class="meta">
       <p class="t-label">{{ role().dates }}</p>
       <p class="t-caption muted">{{ role().location }}</p>
     </div>
     <ul class="bullets" role="list">
-      @for (bullet of role().bullets; track bullet) {
-        <li>{{ bullet }}</li>
+      @for (bullet of bullets(); track bullet.lead) {
+        <!-- The plain-English part reads first; the technical detail after the dash is muted. -->
+        <li>
+          {{ bullet.lead }}
+          @if (bullet.detail) {
+            <span class="detail">— {{ bullet.detail }}</span>
+          }
+        </li>
       }
     </ul>
     <ul class="skills" role="list" aria-label="Skills">
@@ -43,7 +57,7 @@ import { Tag } from './tag';
     }
     .meta {
       grid-column: 1;
-      grid-row: 1 / span 4;
+      grid-row: 1 / span 5;
       align-self: start;
       display: flex;
       flex-direction: column;
@@ -51,6 +65,9 @@ import { Tag } from './tag';
     }
     .company {
       color: var(--text-primary-default);
+    }
+    .summary {
+      margin-bottom: var(--spacing-xs);
     }
     ul {
       padding: 0;
@@ -60,6 +77,9 @@ import { Tag } from './tag';
       display: flex;
       flex-direction: column;
       gap: var(--spacing-xs);
+    }
+    .detail {
+      color: var(--text-default-muted);
     }
     .skills {
       display: flex;
@@ -84,4 +104,14 @@ import { Tag } from './tag';
 })
 export class ExperienceRow {
   readonly role = input.required<Role>();
+
+  /** Splits each bullet at its first " — " into the plain-English lead and the technical detail. */
+  protected readonly bullets = computed(() =>
+    this.role().bullets.map((text) => {
+      const i = text.indexOf(' — ');
+      return i < 0
+        ? { lead: text, detail: '' }
+        : { lead: text.slice(0, i), detail: text.slice(i + 3) };
+    }),
+  );
 }

@@ -693,13 +693,13 @@ export class SiteHeader {
   readonly links = content.links;
   readonly items: NavItem[] = [
     { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
     { id: 'work', label: 'Work' },
+    { id: 'experience', label: 'Experience' },
   ];
   readonly active = signal('about');
   readonly open = signal(false);
   readonly docked = signal(false);
-  /** True while the page's own Resume / LinkedIn buttons are all scrolled out of view. */
+  /** True while the page's own Resume / LinkedIn buttons are all out of view and the hero's have been scrolled past. */
   readonly ctaOffscreen = signal(false);
   readonly showQuick = computed(() => this.docked() && this.ctaOffscreen());
   /** True only while the drop is leaving with the name still docked, the one case that plays the
@@ -742,19 +742,37 @@ export class SiteHeader {
 
       // Shortcut icons in the header show only while none of the page's own Resume / LinkedIn
       // buttons is in view. The top margin skips the strip hidden under the sticky header.
+      // The hero's buttons also have to be scrolled past (above the view), not just not reached:
+      // on a short screen they start below the fold, and counting that as "out of view" dropped the
+      // pill out as the name docked, then pulled it back a moment later when the buttons came in.
       const visible = new Set<Element>();
       const ctas = Array.from(document.querySelectorAll('[data-quick-links]'));
+      let heroCtaBelow = true;
+      const update = () =>
+        this.ctaOffscreen.set(
+          ctas.length > 0 && visible.size === 0 && !heroCtaBelow,
+        );
       const ctaObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) visible.add(entry.target);
             else visible.delete(entry.target);
           }
-          this.ctaOffscreen.set(ctas.length > 0 && visible.size === 0);
+          update();
         },
         { rootMargin: '-90px 0px 0px 0px' },
       );
       ctas.forEach((el) => ctaObserver.observe(el));
+      // A root stretched far above the view: the hero's buttons "intersect" it once they are in view
+      // or above it, so this fires even when a nav link jumps straight past them.
+      const belowObserver = new IntersectionObserver(
+        ([entry]) => {
+          heroCtaBelow = !entry.isIntersecting;
+          update();
+        },
+        { rootMargin: '100000px 0px 0px 0px' },
+      );
+      if (ctas[0]) belowObserver.observe(ctas[0]);
 
       // Layout changes (window size, web fonts arriving) move the links, so the highlight jumps to
       // match instead of sliding.
@@ -766,6 +784,7 @@ export class SiteHeader {
       destroyRef.onDestroy(() => {
         observer.disconnect();
         ctaObserver.disconnect();
+        belowObserver.disconnect();
         window.removeEventListener('resize', realign);
         stopMorph();
       });

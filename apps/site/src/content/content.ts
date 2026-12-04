@@ -6,6 +6,8 @@ export interface Role {
   location: string;
   title: string;
   company: string;
+  /** One plain-English line: the problem the team had and what I did about it. */
+  summary?: string;
   bullets: string[];
   skills: string[];
 }
@@ -59,6 +61,45 @@ export interface EarlierRole {
   company: string;
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+  where: string;
+}
+
+export interface WhatIDoCard {
+  id: string;
+  title: string;
+  description: string;
+  /** The principle behind this part of the job. */
+  principle: { title: string; body: string };
+  where: string[];
+}
+
+/** A short problem / what I did / what changed story. Only stories marked shown appear on the page. */
+export interface Story {
+  id: string;
+  shown: boolean;
+  title: string;
+  where: string;
+  problem: string;
+  did: string;
+  changed: string;
+}
+
+export interface Quote {
+  quote: string;
+  name: string;
+  role: string;
+}
+
+export interface HomeContent {
+  impact: { heading: string; stats: Stat[] };
+  whatIDo: { heading: string; intro: string; cards: WhatIDoCard[] };
+  stories: { heading: string; intro: string; items: Story[] };
+  kindWords: { heading: string; quotes: Quote[] };
+}
+
 export interface SiteContent {
   person: {
     name: string;
@@ -69,8 +110,11 @@ export interface SiteContent {
     photo: string;
     photoAlt: string;
     domain: string;
+    /** What I'm doing now, shown under the intro. */
+    currently?: string;
   };
   links: { resume: string; linkedin: string };
+  home: HomeContent;
   experience: {
     heading: string;
     intro: string;

@@ -5,16 +5,175 @@
     "lastName": "Solanki",
     "eyebrow": "Design systems & frontend engineer · Dallas, TX",
     "intro": [
-      "I build design systems that teams actually adopt, and the applications that run on them. For 15+ years I've worked where design and code meet, turning Figma into accessible, production-ready Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
-      "I've led and worked with teams on enterprise design systems, put governance in place that cut design-to-development handoff by 30%, and scaled one component library across 15+ applications. Today, I carry the same token-first approach from Figma variables to the web and to native iOS."
+      "I build design systems that teams actually want to use, and the applications that run on them. For more than 15 years I've worked where design and code meet, turning Figma into accessible, ready-to-ship Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
+      "The part I love most is the people side. I've led design system teams, set up the ground rules that made design-to-development handoffs 30% faster, and grown one component library across 15+ applications. These days I'm taking the same token-first approach from Figma into the web and native iOS, and I'm always happy to talk shop.",
+      "When I'm not heads down in tokens and components, I'm spending time with my partner and our four-legged family: two weenie dogs and a pit mix."
     ],
     "photo": "images/sona.webp",
     "photoAlt": "Black and white photo of Sona Solanki smiling, wearing a black T-shirt at an outdoor café",
-    "domain": "sonasolanki.com"
+    "domain": "sonasolanki.com",
+    "currently": "Building design systems teams actually adopt. Taking on new roles and contracts."
   },
   "links": {
     "resume": "Sona_Solanki_DesignEngineer.pdf",
     "linkedin": "https://www.linkedin.com/in/sonasolanki"
+  },
+  "home": {
+    "impact": {
+      "heading": "Impact at a glance",
+      "stats": [
+        {
+          "value": "15+ years",
+          "label": "where design and code meet",
+          "where": "Capital One · USAA · Signify Health · Convera · First Citizens"
+        },
+        {
+          "value": "30%",
+          "label": "faster design-to-development handoffs",
+          "where": "Convera"
+        },
+        {
+          "value": "15+ apps",
+          "label": "running on one component library",
+          "where": "Signify Health"
+        },
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "on every component, from the first line",
+          "where": "First Citizens Bank"
+        }
+      ]
+    },
+    "whatIDo": {
+      "heading": "What I do",
+      "intro": "Three parts of the same job, and the principle I bring to each one.",
+      "cards": [
+        {
+          "id": "foundation",
+          "title": "Build the foundation",
+          "description": "Design tokens, themes and multi-brand setups, so color, type and spacing live in one place. Change the brand once and every component follows.",
+          "where": ["First Citizens Bank", "Base Zero", "La Bella Esthetics"],
+          "principle": {
+            "title": "One source of truth.",
+            "body": "Design and code share the same tokens and names, so Figma and the product never drift apart."
+          }
+        },
+        {
+          "id": "components",
+          "title": "Ship the components",
+          "description": "Angular, React and web components built from Figma, tested and documented, so teams start a new screen from finished parts instead of a blank page.",
+          "where": [
+            "First Citizens Bank",
+            "Signify Health",
+            "Convera",
+            "ExamSoft"
+          ],
+          "principle": {
+            "title": "Accessible from the first line.",
+            "body": "Keyboard, screen reader and contrast support are part of every component, not a ticket for the last sprint."
+          }
+        },
+        {
+          "id": "adoption",
+          "title": "Get teams to use it",
+          "description": "Contribution rules, roadmaps and day-to-day support that make the design system the easiest way to build, for designers, developers and product.",
+          "where": ["Convera", "Signify Health", "Alight", "Capital One"],
+          "principle": {
+            "title": "A system only counts if teams choose it.",
+            "body": "So I write the docs in plain words, the kind a PM can follow, not just developers."
+          }
+        }
+      ]
+    },
+    "stories": {
+      "heading": "Short stories",
+      "intro": "The problem, what I did and what changed, from three teams and one side project.",
+      "items": [
+        {
+          "id": "convera",
+          "shown": true,
+          "title": "Making the design system the default",
+          "where": "Convera · 2023–2025",
+          "problem": "Teams were building UI in different ways, and handoffs from design to development were slow.",
+          "did": "Led a team of 8, built a roadmap with developers and product, and set up clear rules for how teams request, contribute and review components.",
+          "changed": "Handoffs got 30% faster, and product teams across the company could rely on, and contribute to, one system."
+        },
+        {
+          "id": "signify",
+          "shown": true,
+          "title": "One library, many apps",
+          "where": "Signify Health · 2020–2023",
+          "problem": "More than 15 applications each looked and behaved a little differently, and every team rebuilt the same pieces.",
+          "did": "Helped move them onto one shared component library. When teams hit a gap, I fixed the component instead of letting them work around it. I documented it in Zeroheight and covered it with end-to-end tests so updates didn't break anyone.",
+          "changed": "One library across 15+ apps, and development time down 42%."
+        },
+        {
+          "id": "alight",
+          "shown": false,
+          "title": "Paying down the debt",
+          "where": "Alight Solutions · 2021–2022",
+          "problem": "Years of quick fixes had left the interface inconsistent and harder to update than it should be.",
+          "did": "Led the frontend work with designers and developers to replace one-off code with shared design system components, rolled them into the existing apps, and set up a regular feedback loop with designers.",
+          "changed": "Design inconsistencies nearly halved, and teams worked faster."
+        },
+        {
+          "id": "examsoft",
+          "shown": false,
+          "title": "Modernizing legacy apps",
+          "where": "ExamSoft · 2019",
+          "problem": "Older applications had performance problems, accessibility gaps and inconsistent styling.",
+          "did": "Audited the legacy apps, then helped build a pattern library, global styles and a framework-independent set of web components with an online style guide, so any team could use them.",
+          "changed": "Bugs and inconsistencies down 28%, and new Angular apps on AWS started from shared parts."
+        },
+        {
+          "id": "first-citizens",
+          "shown": true,
+          "title": "Accessible from the first component",
+          "where": "First Citizens Bank · 2025–2026",
+          "problem": "Product teams needed the bank's designs as ready-to-use code, accessible from day one, not fixed later.",
+          "did": "Turned 20+ Figma designs into reusable Angular components, built every one to WCAG 2.1 AA, and agreed shared rules with product and design for how components grow.",
+          "changed": "New screens start from finished, tested, accessible parts, and the design system stayed the single source of truth for UI."
+        },
+        {
+          "id": "nbme",
+          "shown": false,
+          "title": "Building a foundation from scratch",
+          "where": "NBME · 2026, contract",
+          "problem": "NBME had little to no design consistency, and scaling applications was time-consuming.",
+          "did": "Created Beacon, a design system with a 13-step color scale for each brand color and a Metropolis type scale, shipped as CSS, SCSS, JSON and Tokens Studio files, plus the first components in Stencil.js with Storybook and Chromatic visual testing.",
+          "changed": "Designers, developers and product owners work from the same design language, with a single source of truth."
+        },
+        {
+          "id": "a-bit-past",
+          "shown": true,
+          "title": "Accessible from day one, on iPhone",
+          "where": "A Bit Past · personal project",
+          "problem": "I wanted to see if the token-first approach I use on the web holds up in a native app.",
+          "did": "Designed and built a word clock for iPhone in SwiftUI, with Figma variables and the code sharing one token setup, and built it accessible from the start.",
+          "changed": "Tests check all 1,440 minutes of the day, and the same system runs Home Screen widgets in three sizes."
+        }
+      ]
+    },
+    "kindWords": {
+      "heading": "Kind words",
+      "quotes": [
+        {
+          "quote": "Sona is an amazing addition to the team. She [is] a unique two-sport threat because she [is] able to work on Strategic Designs and then follow up with the engineering implementation.",
+          "name": "Ethan Danstrom",
+          "role": "Manager, Convera"
+        },
+        {
+          "quote": "She has in-depth understanding of design systems and usability. Her knowledge of ADA standards and user interaction were crucial and provided immense value. She is able to look at design from all angles and serves [as] a great liaison between product and engineering!",
+          "name": "Jay Kuruvilla",
+          "role": "Teammate, Convera"
+        },
+        {
+          "quote": "Sona's passion and knowledge is immediately noticed. Sona's pleasant to work with, has great communication skills, and she is a strong resource due to her extensive knowledge of UI development and design.",
+          "name": "LaBoria Love",
+          "role": "Teammate, NantHealth and Capital One"
+        }
+      ]
+    }
   },
   "experience": {
     "heading": "Experience",
@@ -25,11 +184,12 @@
         "location": "Freelance",
         "title": "Design Technologist & Design Systems Engineer",
         "company": "Self-Employed",
+        "summary": "I help teams set up design systems they can actually keep consistent, and I build my own products on the same approach to prove it works from design to shipped code.",
         "bullets": [
-          "NBME (contract): built the foundation for Beacon, NBME's new design system: a 13-step color scale per brand color and a Metropolis type scale shipped as CSS, SCSS, JSON and Tokens Studio files, plus a Stencil.js library with Storybook and Chromatic.",
-          "Base Zero: a reusable multi-brand design system starter. Style Dictionary builds layered tokens (Primitives, Alias, Mapped and Responsive) in a Turborepo and pnpm monorepo, so a new brand starts from one set of values.",
-          "La Bella Esthetics: designed in Figma and built in Angular with Nx: 18 standalone components with specs and Storybook stories, Style Dictionary tokens, a custom Nx generator and a marketing site built from the library.",
-          "Independent apps on the same token approach: A Bit Past, a SwiftUI word clock for iPhone whose Figma variables and SwiftUI share one token architecture, tested across all 1,440 minutes of the day; and Roll for Glory, a React 19 dice game with Light, Dark and High-Contrast themes and a full WCAG color audit."
+          "NBME (contract): NBME had little to no design consistency, and scaling applications was time-consuming. I created Beacon, a design system that gives designers, developers and product owners one design language and a single source of truth — a 13-step color scale per brand color and a Metropolis type scale shipped as CSS, SCSS, JSON and Tokens Studio files, plus a Stencil.js component library with Storybook and Chromatic visual testing.",
+          "Base Zero: Launching a new brand usually means restyling every component by hand. Base Zero is a starter where you set a brand's colors and fonts in one place and every component follows — Style Dictionary builds four token layers (Primitives, Alias, Mapped and Responsive) in a Turborepo and pnpm monorepo.",
+          "La Bella Esthetics: A small business needed a website that would be easy to grow. I designed it in Figma and built it from its own component library, so new pages reuse tested pieces instead of starting from scratch — Angular with Nx, 18 standalone components with specs and Storybook stories, Style Dictionary tokens and a custom Nx generator.",
+          "Independent apps: I test the same approach outside the browser. A Bit Past is an iPhone word clock where the design file and the code share one set of tokens, checked against every minute of the day. Roll for Glory is a dice game built to stay readable in light, dark and high-contrast modes — SwiftUI with Figma variables and tests across all 1,440 minutes; React 19 with a full WCAG color audit."
         ],
         "skills": [
           "Design tokens",
@@ -45,11 +205,12 @@
         "location": "Remote · Financial services",
         "title": "Design System Developer (Contract)",
         "company": "First Citizens Bank",
+        "summary": "Teams were building applications with inconsistent and outdated components. I turned the design team's Figma components into a shared, accessible Angular library and helped keep it the one place teams go for UI.",
         "bullets": [
-          "Built and delivered 20+ reusable Angular components from Figma designs, speeding up design-to-development across product teams.",
-          "Developed every component to WCAG 2.1 AA, making accessibility a foundation of the design system rather than an afterthought.",
-          "Defined best practices for scalability and accessibility with product and design teams, reducing inconsistency across the product suite.",
-          "Maintained and evolved the centralized design system as the single source of truth for UI across the organization."
+          "Turned more than 20 Figma designs into reusable Angular components, so a new screen starts from finished, tested parts instead of a blank page — which sped up design-to-development across product teams.",
+          "Built accessibility in from the first line, not added at the end: every component meets WCAG 2.1 AA, so teams get keyboard, screen reader and color contrast support without extra work.",
+          "Agreed shared rules with product and design for how components grow and stay accessible, which reduced inconsistency across the product suite.",
+          "Kept the design system the single source of truth for UI, evolving it as needs changed so teams kept using it instead of building their own copies."
         ],
         "skills": [
           "Angular",
@@ -65,11 +226,12 @@
         "location": "Remote · Financial services",
         "title": "Sr. Design System Engineer",
         "company": "Convera",
+        "summary": "Getting from a design to shipped code was slow, and teams built UI in different ways. I led a team of 8 to make the design system something product teams could rely on, and contribute to.",
         "bullets": [
-          "Led a team of 8 in developing and optimizing the company's design system: a scalable, consistent and accessible foundation product teams could adopt across the organization.",
-          "Shaped a roadmap with developers and product stakeholders that aligned real customer needs with design goals and deliverables.",
-          "Put governance and contribution processes in place that reduced design-to-development handoff cycles by 30%.",
-          "Streamlined the UI development process so teams could build with clarity and consistency."
+          "Led a team of 8 product designers and developers in building a design system that was consistent, accessible and easy for product teams across the company to adopt.",
+          "Built the roadmap with developers and product stakeholders, so the system's priorities came from real customer needs rather than a wish list.",
+          "Set up clear rules for how teams request, contribute and review components. Design-to-development handoffs got 30% faster.",
+          "Simplified how UI gets built day to day, so teams spent less time guessing how something should look or behave and more time shipping — React and TypeScript components designed in Figma and checked against WCAG."
         ],
         "skills": [
           "Design systems",
@@ -85,11 +247,12 @@
         "location": "Dallas, TX · Healthcare services",
         "title": "Sr. Frontend Engineer",
         "company": "Signify Health",
+        "summary": "Signify Health ran more than 15 applications that each looked and behaved a little differently. I helped move them onto one shared component library, which made new work faster and kept the experience consistent for patients and staff.",
         "bullets": [
-          "Supported and helped build multiple applications across the organization, keeping design consistency and system adoption in view and contributing to a 42% reduction in development time.",
-          "Advocated for the enterprise design system, working with UX and development teams to continuously improve, update and test components.",
-          "Partnered with the UX team to document, scale and maintain the component library across 15+ applications.",
-          "Documented the design system in Zeroheight and built end-to-end test coverage with Selenium."
+          "Helped build several applications on the shared design system, keeping them consistent and contributing to a 42% reduction in development time.",
+          "Championed the design system with UX and engineering: when teams hit a gap, I improved, updated and tested the components instead of letting teams work around them.",
+          "With the UX team, documented and scaled the component library across 15+ applications.",
+          "Made the system easy to learn and safe to change, so updates didn't break the apps that used it — documentation in Zeroheight and end-to-end test coverage with Selenium."
         ],
         "skills": [
           "Angular",
@@ -105,10 +268,11 @@
         "location": "Remote · Human resources services",
         "title": "Frontend Manager (Freelance)",
         "company": "Alight Solutions",
+        "summary": "Years of quick fixes had left the interface inconsistent and harder to change than it should be. I led the frontend work to pay down that debt and replace one-off code with shared components.",
         "bullets": [
-          "Improved the UI development process to reduce technical debt, cutting design inconsistencies by nearly 50% and helping teams work more efficiently.",
-          "Led the creation of scalable design system components for consistent implementation across applications.",
-          "Integrated the components into existing apps with product and engineering, and set up a feedback loop with designers so the system kept pace with customer needs."
+          "Changed how the UI was built to reduce technical debt, nearly halving design inconsistencies and helping teams work more efficiently.",
+          "Led the creation of shared design system components that every application could use the same way.",
+          "Rolled those components into the existing apps with product and engineering, and set up a regular feedback loop with designers so the system kept pace with customer needs."
         ],
         "skills": [
           "Angular",
@@ -124,10 +288,11 @@
         "location": "Dallas, TX · Digital assessment",
         "title": "UI IV Engineer (Freelance)",
         "company": "ExamSoft",
+        "summary": "ExamSoft's older applications had performance problems, accessibility gaps and inconsistent styling. I helped modernize them on one shared set of components that any team could use.",
         "bullets": [
-          "Built Angular applications on AWS, integrating design system web components for consistency and reuse.",
-          "Helped establish a pattern library, global styling and a framework-independent component set with an online style guide.",
-          "Reviewed legacy applications for performance issues and accessibility gaps and updated them with a modern UI, reducing bugs and inconsistencies by 28%."
+          "Reviewed the legacy applications for performance and accessibility problems, then updated them with a modern interface, cutting bugs and inconsistencies by 28%.",
+          "Helped create a pattern library, global styles and an online style guide, with components that work in any framework so every team could use them — framework-independent web components.",
+          "Built new Angular applications on AWS using those shared components."
         ],
         "skills": [
           "Angular",
@@ -143,10 +308,11 @@
         "location": "Plano, TX · Financial services",
         "title": "Frontend Developer / User Experience Designer",
         "company": "Capital One",
+        "summary": "Capital One's auto finance tools served customers and internal teams with very different needs. I designed and built interface pieces for both, and fed what I learned back into the auto design system.",
         "bullets": [
-          "Designed and developed components for the Auto FS design system, gathering feedback from teams across the company on how the components were used.",
-          "Brought visual and interactive elements to life for customers, product owners, designers, operations and research, creating tools for consumer financial services.",
-          "Built for Capital One Auto Refinance and Auto Navigator, and presented at nationwide C3 development meetings."
+          "Designed and built components for the Auto Finance design system, and talked with teams across the company about how they used them so each version fit better than the last.",
+          "Turned input from customers, product owners, designers, operations and research into working screens and interactions for consumer financial tools.",
+          "Built for Capital One Auto Refinance and Auto Navigator, and presented the work at nationwide C3 developer meetings."
         ],
         "skills": [
           "Angular",
@@ -162,9 +328,10 @@
         "location": "Plano, TX · Financial services",
         "title": "Senior Frontend Engineer (Freelance)",
         "company": "USAA",
+        "summary": "USAA was building a new customer-facing interface and wanted design and code to stay in step. I built the interface and helped organize the design library that later grew into its enterprise design system.",
         "bullets": [
-          "Created a new customer-facing UI in React, working with the design team on best practices for component development.",
-          "Partnered with designers to optimize the Sketch library, laying the groundwork for the enterprise design system."
+          "Built a new customer-facing interface in React, agreeing component best practices with the design team.",
+          "Worked with designers to clean up and organize the Sketch library, laying the groundwork for USAA's enterprise design system."
         ],
         "skills": [
           "React",

@@ -26,6 +26,17 @@ import { Button } from '../ui/button';
         @for (paragraph of person.intro.slice(1); track $index) {
           <p class="t-body-lg">{{ paragraph }}</p>
         }
+        @if (person.currently) {
+          <p class="currently t-body">
+            <span class="t-label tag"
+              ><span class="dot" aria-hidden="true"></span>Currently<span
+                class="visually-hidden"
+                >:</span
+              ></span
+            >
+            <span>{{ person.currently }}</span>
+          </p>
+        }
         <div class="actions" data-quick-links>
           <a
             ss-button
@@ -89,6 +100,28 @@ import { Button } from '../ui/button';
     em {
       color: var(--text-primary-default);
       font-style: italic;
+    }
+    .currently {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--surface-secondary-subtle);
+      border: 1px solid
+        color-mix(in srgb, var(--surface-secondary-default) 55%, transparent);
+      border-radius: var(--border-radius-lg);
+    }
+    .tag {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
     .actions {
       display: flex;
