@@ -15,6 +15,8 @@
       "options": {
         "outputPath": "dist/apps/site",
         "browser": "apps/site/src/main.ts",
+        "server": "apps/site/src/main.server.ts",
+        "outputMode": "static",
         "tsConfig": "apps/site/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [

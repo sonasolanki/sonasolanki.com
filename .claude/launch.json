@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["exec", "nx", "serve", "site", "--port", "4200"],
       "port": 4200
+    },
+    {
+      "name": "site-dist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4300", "--directory", "dist/apps/site/browser"],
+      "port": 4300
     }
   ]
 }
