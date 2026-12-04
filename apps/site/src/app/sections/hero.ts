@@ -62,6 +62,10 @@ import { Button } from '../ui/button';
   `,
   styles: `
     .hero {
+      /* The hero starts below the header, so a plain jump to #about (the About link) stopped short of
+         the page top and left the name pill caught mid-morph. A margin taller than any offset makes
+         every jump here land at the very top; the browser clamps it at 0. */
+      scroll-margin-top: 100vh;
       display: flex;
       align-items: center;
       gap: var(--spacing-xxxl);
