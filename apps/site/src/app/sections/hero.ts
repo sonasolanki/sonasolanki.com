@@ -29,10 +29,7 @@ import { Button } from '../ui/button';
         @if (person.currently) {
           <p class="currently t-body">
             <span class="t-label tag"
-              ><span class="dot" aria-hidden="true"></span>Currently<span
-                class="visually-hidden"
-                >:</span
-              ></span
+              ><span class="dot" aria-hidden="true"></span>Currently</span
             >
             <span>{{ person.currently }}</span>
           </p>

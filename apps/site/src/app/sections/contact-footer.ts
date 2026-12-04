@@ -46,6 +46,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
         <div class="divider t-label muted" aria-hidden="true">
           <span>Or send a message</span>
         </div>
+        <!-- Fields use aria-required, not required: Safari treats an empty required field as
+             invalid even with novalidate, so VoiceOver said "invalid data" before anyone typed. -->
         <form class="form" novalidate (submit)="send($event, f)" #f>
           <h3 class="visually-hidden">Send a message</h3>
 
@@ -56,7 +58,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
               name="name"
               type="text"
               autocomplete="name"
-              required
+              aria-required="true"
               [attr.aria-invalid]="errors().name ? 'true' : null"
               [attr.aria-describedby]="errors().name ? 'cf-name-error' : null"
             />
@@ -72,7 +74,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
               name="email"
               type="email"
               autocomplete="email"
-              required
+              aria-required="true"
               [attr.aria-invalid]="errors().email ? 'true' : null"
               [attr.aria-describedby]="errors().email ? 'cf-email-error' : null"
             />
@@ -87,7 +89,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
               id="cf-message"
               name="message"
               rows="5"
-              required
+              aria-required="true"
               [attr.aria-invalid]="errors().message ? 'true' : null"
               [attr.aria-describedby]="
                 errors().message

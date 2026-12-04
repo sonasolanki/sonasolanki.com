@@ -14,8 +14,8 @@ import { content } from '../../content/content';
             <figure>
               <blockquote class="t-body-lg">“{{ q.quote }}”</blockquote>
               <figcaption>
-                <span class="t-label name">{{ q.name }}</span>
-                <span class="t-caption muted">{{ q.role }}</span>
+                <p class="t-label name">{{ q.name }}</p>
+                <p class="t-caption muted">{{ q.role }}</p>
               </figcaption>
             </figure>
           </li>
@@ -46,6 +46,8 @@ import { content } from '../../content/content';
     blockquote {
       margin: 0;
     }
+    /* Name and role are paragraphs, not spans: VoiceOver sometimes joined the two spans with no
+       space ("LaBoria LoveTeammate"). */
     figcaption {
       display: flex;
       flex-direction: column;

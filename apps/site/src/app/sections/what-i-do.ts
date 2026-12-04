@@ -53,10 +53,10 @@ import { content } from '../../content/content';
               <strong>{{ card.principle.title }}</strong>
               {{ card.principle.body }}
             </p>
-            <p class="t-caption where">
-              <span class="t-label muted">Where I've done it</span>
-              {{ card.where.join(' · ') }}
-            </p>
+            <div class="t-caption where">
+              <p class="t-label muted">Where I've done it</p>
+              <p>{{ card.where.join(' · ') }}</p>
+            </div>
           </li>
         }
       </ol>
@@ -144,6 +144,8 @@ import { content } from '../../content/content';
         color: var(--text-default-default);
       }
     }
+    /* Two paragraphs, not two spans: VoiceOver sometimes joined adjacent spans with no space
+       ("Where I've done itFirst Citizens Bank"). Separate paragraphs always read as two items. */
     .where {
       display: flex;
       flex-direction: column;
