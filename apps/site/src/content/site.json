@@ -6,7 +6,7 @@
     "eyebrow": "Design systems & frontend engineer · Dallas, TX",
     "intro": [
       "I build design systems that teams actually want to use, and the applications that run on them. For more than 15 years I've worked where design and code meet, turning Figma into accessible, ready-to-ship Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
-      "The part I love most is the people side. I've led design system teams, set up the ground rules that made design-to-development handoffs 30% faster, and grown one component library across 15+ applications. These days I'm taking the same token-first approach from Figma into the web and native iOS, and I'm always happy to talk shop.",
+      "What I love most is the moment a team stops working around the system and starts building with it. I've led design system teams, set up the ground rules that made design-to-development handoffs 30% faster, and grown one component library across 15+ applications. When I'm not doing that for work, I'm usually building one for fun, lately taking the same token-first approach into the web and native iOS.",
       "When I'm not heads down in tokens and components, I'm spending time with my partner and our four-legged family: two weenie dogs and a pit mix."
     ],
     "photo": "images/sona.webp",
@@ -425,7 +425,7 @@
         "imageAlt": "Home page of the La Bella Esthetics website: the script logo over a photo of a facial treatment, with booking buttons",
         "eyebrow": "Angular design system",
         "title": "La Bella Esthetics",
-        "description": "An Angular 22 component library with a Style Dictionary token pipeline, plus the marketing website built on top of it.",
+        "description": "A design system and marketing website for a Dallas med spa. I designed it in Figma and built it on its own Angular component library, so every new page comes together from tested parts.",
         "bullets": [
           "18 Angular 22 components",
           "Style Dictionary token pipeline",
@@ -453,7 +453,7 @@
         "imageAlt": "Base Zero overview, titled Change the brand in one place, and every component follows: color ramps in Primitives, role names in Alias, buttons and badges built on Mapped tokens, and desktop and mobile type sizes in Responsive",
         "eyebrow": "Design system starter",
         "title": "Base Zero",
-        "description": "A reusable starting point for new design systems in Figma. Set a brand's colors and fonts once, and every component follows.",
+        "description": "A starter kit for new design systems in Figma. Teams set a brand's colors and fonts in one place and every component follows, so launching a new brand doesn't mean restyling each component by hand.",
         "bullets": [
           "Four variable collections: Primitives, Alias, Mapped and Responsive",
           "Brand modes swap colors, logos and photos in one place",
@@ -476,7 +476,7 @@
         "imageFit": "contain",
         "eyebrow": "SwiftUI app",
         "title": "A Bit Past",
-        "description": "A word clock for iPhone that says the time as a sentence and names how approximate it is, built accessible from day one.",
+        "description": "An iPhone word clock that tells the time as a sentence, like “it is a bit after ten past three.” I designed and built it in SwiftUI to prove my token-first approach holds up in a native app, with accessibility built in from day one.",
         "bullets": [
           "Figma variables and SwiftUI share one token architecture",
           "Tests check all 1,440 minutes of the day",
@@ -504,7 +504,7 @@
         "imageAlt": "Roll for Glory mid-game: a Round 1 of 6 banner, five dice with one locked, and the score panel for two players",
         "eyebrow": "React game",
         "title": "Roll for Glory",
-        "description": "A pass-and-play dice game for 1 to 4 players, built in React to stay readable in light, dark and high-contrast modes.",
+        "description": "A pass-and-play dice game for 1 to 4 players. I designed it in Figma and built it in React and TypeScript, so it stays readable in light, dark and high-contrast modes.",
         "bullets": [
           "React, TypeScript and Vite, with no backend",
           "Full WCAG color audit across every mode",
