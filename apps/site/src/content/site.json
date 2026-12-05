@@ -5,7 +5,7 @@
     "lastName": "Solanki",
     "eyebrow": "Design systems & frontend engineer · Dallas, TX",
     "intro": [
-      "I build design systems that teams actually want to use, and the applications that run on them. For more than 15 years I've worked where design and code meet, turning Figma into accessible, ready-to-ship Angular and React components for teams at Capital One, USAA, Signify Health, Convera and First Citizens Bank.",
+      "I build design systems that teams actually want to use, and the applications that run on them. For more than 15 years I've worked where design and code meet, turning Figma into accessible, ready-to-ship Angular and React components for teams at Capital One, Alight, Signify Health, Convera and First Citizens Bank.",
       "What I love most is the moment a team stops working around the system and starts building with it. I've led design system teams, set up the ground rules that made design-to-development handoffs 30% faster, and grown one component library across 15+ applications. When I'm not doing that for work, I'm usually building one for fun, lately taking the same token-first approach into the web and native iOS.",
       "When I'm not heads down in tokens and components, I'm spending time with my partner and our four-legged family: two weenie dogs and a pit mix."
     ],
@@ -24,8 +24,8 @@
       "stats": [
         {
           "value": "15+ years",
-          "label": "where design and code meet",
-          "where": "Capital One · USAA · Signify Health · Convera · First Citizens"
+          "label": "building design systems in banking, healthcare and HR",
+          "where": "Capital One · Alight · Signify Health · Convera · First Citizens"
         },
         {
           "value": "30%",
@@ -38,8 +38,8 @@
           "where": "Signify Health"
         },
         {
-          "value": "WCAG 2.1 AA",
-          "label": "on every component, from the first line",
+          "value": "100%",
+          "label": "accessible components, built to WCAG 2.1 AA from the first line",
           "where": "First Citizens Bank"
         }
       ]
@@ -427,8 +427,8 @@
         "title": "La Bella Esthetics",
         "description": "A design system and marketing website for a Dallas med spa. I designed it in Figma and built it on its own Angular component library, so every new page comes together from tested parts.",
         "bullets": [
-          "18 Angular 22 components",
-          "Style Dictionary token pipeline",
+          "18 standalone Angular components with specs and Storybook stories",
+          "Style Dictionary token pipeline and a custom Nx generator",
           "Marketing website built on the system"
         ],
         "tags": ["Angular", "Style Dictionary", "Design tokens"],
