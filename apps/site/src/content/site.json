@@ -23,23 +23,27 @@
       "heading": "Impact at a glance",
       "stats": [
         {
-          "value": "15+ years",
+          "value": "15+",
+          "unit": "years",
           "label": "building design systems in banking, healthcare and HR",
           "where": "Capital One · Alight · Signify Health · Convera · First Citizens"
         },
         {
           "value": "30%",
-          "label": "faster design-to-development handoffs",
+          "unit": "faster",
+          "label": "design-to-development handoffs",
           "where": "Convera"
         },
         {
-          "value": "15+ apps",
+          "value": "15+",
+          "unit": "apps",
           "label": "running on one component library",
           "where": "Signify Health"
         },
         {
           "value": "100%",
-          "label": "accessible components, built to WCAG 2.1 AA from the first line",
+          "unit": "accessible",
+          "label": "components, built to WCAG 2.1 AA from the first line",
           "where": "First Citizens Bank"
         }
       ]

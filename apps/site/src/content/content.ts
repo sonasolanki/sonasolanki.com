@@ -63,6 +63,8 @@ export interface EarlierRole {
 
 export interface Stat {
   value: string;
+  /** Word set under the number in the italic accent, like the deck: years, faster, apps. */
+  unit: string;
   label: string;
   where: string;
 }

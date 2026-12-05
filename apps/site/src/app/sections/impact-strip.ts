@@ -14,11 +14,14 @@ import { Reveal } from '../ui/reveal';
     <section class="container" aria-labelledby="impact-heading">
       <h2 id="impact-heading" class="visually-hidden">{{ impact.heading }}</h2>
       <ul class="stats" role="list" ssReveal>
-        @for (stat of impact.stats; track stat.value; let i = $index) {
+        @for (stat of impact.stats; track $index; let i = $index) {
           <li [style.--i]="i">
-            <p class="value" [class.long]="stat.value.length > 9">
-              {{ stat.value }}
-            </p>
+            <!-- Number and unit are separate paragraphs: VoiceOver sometimes ran adjacent spans
+                 together with no space ("15+years"). -->
+            <div class="figure">
+              <p class="value">{{ stat.value }}</p>
+              <p class="unit">{{ stat.unit }}</p>
+            </div>
             <p class="t-body label">{{ stat.label }}</p>
             <p class="t-caption muted">{{ stat.where }}</p>
           </li>
@@ -41,18 +44,28 @@ import { Reveal } from '../ui/reveal';
       flex-direction: column;
       gap: var(--spacing-xs);
     }
+    /* Same treatment as the deck's numbers slide: the number in Newsreader, then one word in the
+       italic accent (teal here, as in the hero's name; gold on the deck's teal slide). */
     .value {
-      font-family: var(--h2-font-family), Georgia, serif;
+      font-family: 'Newsreader', Georgia, serif;
       font-weight: 300;
-      font-size: var(--h2-font-size);
-      line-height: var(--h2-line-height);
-      color: var(--text-primary-default);
+      font-size: calc(var(--h2-font-size) * 1.25);
+      line-height: 1;
+      color: var(--text-default-default);
       white-space: nowrap;
     }
-    /* "WCAG 2.1 AA" is wider than the column at full size, so it gets a smaller size of its own
-       and stays on one line. */
-    .value.long {
-      font-size: calc(var(--h2-font-size) * 0.73);
+    .figure {
+      display: flex;
+      flex-direction: column;
+    }
+    .unit {
+      margin-top: calc(-1 * var(--spacing-xxs));
+      font-family: var(--h2-font-family), Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: var(--h3-font-size);
+      line-height: var(--h3-line-height);
+      color: var(--text-primary-default);
     }
     .armed li {
       opacity: 0;
@@ -74,6 +87,16 @@ import { Reveal } from '../ui/reveal';
     @media (max-width: 479px) {
       .stats {
         grid-template-columns: minmax(0, 1fr);
+      }
+      /* One column on phones: the word sits beside the number instead of under it, so each stat
+         takes less height. */
+      .figure {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--spacing-sm);
+      }
+      .unit {
+        margin-top: 0;
       }
     }
   `,
