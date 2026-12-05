@@ -504,10 +504,10 @@
         "imageAlt": "Roll for Glory mid-game: a Round 1 of 6 banner, five dice with one locked, and the score panel for two players",
         "eyebrow": "React game",
         "title": "Roll for Glory",
-        "description": "A pass-and-play dice game for 1 to 4 players, built to learn React coming from Angular.",
+        "description": "A pass-and-play dice game for 1 to 4 players, built in React to stay readable in light, dark and high-contrast modes.",
         "bullets": [
           "React, TypeScript and Vite, with no backend",
-          "Sass styling and a How to Play modal",
+          "Full WCAG color audit across every mode",
           "Design system built out in Figma"
         ],
         "tags": ["React", "TypeScript", "Vite"],
