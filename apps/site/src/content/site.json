@@ -447,7 +447,7 @@
             "label": "View case study",
             "href": "case-studies/la-bella-esthetics.pdf",
             "style": "secondary",
-            "newWindow": true
+            "newTab": true
           }
         ]
       },
@@ -469,7 +469,7 @@
             "label": "View case study",
             "href": "case-studies/base-zero.pdf",
             "style": "filled",
-            "newWindow": true
+            "newTab": true
           }
         ]
       },
@@ -492,7 +492,7 @@
             "label": "View case study",
             "href": "case-studies/a-bit-past.pdf",
             "style": "filled",
-            "newWindow": true
+            "newTab": true
           },
           {
             "label": "Watch the demo",
@@ -526,7 +526,7 @@
             "label": "View case study",
             "href": "case-studies/roll-for-glory.pdf",
             "style": "secondary",
-            "newWindow": true
+            "newTab": true
           },
           {
             "label": "Source",
