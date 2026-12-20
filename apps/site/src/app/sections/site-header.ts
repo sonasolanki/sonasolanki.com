@@ -226,14 +226,14 @@ interface NavItem {
        fill, a stronger edge and a soft shadow. */
     @media (prefers-color-scheme: dark) {
       :host-context(:root:not([data-theme='light'])) {
-        --pill-fill: #2a231c;
-        --pill-edge: #4d4034;
+        --pill-fill: var(--brand-pill-fill, #2a231c);
+        --pill-edge: var(--brand-pill-edge, #4d4034);
         --pill-lift: 0 6px 18px rgba(0, 0, 0, 0.5);
       }
     }
     :host-context(:root[data-theme='dark']) {
-      --pill-fill: #2a231c;
-      --pill-edge: #4d4034;
+      --pill-fill: var(--brand-pill-fill, #2a231c);
+      --pill-edge: var(--brand-pill-edge, #4d4034);
       --pill-lift: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
     /* Once the name has docked, the header is a band in the page colour so content scrolls under it

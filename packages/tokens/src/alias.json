@@ -125,6 +125,132 @@
       "$value": "{plum.1000}"
     }
   },
+  "success": {
+    "100": {
+      "$type": "color",
+      "$value": "{plum.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{plum.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{plum.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{plum.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{plum.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{plum.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{plum.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{plum.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{plum.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{plum.1000}"
+    }
+  },
+  "warning": {
+    "100": {
+      "$type": "color",
+      "$value": "{amber.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{amber.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{amber.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{amber.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{amber.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{amber.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{amber.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{amber.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{amber.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{amber.1000}"
+    }
+  },
+  "error": {
+    "100": {
+      "$type": "color",
+      "$value": "{red.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{red.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{red.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{red.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{red.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{red.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{red.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{red.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{red.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{red.1000}"
+    }
+  },
   "spacing": {
     "xxs": {
       "$type": "dimension",

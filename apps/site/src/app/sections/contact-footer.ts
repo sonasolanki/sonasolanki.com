@@ -157,15 +157,15 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
       display: block;
       background: var(--surface-primary-subtle);
       /* No error token in the system yet. 5.9:1 on the tint in light, ~8:1 in dark. */
-      --error: #b3261e;
+      --error: var(--brand-error-text-light, #b3261e);
     }
     @media (prefers-color-scheme: dark) {
       :host-context(:root:not([data-theme='light'])) {
-        --error: #ff9f98;
+        --error: var(--brand-error-text-dark, #ff9f98);
       }
     }
     :host-context(:root[data-theme='dark']) {
-      --error: #ff9f98;
+      --error: var(--brand-error-text-dark, #ff9f98);
     }
     .contact {
       display: flex;

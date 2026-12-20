@@ -1,0 +1,212 @@
+{
+  "primary": {
+    "100": {
+      "$type": "color",
+      "$value": "{glacier.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{glacier.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{glacier.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{glacier.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{glacier.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{glacier.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{glacier.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{glacier.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{glacier.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{glacier.1000}"
+    }
+  },
+  "neutral": {
+    "100": {
+      "$type": "color",
+      "$value": "{slate.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{slate.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{slate.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{slate.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{slate.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{slate.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{slate.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{slate.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{slate.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{slate.1000}"
+    }
+  },
+  "secondary": {
+    "100": {
+      "$type": "color",
+      "$value": "{glacier.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{glacier.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{glacier.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{glacier.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{glacier.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{glacier.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{glacier.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{glacier.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{glacier.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{glacier.1000}"
+    }
+  },
+  "tertiary": {
+    "100": {
+      "$type": "color",
+      "$value": "{glacier.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{glacier.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{glacier.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{glacier.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{glacier.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{glacier.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{glacier.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{glacier.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{glacier.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{glacier.1000}"
+    }
+  },
+  "success": {
+    "100": {
+      "$type": "color",
+      "$value": "{green.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{green.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{green.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{green.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{green.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{green.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{green.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{green.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{green.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{green.1000}"
+    }
+  }
+}

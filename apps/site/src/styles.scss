@@ -158,3 +158,22 @@ a {
     max-width: 640px;
   }
 }
+
+/* Glacier's values for colours that components otherwise fall back to teak's fixed ones for.
+   Mirrors the brand/* variables in Figma's Alias collection. */
+:root[data-brand='glacier'] {
+  --brand-pill-fill: var(--neutral-800);
+  --brand-pill-edge: var(--neutral-700);
+  --brand-tag-text-dark: var(--glacier-300);
+  --brand-tag-fill-dark: var(--glacier-1000);
+  --brand-tag-edge-light: var(--glacier-300);
+  --brand-tag-edge-dark: var(--glacier-700);
+  --brand-detail-light: var(--slate-800);
+  --brand-detail-dark: var(--slate-300);
+  --brand-error-bg-light: var(--error-200);
+  --brand-error-bg-dark: var(--error-900);
+  --brand-error-edge-light: var(--error-300);
+  --brand-error-edge-dark: var(--error-700);
+  --brand-error-text-light: var(--error-700);
+  --brand-error-text-dark: var(--error-300);
+}

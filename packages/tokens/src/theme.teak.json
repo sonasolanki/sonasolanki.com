@@ -166,5 +166,47 @@
       "$type": "color",
       "$value": "{burnt-orange.1000}"
     }
+  },
+  "success": {
+    "100": {
+      "$type": "color",
+      "$value": "{teal.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{teal.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{teal.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{teal.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{teal.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{teal.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{teal.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{teal.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{teal.900}"
+    },
+    "1000": {
+      "$type": "color",
+      "$value": "{teal.1000}"
+    }
   }
 }

@@ -23,23 +23,34 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     :host {
       --tag-text: var(--text-tertiary-default);
       --tag-fill: var(--surface-tertiary-subtle);
-      --tag-edge: color-mix(
-        in srgb,
-        var(--text-tertiary-default) 35%,
-        transparent
+      --tag-edge: var(
+        --brand-tag-edge-light,
+        color-mix(in srgb, var(--text-tertiary-default) 35%, transparent)
       );
     }
     @media (prefers-color-scheme: dark) {
       :host-context(:root:not([data-theme='light'])) {
-        --tag-text: #f0c2b0;
-        --tag-fill: color-mix(in srgb, #bd552c 16%, transparent);
-        --tag-edge: color-mix(in srgb, #bd552c 55%, transparent);
+        --tag-text: var(--brand-tag-text-dark, #f0c2b0);
+        --tag-fill: var(
+          --brand-tag-fill-dark,
+          color-mix(in srgb, #bd552c 16%, transparent)
+        );
+        --tag-edge: var(
+          --brand-tag-edge-dark,
+          color-mix(in srgb, #bd552c 55%, transparent)
+        );
       }
     }
     :host-context(:root[data-theme='dark']) {
-      --tag-text: #f0c2b0;
-      --tag-fill: color-mix(in srgb, #bd552c 16%, transparent);
-      --tag-edge: color-mix(in srgb, #bd552c 55%, transparent);
+      --tag-text: var(--brand-tag-text-dark, #f0c2b0);
+      --tag-fill: var(
+          --brand-tag-fill-dark,
+          color-mix(in srgb, #bd552c 16%, transparent)
+        );
+      --tag-edge: var(
+          --brand-tag-edge-dark,
+          color-mix(in srgb, #bd552c 55%, transparent)
+        );
     }
   `,
 })

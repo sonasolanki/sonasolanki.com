@@ -69,10 +69,10 @@ import {
   styles: `
     /* Colours are per theme (contrast checked for AA): title 10 to 14:1, detail 6 to 9:1, icon 5 to 8:1. */
     :host {
-      --n-detail: #4a3d30;
-      --n-bg: var(--primary-200);
-      --n-border: var(--primary-300);
-      --n-icon: var(--primary-800);
+      --n-detail: var(--brand-detail-light, #4a3d30);
+      --n-bg: var(--success-200);
+      --n-border: var(--success-300);
+      --n-icon: var(--success-800);
       --n-shadow: 0 4px 14px rgb(13 38 38 / 0.08);
       display: flex;
       align-items: flex-start;
@@ -88,36 +88,36 @@ import {
       animation: notification-in 220ms ease-out;
     }
     :host(.error) {
-      --n-bg: #fbe4e1;
-      --n-border: #f0b4ad;
-      --n-icon: #b3261e;
+      --n-bg: var(--brand-error-bg-light, #fbe4e1);
+      --n-border: var(--brand-error-edge-light, #f0b4ad);
+      --n-icon: var(--brand-error-text-light, #b3261e);
       --n-shadow: 0 4px 14px rgb(120 30 20 / 0.08);
     }
     @media (prefers-color-scheme: dark) {
       :host-context(:root:not([data-theme='light'])) {
-        --n-detail: #c9b8a8;
-        --n-bg: var(--primary-900);
-        --n-border: var(--primary-700);
-        --n-icon: var(--primary-300);
+        --n-detail: var(--brand-detail-dark, #c9b8a8);
+        --n-bg: var(--success-900);
+        --n-border: var(--success-700);
+        --n-icon: var(--success-300);
         --n-shadow: none;
       }
       :host-context(:root:not([data-theme='light'])).error {
-        --n-bg: #3b1d1b;
-        --n-border: #6e3430;
-        --n-icon: #ff9f98;
+        --n-bg: var(--brand-error-bg-dark, #3b1d1b);
+        --n-border: var(--brand-error-edge-dark, #6e3430);
+        --n-icon: var(--brand-error-text-dark, #ff9f98);
       }
     }
     :host-context(:root[data-theme='dark']) {
-      --n-detail: #c9b8a8;
-      --n-bg: var(--primary-900);
-      --n-border: var(--primary-700);
-      --n-icon: var(--primary-300);
+      --n-detail: var(--brand-detail-dark, #c9b8a8);
+      --n-bg: var(--success-900);
+      --n-border: var(--success-700);
+      --n-icon: var(--success-300);
       --n-shadow: none;
     }
     :host-context(:root[data-theme='dark']).error {
-      --n-bg: #3b1d1b;
-      --n-border: #6e3430;
-      --n-icon: #ff9f98;
+      --n-bg: var(--brand-error-bg-dark, #3b1d1b);
+      --n-border: var(--brand-error-edge-dark, #6e3430);
+      --n-icon: var(--brand-error-text-dark, #ff9f98);
     }
     .icon {
       flex: none;
