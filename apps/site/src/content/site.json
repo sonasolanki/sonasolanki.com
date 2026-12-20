@@ -433,7 +433,7 @@
         "description": "Design tokens start out matching in Figma and code, then drift apart. I built a Figma plugin that checks a team’s variables against their repo and shows what no longer matches, in a report designers and developers can share.",
         "bullets": [
           "Works from a GitHub address, including private repos",
-          "Sorts every match into drifted, at risk, minor or no drift",
+          "Sorts every match into drifted, at risk or in sync",
           "In private beta: code-led labels work, design-led and diverged are next"
         ],
         "tags": ["Figma plugin", "Design tokens", "JavaScript"],
@@ -445,10 +445,10 @@
             "newWindow": true
           },
           {
-            "label": "Site coming soon",
+            "label": "View live site",
             "href": "https://driftline.sonasolanki.com",
             "style": "secondary",
-            "disabled": true
+            "newTab": true
           }
         ]
       },

@@ -52,10 +52,12 @@ describe('App', () => {
     for (const a of pdfs) expect(a.rel).toBe('noopener');
   });
 
-  it('shows the driftline site link as disabled until the site is live', () => {
-    const link = page.querySelector('[ss-work-card] a[aria-disabled="true"]')!;
-    expect(link.textContent).toContain('Site coming soon');
-    expect(link.hasAttribute('href')).toBe(false);
+  it('links the driftline card to its live site', () => {
+    const link = page.querySelector(
+      '[ss-work-card] a[href="https://driftline.sonasolanki.com"]',
+    )!;
+    expect(link.textContent).toContain('View live site');
+    expect(link.hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('gives every work card link a name that includes its project', () => {
