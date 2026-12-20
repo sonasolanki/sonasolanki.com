@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>driftline demo · Sona Solanki</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #141414;
+        color: #f2f2f2;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        box-sizing: border-box;
+        min-height: 100%;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        padding: 24px;
+      }
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      video {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 120px);
+        width: auto;
+        height: auto;
+        border-radius: 12px;
+        background: #000;
+      }
+      p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #bdbdbd;
+        max-width: 70ch;
+      }
+      @media (max-width: 600px) {
+        main {
+          gap: 8px;
+          padding: 12px;
+        }
+        video {
+          max-height: calc(100dvh - 72px);
+          border-radius: 8px;
+        }
+        p {
+          font-size: 13px;
+          line-height: 1.4;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>driftline demo video</h1>
+      <video
+        muted
+        playsinline
+        controls
+        preload="metadata"
+        poster="driftline-poster.jpg"
+        aria-describedby="demo-description"
+      >
+        <source src="driftline.mp4" type="video/mp4" />
+      </video>
+      <p id="demo-description">
+        No sound. In the driftline Figma plugin you paste your repo’s address
+        and check for drift. The report lists each token that no longer matches,
+        with its Figma and code values side by side. The token names and numbers
+        are examples.
+      </p>
+    </main>
+    <script>
+      const video = document.querySelector('video');
+      // Autoplay only when the visitor hasn't asked for reduced motion; otherwise the poster and play button show.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        video.play().catch(() => {});
+    </script>
+  </body>
+</html>

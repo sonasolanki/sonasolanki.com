@@ -35,7 +35,8 @@ import { Tag } from './tag';
           @for (link of project().links; track link.href) {
             <a
               ss-button
-              [href]="link.href"
+              [attr.href]="link.disabled ? null : link.href"
+              [disabled]="!!link.disabled"
               [variant]="link.style"
               [newTab]="!!link.newTab"
               [newWindow]="!!link.newWindow"

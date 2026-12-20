@@ -44,12 +44,18 @@ describe('App', () => {
       ),
     ];
     expect(pdfs.map((a) => a.getAttribute('href'))).toEqual([
-      'case-studies/la-bella-esthetics.pdf',
       'case-studies/base-zero.pdf',
+      'case-studies/la-bella-esthetics.pdf',
       'case-studies/a-bit-past.pdf',
       'case-studies/roll-for-glory.pdf',
     ]);
     for (const a of pdfs) expect(a.rel).toBe('noopener');
+  });
+
+  it('shows the driftline site link as disabled until the site is live', () => {
+    const link = page.querySelector('[ss-work-card] a[aria-disabled="true"]')!;
+    expect(link.textContent).toContain('Site coming soon');
+    expect(link.hasAttribute('href')).toBe(false);
   });
 
   it('gives every work card link a name that includes its project', () => {

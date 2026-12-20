@@ -7,6 +7,9 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, input } from '@
   host: {
     class: 'ss-button',
     '[class.filled]': "variant() === 'filled'",
+    // A disabled link has no href, so it needs its role spelled out.
+    '[attr.role]': "disabled() ? 'link' : null",
+    '[attr.aria-disabled]': "disabled() ? 'true' : null",
     '[attr.target]': "newTab() || newWindow() ? '_blank' : null",
     '[attr.rel]': "newTab() || newWindow() ? 'noopener' : null",
     '(click)': 'openWindow($event)',
@@ -44,6 +47,12 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, input } from '@
     :host(:hover) {
       border-color: var(--border-default-strong);
     }
+    :host([aria-disabled='true']) {
+      border-style: dashed;
+      border-color: var(--border-default-default);
+      color: var(--text-default-muted);
+      cursor: not-allowed;
+    }
     :host(.filled) {
       background: var(--surface-primary-default);
       border-color: var(--border-primary-default);
@@ -59,6 +68,7 @@ export class Button {
   readonly variant = input<'filled' | 'secondary'>('secondary');
   readonly icon = input<'linkedin' | null>(null);
   readonly newTab = input(false);
+  readonly disabled = input(false);
   /** Opens the link in its own browser window. Falls back to a new tab if the window is blocked. */
   readonly newWindow = input(false);
 

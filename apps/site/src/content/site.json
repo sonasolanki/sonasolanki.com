@@ -421,8 +421,59 @@
   },
   "work": {
     "heading": "Work",
-    "intro": "A selection of design systems and applications I've designed and built, from token pipelines and component libraries to an iPhone app and a browser game.",
+    "intro": "A selection of design systems and applications I've designed and built, from token pipelines, component libraries and a Figma plugin to an iPhone app and a browser game.",
     "projects": [
+      {
+        "id": "driftline",
+        "image": "images/work/driftline.jpg",
+        "imageFit": "contain",
+        "imageAlt": "The driftline logo, a ring of petals with one drifted out of line, over the words Catch the drift between Figma and code",
+        "eyebrow": "Figma plugin",
+        "title": "driftline",
+        "description": "Design tokens start out matching in Figma and code, then drift apart. I built a Figma plugin that checks a team’s variables against their repo and shows what no longer matches, in a report designers and developers can share.",
+        "bullets": [
+          "Works from a GitHub address, including private repos",
+          "Sorts every match into drifted, at risk, minor or no drift",
+          "In private beta: code-led labels work, design-led and diverged are next"
+        ],
+        "tags": ["Figma plugin", "Design tokens", "JavaScript"],
+        "links": [
+          {
+            "label": "Watch the demo",
+            "href": "demos/driftline.html",
+            "style": "filled",
+            "newWindow": true
+          },
+          {
+            "label": "Site coming soon",
+            "href": "https://driftline.sonasolanki.com",
+            "style": "secondary",
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "base-zero",
+        "image": "images/work/base-zero.webp",
+        "imageAlt": "Base Zero overview, titled Change the brand in one place, and every component follows: color ramps in Primitives, role names in Alias, buttons and badges built on Mapped tokens, and desktop and mobile type sizes in Responsive",
+        "eyebrow": "Design system starter",
+        "title": "Base Zero",
+        "description": "A starter kit for new design systems in Figma. Teams set a brand's colors and fonts in one place and every component follows, so launching a new brand doesn't mean restyling each component by hand.",
+        "bullets": [
+          "Four variable collections: Primitives, Alias, Mapped and Responsive",
+          "Brand modes swap colors, logos and photos in one place",
+          "Components use only Mapped tokens, so a new brand restyles them all"
+        ],
+        "tags": ["Figma", "Variables", "Design tokens"],
+        "links": [
+          {
+            "label": "View case study",
+            "href": "case-studies/base-zero.pdf",
+            "style": "filled",
+            "newTab": true
+          }
+        ]
+      },
       {
         "id": "la-bella",
         "image": "images/work/la-bella.webp",
@@ -447,28 +498,6 @@
             "label": "View case study",
             "href": "case-studies/la-bella-esthetics.pdf",
             "style": "secondary",
-            "newTab": true
-          }
-        ]
-      },
-      {
-        "id": "base-zero",
-        "image": "images/work/base-zero.webp",
-        "imageAlt": "Base Zero overview, titled Change the brand in one place, and every component follows: color ramps in Primitives, role names in Alias, buttons and badges built on Mapped tokens, and desktop and mobile type sizes in Responsive",
-        "eyebrow": "Design system starter",
-        "title": "Base Zero",
-        "description": "A starter kit for new design systems in Figma. Teams set a brand's colors and fonts in one place and every component follows, so launching a new brand doesn't mean restyling each component by hand.",
-        "bullets": [
-          "Four variable collections: Primitives, Alias, Mapped and Responsive",
-          "Brand modes swap colors, logos and photos in one place",
-          "Components use only Mapped tokens, so a new brand restyles them all"
-        ],
-        "tags": ["Figma", "Variables", "Design tokens"],
-        "links": [
-          {
-            "label": "View case study",
-            "href": "case-studies/base-zero.pdf",
-            "style": "filled",
             "newTab": true
           }
         ]
@@ -542,20 +571,20 @@
       "intro": "Projects I'm building now. Case studies are coming soon.",
       "items": [
         {
-          "id": "lantern",
-          "status": "In flight",
-          "eyebrow": "Lit web app",
-          "title": "lantern.",
-          "description": "A self-hosted project and task tracker for my Mac, built to learn Lit. Every task you check off lights up with a small amber glow.",
-          "tags": ["Lit", "SQLite", "Figma"]
-        },
-        {
           "id": "pitchfork-figma",
           "status": "In flight",
           "eyebrow": "Figma design system",
           "title": "Pitchfork UI in Figma",
           "description": "Rebuilding the Pitchfork UI web-component library in Figma from its Storybook, with variables in light and dark modes and components named to match the code.",
           "tags": ["Figma variables", "Web components", "Design tokens"]
+        },
+        {
+          "id": "lantern",
+          "status": "In flight",
+          "eyebrow": "Lit web app",
+          "title": "lantern.",
+          "description": "A self-hosted project and task tracker for my Mac, built to learn Lit. Every task you check off lights up with a small amber glow.",
+          "tags": ["Lit", "SQLite", "Figma"]
         },
         {
           "id": "timefly",

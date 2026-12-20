@@ -19,6 +19,8 @@ export interface ProjectLink {
   newTab?: boolean;
   /** Open in a separate browser window (used for the case study PDFs). */
   newWindow?: boolean;
+  /** Shown but not clickable, for a page that isn't live yet. */
+  disabled?: boolean;
 }
 
 export interface Project {
